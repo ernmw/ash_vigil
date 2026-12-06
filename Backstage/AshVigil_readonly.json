@@ -6,7 +6,7 @@
     "file_type": "Esp",
     "author": "House Fargoth",
     "description": "https://github.com/ernmw/ash_vigil",
-    "num_objects": 937,
+    "num_objects": 1003,
     "masters": [
       [
         "Morrowind.esm",
@@ -26,7 +26,7 @@
       ],
       [
         "OAAB_Data.esm",
-        1733277
+        1713532
       ]
     ]
   },
@@ -350,6 +350,21 @@
   {
     "type": "Script",
     "flags": "",
+    "id": "AV_FadathramScr",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 0,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYIQAAAAAAAA==",
+    "text": "Begin AV_FadathramScr\n\nshort nolore\nshort FadathramRoll\nfloat PlayerWillpower\nfloat RandomRollF\n\nif ( OnDeath == 1 )\n\tjournal \"AV_pocket_realm\" 30\n\tif ( getdisabled == 0)\n\t\tdisable\n\t\tplaysound \"conjuration hit\"\n\tendif\nendif\n\nif ( FadathramRoll == 1 )\n\tset PlayerWillpower to player->getwillpower\n\tset RandomRollF to ( Random 100 )\n\t\n\tif RandomRollF > PlayerWillpower\n\t\tset FadathramRoll to 2\n\telse\n\t\tset FadathramRoll to 3\n\tendif\nendif\n\nEnd AV_FadathramScr"
+  },
+  {
+    "type": "Script",
+    "flags": "",
     "id": "AV_FirsyllaS",
     "header": {
       "num_shorts": 0,
@@ -376,6 +391,21 @@
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYIQAAAAAAAA==",
     "text": "Begin AV_HelanNecroScript\n\nshort nolore\n\nif ( getjournalindex \"AV_mm_helan\" < 10 )\n\tdisable\nelse\n\tenable\nendif\n\nEnd AV_HelanNecroScript\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "AV_JilammuSc",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 0,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYIQAAAAAAAA==",
+    "text": "Begin AV_JilammuSc\n\nshort nolore\nshort JilammuClothes\n\nif ( JilammuClothes == 0 )\n\tif ( getjournalindex \"AV_meet_the_boss\" > 100 )\n\tif ( getjournalindex \"AV_mm_arethan\" >= 100 )\n\t\tadditem \"T_De_Ex_Shirt_01\" 1\n\t\tadditem \"exquisite_skirt_01\" 1\n\t\tadditem \"exquisite_shoes_01\" 1\n\t\tset JilammuClothes to 1\n\tendif\n\tendif\nendif\n\nEnd AV_JilammuSc"
   },
   {
     "type": "Script",
@@ -545,6 +575,21 @@
   {
     "type": "Script",
     "flags": "",
+    "id": "cybFadathramGuard",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 0,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYIQAAAAAAAA==",
+    "text": "Begin cybFadathramGuard\n\nshort doonce\n\nif ( doonce == 0 )\n\t\tsetarmorbonus 90\n\t\tset doonce to 1\nendif\n\nEnd cybFadathramGuard"
+  },
+  {
+    "type": "Script",
+    "flags": "",
     "id": "cybGSFight",
     "header": {
       "num_shorts": 0,
@@ -600,7 +645,7 @@
     },
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYIQAAAAAAAA==",
-    "text": "Begin cybLichFight\n\nshort doonce\n\nif ( doonce == 0 )\n\tif ( getdistance, player < 400 )\n\t\tif ( GetDetected, Player == 1 )\n\t\t\tif ( player->getinvisible == 0 )\n\t\t\t\taddspell \"cybLichSummonAV\"\n\t\t\t\tplaceatpc \"AV_LichPGhost\" 1,128,1\n\t\t\t\tset doonce to 1\n\t\t\tendif\n\t\tendif\n\tendif\nendif\n\nif ( getdistance, player <= 250 )\n\tif ( getspell \"cybLichShieldAV\" == 0 )\n\t\taddspell \"cybLichShieldAV\"\n\tendif\nendif\n\nif ( OnDeath == 1 )\nJournal \"AV_mm_andas\" 30\nendif\n\n\nEnd cybLichFight"
+    "text": "Begin cybLichFight\n\nshort doonce\nfloat cooldown\nshort summondetected\n\nif ( OnDeath == 1 )\n\tJournal \"AV_mm_andas\" 30\nendif\n\nif ( doonce == 0 )\n\tif ( getdistance, player < 400 )\n\t\tif ( GetDetected, Player == 1 )\n\t\t\tif ( player->getinvisible == 0 )\n\t\t\t\taddspell \"T_Com_Cnj_SummonSkeletonChamp\"\n\t\t\t\tplaceatpc \"AV_LichPGhost\" 1,128,1\n\t\t\t\tset doonce to 1\n\t\t\tendif\n\t\tendif\n\tendif\nendif\n\nif ( getdistance, player <= 250 )\n\tif ( getspell \"cybLichShieldAV\" == 0 )\n\t\taddspell \"cybLichShieldAV\"\n\tendif\nendif\n\nif ( cooldown > 0 )\n    set cooldown to ( cooldown - GetSecondsPassed )\nendif\n\nset summondetected to 0\n\nif ( player->GetEffect, sEffectSummonDaedroth == 1 )\n    set summondetected to 1\nelseif ( player->GetEffect, sEffectSummonDremora == 1 )\n    set summondetected to 1\nelseif ( player->GetEffect, sEffectSummonFlameAtronach == 1 )\n    set summondetected to 1\nelseif ( player->GetEffect, sEffectSummonGoldensaint == 1 )\n    set summondetected to 1\nelseif ( player->GetEffect, sEffectSummonHunger == 1 )\n    set summondetected to 1\nelseif ( player->GetEffect, sEffectSummonStormAtronach == 1 )\n    set summondetected to 1\nelseif ( player->GetEffect, sEffectSummonWingedTwilight == 1 )\n    set summondetected to 1\nendif\n\nif ( summondetected == 1 )\n    if ( GetDetected, Player == 1 )\n        if ( Player->GetInvisible == 0 )\n            if ( cooldown <= 0 )\n                cast \"cybLichDispel\" player\n                set cooldown to 20\n            endif\n        endif\n    endif\nendif\n\n\nEnd cybLichFight"
   },
   {
     "type": "Script",
@@ -645,7 +690,7 @@
     },
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYIQAAAAAAAA==",
-    "text": "Begin cybSloadFight\n\nshort doonce\nshort SloadARb\nshort SloadEscape\nshort OnPCHitMe\nfloat StasisTimer\nfloat SloadEscapeTim\n\nif ( SloadARb == 0 )\n\tsetarmorbonus 75\n\tset SloadARb to 1\nendif\n\nif ( AV_SloadFightLair == 0 )\n\tif ( OnPCHitMe == 1 )\n\t\tset AV_SloadFightLair to 1\n\t\tset OnPCHitMe to 0\n\tendif\nelse\n\tstartcombat player\nendif\n\nif ( doonce == 0 )\n\tif ( GetHealthGetRatio < 0.75 )\n\t\tcast \"cybSloadStasis\" \"AV_Sload\"\n\t\tset doonce to 1\n\tendif\nendif\n\nif ( doonce == 1 )\n\tif ( GetEffect, sEffectReflect == 1 )\n\t\tsetparalysis 1\n\t\tset StasisTimer to 15\n\t\tset doonce to 2\n\tendif\nendif\n\nif ( doonce == 2 )\n    set StasisTimer to ( StasisTimer - GetSecondsPassed )\n\n    if ( StasisTimer <= 0 )\n        setparalysis 0\n        set doonce to 3\n    endif\n\n\tif ( GetEffect, sEffectReflect == 0 )\n\t\tset StasisTimer to 0\n\t\tsetparalysis 0\n        set doonce to 3\n\tendif\n\n\tif ( getspell \"cybSloadStasisSum\" == 0 )\n\t\taddspell \"cybSloadStasisSum\"\n\tendif\n\nendif\n\nif ( doonce == 3 )\n    if ( SloadEscape == 0 )\n        if ( GetHealthGetRatio < 0.25 )\n            cast \"cybSloadTeleport\" \"AV_Sload\"\n\n            if ( GetEffect, sEffectDetectAnimal == 1 )\n                set SloadEscape to 1\n                set SloadEscapeTim to 1\n            endif\n        endif\n    endif\n\n    if ( SloadEscape == 1 )\n        set SloadEscapeTim to ( SloadEscapeTim - GetSecondsPassed )\n\n        if ( SloadEscapeTim <= 0 )\n            set SloadEscape to 2\n            disable\n        endif\n    endif\nendif\n\nEnd cybSloadFight"
+    "text": "Begin cybSloadFight\n\nshort doonce\nshort SloadARb\nshort SloadEscape\nshort OnPCHitMe\nfloat StasisTimer\nfloat SloadEscapeTim\nshort SloadNgasta\nshort SloadFlask\n\nif ( SloadARb == 0 )\n\tsetarmorbonus 75\n\tset SloadARb to 1\nendif\n\nif ( AV_SloadFightLair == 0 )\n\tif ( OnPCHitMe == 1 )\n\t\tset AV_SloadFightLair to 1\n\t\tset OnPCHitMe to 0\n\tendif\nelse\n\tstartcombat player\nendif\n\nif ( doonce == 0 )\n\tif ( GetHealthGetRatio < 0.75 )\n\t\tcast \"cybSloadStasis\" \"AV_Sload\"\n\t\tset doonce to 1\n\tendif\nendif\n\nif ( doonce == 1 )\n\tif ( GetSpellEffects \"cybSloadStasis\" == 1 )\n\t\tsetparalysis 1\n\t\tset StasisTimer to 15\n\t\tset doonce to 2\n\tendif\nendif\n\nif ( doonce == 2 )\n    set StasisTimer to ( StasisTimer - GetSecondsPassed )\n\n    if ( StasisTimer <= 0 )\n        setparalysis 0\n        set doonce to 3\n    endif\n\n\tif ( GetSpellEffects \"cybSloadStasis\" == 0 )\n\t\tset StasisTimer to 0\n\t\tsetparalysis 0\n        set doonce to 3\n\tendif\n\n\tif ( getspell \"cybSloadStasisSum\" == 0 )\n\t\taddspell \"cybSloadStasisSum\"\n\tendif\n\nendif\n\nif ( doonce == 3 )\n    if ( SloadEscape == 0 )\n        if ( GetHealthGetRatio <= 0.25 )\n            cast \"cybSloadTeleport\" \"AV_Sload\"\n\n            if ( GetSpellEffects \"cybSloadTeleport\" == 1 )\n                set SloadEscape to 1\n                set SloadEscapeTim to 1\n            endif\n        endif\n    endif\n\n    if ( SloadEscape == 1 )\n        set SloadEscapeTim to ( SloadEscapeTim - GetSecondsPassed )\n\n        if ( SloadEscapeTim <= 0 )\n            set SloadEscape to 2\n            disable\n        endif\n    endif\nendif\n\nif ( SloadNgasta == 0 )\n\n\tif ( player->getitemcount \"bk_NGastaKvataKvakis_c\" > 0)\n\t\taddtopic \"N'Gasta! Kvata! Kvakis!\"\n\t\tset SloadNgasta to 1\n\tendif\n\t\n\tif ( player->getitemcount \"bk_NGastaKvataKvakis_o\" > 0)\n\t\taddtopic \"N'Gasta! Kvata! Kvakis!\"\n\t\tset SloadNgasta to 1\n\tendif\n\nendif\n\nif ( SloadFlask == 0 )\n\n\tif ( player->getitemcount \"T_Dae_UNI_FlaskLillandril\" > 0 )\n\t\taddtopic \"Flask of Lillandril\"\n\t\tset SloadFlask to 1\n\tendif\n\nendif\n\nEnd cybSloadFight"
   },
   {
     "type": "Script",
@@ -661,6 +706,21 @@
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYIQAAAAAAAA==",
     "text": "Begin cybVelsaFight\n\nshort nolore\nshort OnPCHitMe\n\nif ( AV_SloadFightLair == 0 )\n\tif ( OnPCHitMe == 1 )\n\t\tset AV_SloadFightLair to 1\n\t\tset OnPCHitMe to 0\n\tendif\nelse\n\tstartcombat player\nendif\n\nEnd cybVelsaFight"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "cybXIvilaiFight",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 0,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYIQAAAAAAAA==",
+    "text": "Begin cybXivilaiFight\n\nshort doonce\n\nif ( doonce == 0 )\n\t\tsetarmorbonus 140\n\t\tset doonce to 1\nendif\n\nif ( geteffect, sEffectFireDamage == 1 )\n\tif ( getspell \"cybXivilaiSummonAV\" == 0 )\n\t\taddspell \"cybXivilaiSummonAV\"\n\t\tcast \"cybXivilaiSummonAV\" \"cybXivilaiBoss\"\n\tendif\nendif\n\nif ( geteffect, sEffectFrostDamage == 1 )\n\tif ( getspell \"cybXivilaiSummonAV2\" == 0 )\n\t\taddspell \"cybXivilaiSummonAV2\"\n\t\tcast \"cybXivilaiSummonAV2\" \"cybXivilaiBoss\"\n\tendif\nendif\n\nif ( geteffect, sEffectShockDamage == 1 )\n\tif ( getspell \"cybXivilaiSummonAV3\" == 0 )\n\t\taddspell \"cybXivilaiSummonAV3\"\n\t\tcast \"cybXivilaiSummonAV3\" \"cybXivilaiBoss\"\n\tendif\nendif\n\nif ( geteffect, sEffectDamageHealth == 1 )\n\tif ( getspell \"cybXivilaiMagicka\" == 0 )\n\t\taddspell \"cybXivilaiMagicka\"\n\t\tcast \"cybXivilaiMagicka\" \"cybXivilaiBoss\"\n\tendif\nendif\n\nEnd cybXivilaiFight"
   },
   {
     "type": "Spell",
@@ -1363,6 +1423,49 @@
   {
     "type": "Spell",
     "flags": "",
+    "id": "cybFadathramAB",
+    "name": "Fadathram Ability",
+    "effects": [
+      {
+        "magic_effect": "BoundBattleAxe",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "RestoreFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 5,
+        "max_magnitude": 10
+      },
+      {
+        "magic_effect": "RestoreHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      }
+    ],
+    "data": {
+      "spell_type": "Ability",
+      "cost": 0,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
     "id": "cybGSboost",
     "name": "GS Boost",
     "effects": [
@@ -1721,6 +1824,39 @@
   {
     "type": "Spell",
     "flags": "",
+    "id": "cybLichDispel",
+    "name": "Spell Nullification",
+    "effects": [
+      {
+        "magic_effect": "Dispel",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 12,
+        "duration": 0,
+        "min_magnitude": 100,
+        "max_magnitude": 100
+      },
+      {
+        "magic_effect": "SpellAbsorption",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 5,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 0,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
     "id": "cybLichPoisonAV",
     "name": "Corrosive Cloud",
     "effects": [
@@ -1825,29 +1961,6 @@
       "spell_type": "Spell",
       "cost": 70,
       "flags": ""
-    }
-  },
-  {
-    "type": "Spell",
-    "flags": "",
-    "id": "cybLichSummonAV",
-    "name": "Lich Summon",
-    "effects": [
-      {
-        "magic_effect": "SummonSkeleton",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 1,
-        "max_magnitude": 1
-      }
-    ],
-    "data": {
-      "spell_type": "Ability",
-      "cost": 0,
-      "flags": "ALWAYS_SUCCEEDS"
     }
   },
   {
@@ -2257,6 +2370,440 @@
   {
     "type": "Spell",
     "flags": "",
+    "id": "cybTerisFortify",
+    "name": "Crusader's Path",
+    "effects": [
+      {
+        "magic_effect": "FortifyAttribute",
+        "skill": "None",
+        "attribute": "Strength",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 20,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "FortifyAttribute",
+        "skill": "None",
+        "attribute": "Agility",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "FortifyHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 45,
+        "min_magnitude": 60,
+        "max_magnitude": 60
+      },
+      {
+        "magic_effect": "WeaknessToMagicka",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 20,
+        "min_magnitude": 20,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "WeaknessToFire",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 20,
+        "min_magnitude": 20,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 3,
+        "min_magnitude": 15,
+        "max_magnitude": 15
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 40,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "cybXivilaiBoostAV",
+    "name": "Xivilai Abilities",
+    "effects": [
+      {
+        "magic_effect": "FortifyMagickaMultiplier",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 40,
+        "max_magnitude": 40
+      },
+      {
+        "magic_effect": "RestoreMagicka",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 2
+      },
+      {
+        "magic_effect": "RestoreFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 5,
+        "max_magnitude": 5
+      }
+    ],
+    "data": {
+      "spell_type": "Ability",
+      "cost": 0,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "cybXivilaiDoomAV",
+    "name": "Doombolt",
+    "effects": [
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 10,
+        "duration": 10,
+        "min_magnitude": 15,
+        "max_magnitude": 15
+      },
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 10,
+        "duration": 10,
+        "min_magnitude": 15,
+        "max_magnitude": 15
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 100,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "cybXivilaiMagicka",
+    "name": "Magicka Feeder",
+    "effects": [
+      {
+        "magic_effect": "ResistMagicka",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      },
+      {
+        "magic_effect": "SpellAbsorption",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 70,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "cybXivilaiRestore",
+    "name": "Daedric Feeding",
+    "effects": [
+      {
+        "magic_effect": "RestoreHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 15,
+        "min_magnitude": 15,
+        "max_magnitude": 15
+      },
+      {
+        "magic_effect": "AbsorbHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 5,
+        "duration": 0,
+        "min_magnitude": 40,
+        "max_magnitude": 50
+      },
+      {
+        "magic_effect": "AbsorbFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 5,
+        "duration": 0,
+        "min_magnitude": 40,
+        "max_magnitude": 50
+      },
+      {
+        "magic_effect": "RestoreAttribute",
+        "skill": "None",
+        "attribute": "Strength",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 5,
+        "min_magnitude": 5,
+        "max_magnitude": 10
+      },
+      {
+        "magic_effect": "RestoreAttribute",
+        "skill": "None",
+        "attribute": "Speed",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 5,
+        "min_magnitude": 5,
+        "max_magnitude": 10
+      },
+      {
+        "magic_effect": "RestoreAttribute",
+        "skill": "None",
+        "attribute": "Agility",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 5,
+        "min_magnitude": 5,
+        "max_magnitude": 10
+      },
+      {
+        "magic_effect": "RestoreAttribute",
+        "skill": "None",
+        "attribute": "Willpower",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 5,
+        "min_magnitude": 5,
+        "max_magnitude": 10
+      },
+      {
+        "magic_effect": "RestoreAttribute",
+        "skill": "None",
+        "attribute": "Intelligence",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 5,
+        "min_magnitude": 5,
+        "max_magnitude": 10
+      },
+      {
+        "magic_effect": "RestoreAttribute",
+        "skill": "None",
+        "attribute": "Endurance",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 5,
+        "min_magnitude": 5,
+        "max_magnitude": 10
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 50,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "cybXivilaiSummonAV",
+    "name": "Flame Summons",
+    "effects": [
+      {
+        "magic_effect": "FireShield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "SummonDremora",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "SummonFlameAtronach",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 70,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "cybXivilaiSummonAV2",
+    "name": "Frost Summons",
+    "effects": [
+      {
+        "magic_effect": "FrostShield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "SummonDremora",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "SummonFrostAtronach",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "ResistFrost",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 70,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "cybXivilaiSummonAV3",
+    "name": "Storm Summons",
+    "effects": [
+      {
+        "magic_effect": "LightningShield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "SummonDremora",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "SummonStormAtronach",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "ResistShock",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 70,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
     "id": "cyb_TaluriSpell",
     "name": "Velas Revenge",
     "effects": [
@@ -2643,6 +3190,84 @@
   {
     "type": "Weapon",
     "flags": "",
+    "id": "cybFadatramAxe",
+    "name": "Fadatram's War Axe",
+    "script": "",
+    "mesh": "TR\\w\\TR_w_adamant_waraxe.NIF",
+    "icon": "TR\\w\\TR_w_adamant_axe.dds",
+    "enchanting": "cybFadatramAxe_en",
+    "data": {
+      "weight": 33.0,
+      "value": 5500,
+      "weapon_type": "AxeOneHand",
+      "health": 2900,
+      "speed": 1.25,
+      "reach": 1.0,
+      "enchantment": 100,
+      "chop_min": 1,
+      "chop_max": 35,
+      "slash_min": 1,
+      "slash_max": 19,
+      "thrust_min": 1,
+      "thrust_max": 5,
+      "flags": "IGNORES_NORMAL_WEAPON_RESISTANCE"
+    }
+  },
+  {
+    "type": "Weapon",
+    "flags": "",
+    "id": "cybTerisWarhammer",
+    "name": "Silver Longhammer of Holy Wrath",
+    "script": "",
+    "mesh": "tr\\w\\tr_w_silver_longhmr.nif",
+    "icon": "tr\\w\\tr_w_silver_longhmr.dds",
+    "enchanting": "cybTerisWarhammer_en",
+    "data": {
+      "weight": 32.0,
+      "value": 4000,
+      "weapon_type": "BluntTwoClose",
+      "health": 2000,
+      "speed": 1.0,
+      "reach": 1.8,
+      "enchantment": 70,
+      "chop_min": 1,
+      "chop_max": 30,
+      "slash_min": 1,
+      "slash_max": 28,
+      "thrust_min": 1,
+      "thrust_max": 8,
+      "flags": "IGNORES_NORMAL_WEAPON_RESISTANCE | SILVER"
+    }
+  },
+  {
+    "type": "Weapon",
+    "flags": "",
+    "id": "cybXivilaiMace",
+    "name": "Daedric Disintegrator",
+    "script": "",
+    "mesh": "w\\W_mace_daedric.nif",
+    "icon": "w\\Tx_mace_daedric.tga",
+    "enchanting": "cybXivilaiMace_en",
+    "data": {
+      "weight": 45.0,
+      "value": 35000,
+      "weapon_type": "BluntOneHand",
+      "health": 4800,
+      "speed": 1.3,
+      "reach": 1.0,
+      "enchantment": 150,
+      "chop_min": 3,
+      "chop_max": 30,
+      "slash_min": 3,
+      "slash_max": 30,
+      "thrust_min": 2,
+      "thrust_max": 4,
+      "flags": "IGNORES_NORMAL_WEAPON_RESISTANCE"
+    }
+  },
+  {
+    "type": "Weapon",
+    "flags": "",
     "id": "cyb_RetheranAxe",
     "name": "Dwemer War Axe of Vengeance",
     "script": "cybRetheranAxeS",
@@ -2735,6 +3360,83 @@
       "attack3": [
         20,
         60
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "AV_FadathramGuardian",
+    "name": "Skeleton Guardian",
+    "script": "cybFadathramGuard",
+    "mesh": "r\\Skeleton.NIF",
+    "inventory": [
+      [
+        1,
+        "ingred_bonemeal_01"
+      ],
+      [
+        3,
+        "random_bonemeal"
+      ],
+      [
+        1,
+        "cybFadatramAxe"
+      ],
+      [
+        1,
+        "bonemold_towershield"
+      ]
+    ],
+    "spells": [
+      "immune to poison",
+      "immune to disease",
+      "immune to frost",
+      "resist shock_50"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 100,
+      "flee": 0,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [],
+    "travel_destinations": [],
+    "sound": "skeleton",
+    "scale": 1.1,
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 1,
+    "data": {
+      "creature_type": "Undead",
+      "level": 20,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 100,
+      "speed": 65,
+      "endurance": 100,
+      "personality": 50,
+      "luck": 50,
+      "health": 250,
+      "magicka": 30,
+      "fatigue": 1000,
+      "soul": 200,
+      "combat": 100,
+      "magic": 20,
+      "stealth": 50,
+      "attack1": [
+        20,
+        40
+      ],
+      "attack2": [
+        20,
+        40
+      ],
+      "attack3": [
+        20,
+        40
       ],
       "gold": 0
     }
@@ -3310,7 +4012,7 @@
       "strength": 100,
       "intelligence": 100,
       "willpower": 100,
-      "agility": 50,
+      "agility": 60,
       "speed": 30,
       "endurance": 100,
       "personality": 100,
@@ -3412,6 +4114,85 @@
   },
   {
     "type": "Creature",
+    "flags": "",
+    "id": "AV_XivilaiBoss",
+    "name": "Xivilai Jetero",
+    "script": "cybXIvilaiFight",
+    "mesh": "tr\\cr\\tr_xivilai.nif",
+    "inventory": [
+      [
+        1,
+        "random_daedra_heart"
+      ],
+      [
+        1,
+        "daedric_towershield"
+      ],
+      [
+        1,
+        "cybXivilaiMace"
+      ]
+    ],
+    "spells": [
+      "immune to normal weapons",
+      "resist fire_75",
+      "resist frost_50",
+      "resist shock_50",
+      "immune to poison",
+      "immune to paralysis",
+      "reflect_20",
+      "cybXivilaiBoostAV",
+      "cybXivilaiDoomAV",
+      "cybXivilaiRestore"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 0,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [],
+    "travel_destinations": [],
+    "sound": "",
+    "scale": 1.1,
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 50,
+      "strength": 125,
+      "intelligence": 100,
+      "willpower": 100,
+      "agility": 100,
+      "speed": 70,
+      "endurance": 150,
+      "personality": 75,
+      "luck": 50,
+      "health": 600,
+      "magicka": 600,
+      "fatigue": 1000,
+      "soul": 500,
+      "combat": 100,
+      "magic": 100,
+      "stealth": 100,
+      "attack1": [
+        25,
+        80
+      ],
+      "attack2": [
+        25,
+        80
+      ],
+      "attack3": [
+        25,
+        80
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
     "flags": "PERSISTENT",
     "id": "av_clatterbones",
     "name": "Clatterbones",
@@ -3477,6 +4258,29 @@
         21
       ],
       "gold": 0
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "AV_SloadScroll_en",
+    "effects": [
+      {
+        "magic_effect": "CommandCreature",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 1350,
+      "max_charge": 1350,
+      "flags": ""
     }
   },
   {
@@ -3674,6 +4478,82 @@
   {
     "type": "Enchanting",
     "flags": "",
+    "id": "cybFadathramArmor_en",
+    "effects": [
+      {
+        "magic_effect": "BoundHelm",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "FortifySkill",
+        "skill": "MediumArmor",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 35,
+        "max_magnitude": 40
+      },
+      {
+        "magic_effect": "FortifyHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 40,
+        "max_magnitude": 50
+      }
+    ],
+    "data": {
+      "enchant_type": "CastWhenUsed",
+      "cost": 50,
+      "max_charge": 250,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "cybFadatramAxe_en",
+    "effects": [
+      {
+        "magic_effect": "AbsorbAttribute",
+        "skill": "None",
+        "attribute": "Strength",
+        "range": "OnTouch",
+        "area": 5,
+        "duration": 15,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      },
+      {
+        "magic_effect": "AbsorbSkill",
+        "skill": "Block",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 5,
+        "duration": 15,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnStrike",
+      "cost": 35,
+      "max_charge": 350,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
     "id": "cybGSring_enc",
     "effects": [
       {
@@ -3780,6 +4660,49 @@
   {
     "type": "Enchanting",
     "flags": "",
+    "id": "cybTerisWarhammer_en",
+    "effects": [
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 20,
+        "max_magnitude": 30
+      },
+      {
+        "magic_effect": "Blind",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 2,
+        "min_magnitude": 20,
+        "max_magnitude": 30
+      },
+      {
+        "magic_effect": "Blind",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 20,
+        "max_magnitude": 25
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnStrike",
+      "cost": 35,
+      "max_charge": 350,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
     "id": "cybVelasAmulet_en",
     "effects": [
       {
@@ -3808,6 +4731,49 @@
       "cost": 1,
       "max_charge": 1,
       "flags": ""
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "cybXivilaiMace_en",
+    "effects": [
+      {
+        "magic_effect": "DisintegrateArmor",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 60,
+        "max_magnitude": 90
+      },
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 15,
+        "max_magnitude": 15
+      },
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 15,
+        "max_magnitude": 15
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnStrike",
+      "cost": 60,
+      "max_charge": 600,
+      "flags": "AUTO_CALCULATE"
     }
   },
   {
@@ -4242,6 +5208,125 @@
   {
     "type": "Npc",
     "flags": "",
+    "id": "AV_FadathramF",
+    "name": "Farvam Fadathram",
+    "script": "AV_FadathramScr",
+    "mesh": "",
+    "inventory": [
+      [
+        1,
+        "T_De_Ex_Pants_02"
+      ],
+      [
+        1,
+        "T_De_Ep_Shirt_02"
+      ],
+      [
+        1,
+        "bonemold_greaves"
+      ],
+      [
+        1,
+        "bonemold_pauldron_r"
+      ],
+      [
+        1,
+        "bonemold_pauldron_l"
+      ],
+      [
+        1,
+        "cybFadathramArmor"
+      ],
+      [
+        1,
+        "bonemold_bracer_left"
+      ],
+      [
+        1,
+        "bonemold_bracer_right"
+      ],
+      [
+        1,
+        "bonemold_boots"
+      ]
+    ],
+    "spells": [
+      "cybFadathramAB",
+      "immune to disease",
+      "immune to paralysis",
+      "resist magicka_50"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 30,
+      "flee": 0,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [],
+    "travel_destinations": [],
+    "race": "Dark Elf",
+    "class": "Warrior",
+    "faction": "",
+    "head": "T_B_De_HeadMaleTR_37",
+    "hair": "T_B_De_HairMaleTR_23",
+    "npc_flags": "IS_BASE",
+    "blood_type": 0,
+    "data": {
+      "level": 35,
+      "stats": {
+        "attributes": [
+          100,
+          60,
+          100,
+          125,
+          90,
+          125,
+          75,
+          40
+        ],
+        "skills": [
+          90,
+          5,
+          125,
+          50,
+          75,
+          75,
+          100,
+          75,
+          60,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          25,
+          5,
+          75,
+          50,
+          50,
+          50,
+          50,
+          5,
+          50,
+          75
+        ],
+        "health": 350,
+        "magicka": 0,
+        "fatigue": 450
+      },
+      "disposition": 50,
+      "reputation": 20,
+      "rank": 0,
+      "gold": 0
+    }
+  },
+  {
+    "type": "Npc",
+    "flags": "",
     "id": "AV_KOTDArch",
     "name": "Nance Bero",
     "script": "nolore",
@@ -4310,7 +5395,7 @@
     "flags": "",
     "id": "AV_KOTDArchAssist",
     "name": "Jilammu",
-    "script": "nolore",
+    "script": "AV_JilammuSc",
     "mesh": "",
     "inventory": [
       [
@@ -4377,7 +5462,7 @@
     "inventory": [
       [
         1,
-        "T_Imp_Silver_Longhammer_01"
+        "cybTerisWarhammer"
       ],
       [
         1,
@@ -4404,12 +5489,16 @@
         "T_De_BonemoldSacred_Cuirass_01"
       ],
       [
-        2,
+        1,
+        "p_restore_health_e"
+      ],
+      [
+        1,
         "p_restore_health_q"
       ],
       [
         1,
-        "p_restore_fatigue_q"
+        "T_EnSc_Com_DeificChrisom"
       ],
       [
         1,
@@ -4425,9 +5514,8 @@
       ]
     ],
     "spells": [
-      "firebloom",
-      "hearth heal",
-      "shockbloom"
+      "cybTerisFortify",
+      "rapid regenerate"
     ],
     "ai_data": {
       "hello": 30,
@@ -4459,10 +5547,54 @@
     "faction": "AV_KOTD",
     "head": "b_n_dark elf_m_head_07",
     "hair": "b_n_dark elf_m_hair_03",
-    "npc_flags": "IS_BASE | AUTO_CALCULATE",
+    "npc_flags": "IS_BASE",
     "blood_type": 0,
     "data": {
       "level": 25,
+      "stats": {
+        "attributes": [
+          100,
+          80,
+          100,
+          100,
+          70,
+          100,
+          60,
+          40
+        ],
+        "skills": [
+          50,
+          5,
+          100,
+          50,
+          85,
+          50,
+          50,
+          50,
+          50,
+          70,
+          70,
+          5,
+          5,
+          5,
+          5,
+          70,
+          5,
+          5,
+          5,
+          50,
+          25,
+          25,
+          25,
+          25,
+          5,
+          25,
+          50
+        ],
+        "health": 250,
+        "magicka": 160,
+        "fatigue": 400
+      },
       "disposition": 50,
       "reputation": 10,
       "rank": 3,
@@ -5257,6 +6389,31 @@
     }
   },
   {
+    "type": "Armor",
+    "flags": "",
+    "id": "cybFadathramArmor",
+    "name": "Fadathram's Bonemold Cuirass",
+    "script": "",
+    "mesh": "a\\A_Bonemold_Gah_Julan_CGND.NIF",
+    "icon": "a\\TX_Bonemold_Gah_Julan_c.tga",
+    "enchanting": "cybFadathramArmor_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_bonemold_gah_julan_c",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 24.0,
+      "value": 3600,
+      "health": 510,
+      "enchantment": 160,
+      "armor_rating": 17
+    }
+  },
+  {
     "type": "Clothing",
     "flags": "",
     "id": "AV_VelasFamilyAmulet",
@@ -5381,6 +6538,24 @@
     "name": "",
     "script": "",
     "mesh": "ashvigil/av_tarpit_small_r.nif"
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "AV_SloadScroll",
+    "name": "D'lgotha’s Scroll of Banishment",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "AV_SloadScroll_en",
+    "text": "<DIV ALIGN=\"LEFT\"><BR><BR>\n[Obscure text in the language of the Sload.]<BR>\n<BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 756,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
   },
   {
     "type": "Book",
@@ -8768,6 +9943,161 @@
   {
     "type": "Dialogue",
     "flags": "",
+    "id": "AV_pocket_realm",
+    "dialogue_type": "Journal"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "271542871715644801741131189099",
+    "prev_id": "",
+    "next_id": "396016845415603792030406525532",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "The Pocket Realm",
+    "quest_state": "Name",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "396016845415603792030406525532",
+    "prev_id": "271542871715644801741131189099",
+    "next_id": "37815834172673675297878683506",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 10,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "I entered the pocket realm created by D’lgotha. The spirit of Farvam Fadathram was imprisoned there. He told me that his ashes were used to create the Clatterbones and that the undead servant is loyal only to the Sload.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "37815834172673675297878683506",
+    "prev_id": "396016845415603792030406525532",
+    "next_id": "302963200613946363602055766149",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "I freed the spirit of Farvam Fadathram. Before he escaped the pocket realm, he gave me an enchanted cuirass. However, the Clatterbones was destroyed.",
+    "quest_state": "Finished",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "302963200613946363602055766149",
+    "prev_id": "37815834172673675297878683506",
+    "next_id": "345836059016226814409398481898",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "I destroyed the spirit of Farvam Fadathram in the pocket realm. The Clatterbones is now fully loyal to me.",
+    "quest_state": "Finished",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "345836059016226814409398481898",
+    "prev_id": "302963200613946363602055766149",
+    "next_id": "75094088904712616570608097907",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "I convinced the spirit of Farvam Fadathram to join me. He swore an oath to destroy D’lgotha. The Clatterbones is now empowered.",
+    "quest_state": "Finished",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "75094088904712616570608097907",
+    "prev_id": "345836059016226814409398481898",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 45,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "I forced the spirit of Farvam Fadathram to serve me instead of D’lgotha. The Clatterbones is now empowered.",
+    "quest_state": "Finished",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "Dialogue",
+    "flags": "",
     "id": "corprus disease",
     "dialogue_type": "Topic"
   },
@@ -9190,7 +10520,7 @@
     "speaker_id": "",
     "speaker_race": "",
     "speaker_class": "",
-    "speaker_faction": "0",
+    "speaker_faction": "",
     "speaker_cell": "Maar Gan, Andus Tradehouse",
     "player_faction": "Temple",
     "sound_path": "",
@@ -9248,7 +10578,7 @@
     "speaker_id": "",
     "speaker_race": "",
     "speaker_class": "",
-    "speaker_faction": "0",
+    "speaker_faction": "",
     "speaker_cell": "Molag Mar, Saetring the Nord: Smith",
     "player_faction": "Temple",
     "sound_path": "",
@@ -9306,7 +10636,7 @@
     "speaker_id": "",
     "speaker_race": "",
     "speaker_class": "",
-    "speaker_faction": "0",
+    "speaker_faction": "",
     "speaker_cell": "Molag Mar, Vasesius Viciulus: Trader",
     "player_faction": "Temple",
     "sound_path": "",
@@ -9364,7 +10694,7 @@
     "speaker_id": "",
     "speaker_race": "",
     "speaker_class": "",
-    "speaker_faction": "0",
+    "speaker_faction": "",
     "speaker_cell": "Molag Mar, Armigers Stronghold",
     "player_faction": "Temple",
     "sound_path": "",
@@ -9469,8 +10799,50 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Worms like this one are usually not welcome here. This is not true for the entirety of Morrowind, though. There are places where much business is done between the worms and the Dunmer. We are very far from the fields of Deshaan, but it suits this one’s plans just fine.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_meet_the_boss",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
     "script_text": ""
+  },
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Greeting 0",
+    "dialogue_type": "Greeting"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3811258965478978060533960680",
+    "prev_id": "16043312532573123088",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_FadathramF",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Who comes here? Are you one of the necromancer’s servants? Why have you come to this cursed place?",
+    "filters": [],
+    "script_text": "addtopic \"this cursed place\""
   },
   {
     "type": "Dialogue",
@@ -12099,7 +13471,7 @@
         }
       }
     ],
-    "script_text": "AddTopic \"work\"\nAddTopic \"forgive the humbleness\"\nAddTopic \"D'lgotha\"\n\n"
+    "script_text": "AddTopic \"work\"\nAddTopic \"forgive the humbleness\"\nAddTopic \"D'lgotha\""
   },
   {
     "type": "DialogueInfo",
@@ -13192,7 +14564,19 @@
     "player_faction": "",
     "sound_path": "",
     "text": "It is this one’s vocation, yes. Necromancy offers so many opportunities. A necromancer may find servants even in places which the others would ignore, and the loyalty of revenants is easily secured by skill and will alone. That makes matters so much simpler than in the case of mortal servants. Do not take this the wrong way, for this one meant no offence. In fact, this one values mortals with proven loyalty and skill highly. It is just unfortunate that even some skilled individuals are unable to overcome superstition. So much wasted potential.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_meet_the_boss",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
     "script_text": "AddTopic \"necromancy\""
   },
   {
@@ -13366,7 +14750,19 @@
     "player_faction": "",
     "sound_path": "",
     "text": "This one is a worm called %Name. Pleasure to meet you. As many other worms, this one is a practitioner of necromancy.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_meet_the_boss",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
     "script_text": "AddTopic \"necromancy\"\nAddTopic \"D'lgotha\""
   },
   {
@@ -14345,7 +15741,19 @@
     "player_faction": "",
     "sound_path": "",
     "text": "The lesser minions are but pawns. The greater Daedra are powerful beings that cannot be trusted. Their ways are never clear, but this one is old enough to know that Daedra give with one hand and take with the other. Their boons are fleeting, but their curses last longer than most mortals can even comprehend. Dunmer veneration of the Daedra is a trap, and none fall into that trap more readily than the Dunmer of Deshaan. House Dres is full of entrepreneurs who know how to make beneficial deals with worms and their fellow Dunmer alike. For that, they deserve praise. For their Daedra worship, they deserve mockery. This one believes that the slavers will become the slaves. They are blind not to see it.   ",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_sload_orb",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
     "script_text": ""
   },
   {
@@ -19019,7 +20427,19 @@
     "player_faction": "",
     "sound_path": "",
     "text": "This one is aware of the trial and its consequences. There are no disruptions here. These are opportunities, but only for those whose judgement is not impaired.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_meet_the_boss",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
     "script_text": ""
   },
   {
@@ -25588,7 +27008,7 @@
     "flags": "",
     "id": "937864445014349348801096282127",
     "prev_id": "270441179216929088429031526788",
-    "next_id": "37506048871130270032117673108",
+    "next_id": "419922079618020880847835988987",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -25610,8 +27030,55 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "37506048871130270032117673108",
+    "id": "419922079618020880847835988987",
     "prev_id": "937864445014349348801096282127",
+    "next_id": "37506048871130270032117673108",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "AV_KOTDArchAssist",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "He's been good to me, %PCName. These new clothes? They're a gift from Keerin.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "AV_KOTDLPP",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "JilammuClothes",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "37506048871130270032117673108",
+    "prev_id": "419922079618020880847835988987",
     "next_id": "1401816148771875791760097751",
     "data": {
       "dialogue_type": "Topic",
@@ -31231,6 +32698,53 @@
     "flags": "",
     "id": "329025919515901123382050333571",
     "prev_id": "36986361836613122738430434377",
+    "next_id": "213974956514268924293157055122",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_Sload",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Already dealt with.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_sload_staff",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "AV_LichP",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "213974956514268924293157055122",
+    "prev_id": "329025919515901123382050333571",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -31247,7 +32761,19 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Liches are not like most undead. Their nature is not that of servants. Occasionally, some sort of mutually beneficial pact may be formed, and they become allies. Ephemeral ones, as this one found. Goron Velas will not become this one’s ally. He will certainly declare you as his enemy as well. If you find him, do not expect a warm welcome.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_sload_staff",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
     "script_text": ""
   },
   {
@@ -32606,7 +34132,19 @@
     "player_faction": "",
     "sound_path": "",
     "text": "It may feel cozy, but this place is not a permanent residence. This one stays here for work purposes. When work is done, this one will move to much more suitable accommodations. All part of the bigger plan.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_meet_the_boss",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
     "script_text": "AddTopic \"the bigger plan\""
   },
   {
@@ -32683,7 +34221,19 @@
     "player_faction": "",
     "sound_path": "",
     "text": "This one always has a plan. Often more than one. For now, it is best to focus on our current arrangements.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_meet_the_boss",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
     "script_text": ""
   },
   {
@@ -34518,7 +36068,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "This one is glad you have come. As an ever curious worm, this one has been studying the land. It appears that the nature of the studies made the others curious as well. Curiosity is just like resourcefulness. Appreciated in allies, not in enemies. There is a lich called Goron Velas which now considers himself this one’s rival. He presumes too much. He harbors a misconception about becoming this one’s equal, but so far, he has remained in hiding. This one is not certain whether the Andas Tomb is the lich’s lair, but it appears so. As this one’s agent, %PCName will find the lich and dispose of him. The creature has an enchanted staff. Bring it to this one.\n",
+    "text": "This one is glad you have come. As an ever curious worm, this one has been studying the land. It appears that the nature of the studies made the others curious as well. Curiosity is just like resourcefulness. Appreciated in allies, not in enemies. There is a lich called Goron Velas which now considers himself this one’s rival. He presumes too much. He harbors a misconception about becoming this one’s equal, but so far, he has remained in hiding. This one is not certain whether the Andas Tomb is the lich’s lair, but it appears so. As this one’s agent, %PCName will find the lich and dispose of him. The creature has an enchanted staff. Bring it to this one.",
     "filters": [
       {
         "index": 3,
@@ -34873,5 +36423,1205 @@
       }
     ],
     "script_text": ""
+  },
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "N'Gasta! Kvata! Kvakis!",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "62403281404627383560786106590",
+    "prev_id": "",
+    "next_id": "15933222402670778828110877344",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_Sload",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "You should know that this book contains several references which worms like this one consider humorous. This one believes that most of the aspiring necromancers among the locals are not aware of them due to errors which appear during translation. There are also things which are easy to miss here, but useful for those who are observant enough. This one will show you some of them and expand your grasp of Conjuration.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "SloadNgasta",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_meet_the_boss",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcConjuration",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "player->modconjuration 1\nMessagebox, \"Your Conjuration skill was increased by 1.\"\nset SloadNgasta to 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15933222402670778828110877344",
+    "prev_id": "62403281404627383560786106590",
+    "next_id": "18125704906786148194175339190",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_Sload",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "You should know that this book contains several references which worms like this one consider humorous. This one believes that most of the aspiring necromancers among the locals are not aware of them due to errors which appear during translation. There are also things which are easy to miss here, but can be useful for those who are observant enough. Still, this one doubts you would learn anything new from them, considering your considerable knowledge about Conjuration.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "SloadNgasta",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_meet_the_boss",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcConjuration",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "set SloadNgasta to 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18125704906786148194175339190",
+    "prev_id": "15933222402670778828110877344",
+    "next_id": "408408496011711983276445267331",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_Sload",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[D'lgotha emits a sound which seems like a chortle.] Are you a collector, %PCName? This one heard that the book is popular on Vvardenfell among those who are eager to learn about necromancy. N’Gasta was a skilled and ambitious worm. This one has less kind words to say about the Daedric master he served. The powers displayed by Clavicus Vile are immense and he is a great collector of souls. However, the Daedric Lord is far too cunning and deceitful for this one to ever consider making a pact with him. There are other ways of gaining power. They require more patience, but will yield great results.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "SloadNgasta",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_NGastaKvataKvakis_o",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_meet_the_boss",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
+    "script_text": "Choice \"Continue\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "408408496011711983276445267331",
+    "prev_id": "18125704906786148194175339190",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_Sload",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[D'lgotha emits a sound which seems like a chortle.] Are you a collector, %PCName? This one heard that the book is popular on Vvardenfell among those who are eager to learn about necromancy. N’Gasta was a skilled and ambitious worm. This one has less kind words to say about the Daedric master he served. The powers displayed by Clavicus Vile are immense and he is a great collector of souls. However, the Daedric Lord is far too cunning and deceitful for this one to ever consider making a pact with him. There are other ways of gaining power. They require more patience, but will yield great results.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "SloadNgasta",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_NGastaKvataKvakis_c",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_meet_the_boss",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
+    "script_text": "Choice \"Continue\" 1"
+  },
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Flask of Lillandril",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "147558948711265575949153820955",
+    "prev_id": "",
+    "next_id": "15728506266028643028847059333",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_Sload",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Excellent. Your cooperation is greatly appreciated. This one will study the artifact now. Here is what was promised. ",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "SloadFlask",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "T_Dae_UNI_FlaskLillandril",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_meet_the_boss",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "player->additem \"gold_001\" 10000\nplayer->additem \"AV_SloadScroll\" 5\nplayer->removeitem \"T_Dae_UNI_FlaskLillandril\" 1\nplayer->removespell \"T_Dae_Ab_Lillandril\"\nset SloadFlask to 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15728506266028643028847059333",
+    "prev_id": "147558948711265575949153820955",
+    "next_id": "300024729114768605164243822572",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_Sload",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "That is disappointing. Since you conveniently brought the Flask here, it would be foolish not to use such an opportunity. This one will not let you leave alive.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "SloadFlask",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "T_Dae_UNI_FlaskLillandril",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_meet_the_boss",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "SetFight 100\nStartCombat player\nset SloadFlask to 2\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "300024729114768605164243822572",
+    "prev_id": "15728506266028643028847059333",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_Sload",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "You have the Flask? What an unexpected turn of events. This one did not expect to see it for a long time. It is said that the Flask of Lillandril once led to the undoing of N’Gasta himself. An artifact of great power, to be sure. To see it in your possession speaks highly of your abilities. This one has need of the Flask. It will play a role in the bigger plan. You will be rewarded, of course. This one will provide you with a lot of gold and with several powerful scrolls of this one’s design. The scrolls which can banish dangerous Daedric minions.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "SloadFlask",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "T_Dae_UNI_FlaskLillandril",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_meet_the_boss",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
+    "script_text": "Choice \"[Give him the Flask of Lillandril.]\" 1\nChoice \"[Refuse to give him the Flask of Lillandril.]\" 2"
+  },
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "this cursed place",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "184816203416245447688114174991",
+    "prev_id": "",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_FadathramF",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No one has ever come here before. No one except the Sload. This is my prison. The necromancer created this place to delight in my torment, I guess. I died a long time ago. My remains were kept in the ancestral tomb of my family, located in a place where they could be used to sustain the Ghostfence and help the Dunmer people. That was a proper fate for a warrior. Not… whatever this is. But then some wretch ransacked the ancestral tomb and stole my ashes, as my tormentor loves to remind me. The Sload feels me with disgust, but I despise grave robbers even more.",
+    "filters": [],
+    "script_text": "addtopic \"delight in my torment\""
+  },
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "delight in my torment",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "180166032915098723370449700490",
+    "prev_id": "",
+    "next_id": "20316285126018460217585003739",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_FadathramF",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No, it can’t be. I won’t allow this! I will fight! I will… serve my new master.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 13
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "FadathramRoll",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "journal \"AV_pocket_realm\" 45\n\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20316285126018460217585003739",
+    "prev_id": "180166032915098723370449700490",
+    "next_id": "328798222412524922206174566220",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_FadathramF",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No! Sload's magic prevents me from doing him any harm, but it doesn’t protect you. Not here. Not now. I spit on you, n’wah!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 13
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "FadathramRoll",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "setfight 100\nstartcombat player\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "328798222412524922206174566220",
+    "prev_id": "20316285126018460217585003739",
+    "next_id": "20940181168291172120755386347",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_FadathramF",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "What’s happening? What are you doing?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 14
+        }
+      }
+    ],
+    "script_text": "set FadathramRoll to 1\n\nChoice \"Submit. Your will is nothing compared to mine here.\" 13\nChoice \"I welcome you as my servant.\" 13"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20940181168291172120755386347",
+    "prev_id": "328798222412524922206174566220",
+    "next_id": "252412898812816713305152284052",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_FadathramF",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "What? That’s your plan? If you think I’ll accept this, you’re truly delusional. I won’t succu—",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcWillpower",
+        "comparison": "Greater",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": "Choice \"Continue\" 14"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "252412898812816713305152284052",
+    "prev_id": "20940181168291172120755386347",
+    "next_id": "63807227602054589478287548123",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_FadathramF",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "What? That’s your plan? If you think I’ll accept this, you’re truly delusional. You’ve miscalculated. Sload's magic prevents me from doing him any harm, but it doesn’t protect you. Not here. Not now. I spit on you, n’wah!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "setfight 100\nstartcombat player\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "63807227602054589478287548123",
+    "prev_id": "252412898812816713305152284052",
+    "next_id": "30953714735421735840174871223",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_FadathramF",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No! Sload's magic prevents me from doing him any harm, but it doesn’t protect you. Not here. Not now. I spit on you, n’wah!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "setfight 100\nstartcombat player\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30953714735421735840174871223",
+    "prev_id": "63807227602054589478287548123",
+    "next_id": "68355606301941184669694041336",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_FadathramF",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Yes. This is a true warrior’s fate. A duel, then. I hope that you prove to be a worthy opponent. Defend yourself!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": "setfight 100\nstartcombat player\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "68355606301941184669694041336",
+    "prev_id": "30953714735421735840174871223",
+    "next_id": "250231004913592695832729923174",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_FadathramF",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "You think so? You’ve miscalculated. Sload's magic prevents me from doing him any harm, but it doesn’t protect you. Not here. Not now.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "setfight 100\nstartcombat player\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "250231004913592695832729923174",
+    "prev_id": "68355606301941184669694041336",
+    "next_id": "33430832317791720529245824319",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_FadathramF",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Is that even possible? Yes… something is different. The shackles which are keeping me in this place seem very weak now. I think my spirit may finally be able to escape. I’ve no idea what fate awaits me then, but it can’t be worse than this cursed place. You have my thanks. I don’t want to be in someone’s debt, even after death. Take my armor. It’s enchanted. It has proven strong enough to endure even in this place. It should serve you well.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "player->additem cybFadathramArmor 1\nplaysound \"mysticism hit\"\njournal \"AV_pocket_realm\" 20\ndisable\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "33430832317791720529245824319",
+    "prev_id": "250231004913592695832729923174",
+    "next_id": "182535340817072513257586900047",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_FadathramF",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "I swear by the ALMSIVI. I swear by my family. I swear by my ancestors. The Sload will die. I dedicate my soul to this goal and accept any fate that destiny has in store for me.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 12
+        }
+      }
+    ],
+    "script_text": "journal \"AV_pocket_realm\" 40\n\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "182535340817072513257586900047",
+    "prev_id": "33430832317791720529245824319",
+    "next_id": "2376942335696483396943571650",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_FadathramF",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "This might even be true. Whatever this state of being is, let it have some purpose. I’ll help you fight the Sload. Creatures like him are abominations with no right to walk on the land which belongs to the Dunmer. I’ll not remain a slave for eternity which comes after death due to some wicked magic. Oh, no.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 11
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSpeechcraft",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      }
+    ],
+    "script_text": "Choice \"Continue\" 12"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2376942335696483396943571650",
+    "prev_id": "182535340817072513257586900047",
+    "next_id": "32790720039939952987472483870",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 95,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_FadathramF",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "This might even be true. Whatever this state of being is, let it have some purpose. I’ll help you fight the Sload. Creatures like him are abominations with no right to walk on the land which belongs to the Dunmer. I’ll not remain a slave for eternity which comes after death due to some wicked magic. Oh, no.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 11
+        }
+      }
+    ],
+    "script_text": "Choice \"Continue\" 12"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32790720039939952987472483870",
+    "prev_id": "2376942335696483396943571650",
+    "next_id": "35807469046321158658579601100",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_FadathramF",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No. I don’t trust you enough. I certainly won’t follow you.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 11
+        }
+      }
+    ],
+    "script_text": "Choice \"As you wish. But I don’t need an undead servant. I’ll let you go free.\" 10\nChoice \"I offered you an alliance. But if you reject it, I’ll banish you.\" 5\nChoice \"You are only a husk. I’ll defeat you in a duel and grant you a warrior’s end.\" 6"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "35807469046321158658579601100",
+    "prev_id": "32790720039939952987472483870",
+    "next_id": "425584878116786819189398728670",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_FadathramF",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "It’s no alliance when I’m blind to the affairs of the wider world. I can only sense glimpses of movement. Combat moves, mostly. There is one primary directive: obey and protect the master. The Sload’s presence is overwhelming. You may think yourself powerful, but you’ll still struggle against such a foe.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Choice \"Actually, I don’t need an undead servant. I’ll let you go free.\" 10\nChoice \"Your abilities are being wasted. If you join me willingly, you’ll become a strong ally and we’ll have a better chance against the Sload.\" 11\nChoice \"I offered you an alliance. But if you reject it, I’ll banish you.\" 5\nChoice \"You are only a husk. I’ll defeat you in a duel and grant you a warrior’s end.\" 6"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "425584878116786819189398728670",
+    "prev_id": "35807469046321158658579601100",
+    "next_id": "13087252642321159584312671824",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_FadathramF",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "It’s no alliance when I’m blind to the affairs of the wider world. I can only sense glimpses of movement. Combat moves, mostly. There is one primary directive: obey and protect the master. The Sload’s presence is overwhelming. I doubt that you are any match for him.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Choice \"Actually, I don’t need an undead servant. I’ll let you go free.\" 10\nChoice \"Your abilities are being wasted. If you join me willingly, you’ll become a strong ally and we’ll have a better chance against the Sload.\" 11\nChoice \"I offered you an alliance. But if you reject it, I’ll banish you.\" 5\nChoice \"You are only a husk. I’ll defeat you in a duel and grant you a warrior’s end.\" 6"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13087252642321159584312671824",
+    "prev_id": "425584878116786819189398728670",
+    "next_id": "344982510015683242559969787104",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_FadathramF",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "What is your idea of freedom? To keep me as a puppet serving you instead of the Sload? I won’t exchange one master for another.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"No. The Sload’s enchantments are already weakened. I don’t need an undead servant. I’ll let you go free.\" 10\nChoice \"If you join me, we can become allies against the Sload.\" 2\nChoice \"The Sload’s enchantments are already weakened. Soon you’ll have a new master.\" 3\nChoice \"No. You are only a husk. I’ll defeat you in a duel and grant you a warrior’s end.\" 6"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "344982510015683242559969787104",
+    "prev_id": "13087252642321159584312671824",
+    "next_id": "34290807781414320384850172126",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_FadathramF",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "What is your idea of freedom? To keep me as a puppet serving you instead of the Sload? I won’t exchange one master for another.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "Choice \"No. The Sload’s enchantments are already weakened. I don’t need an undead servant. I’ll let you go free.\" 10\nChoice \"If you join me, we can become allies against the Sload.\" 2\nChoice \"The Sload’s enchantments are already weakened. Soon you’ll have a new master.\" 3\nChoice \"No. You are only a husk. I’ll defeat you in a duel and grant you a warrior’s end.\" 6"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "34290807781414320384850172126",
+    "prev_id": "344982510015683242559969787104",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_FadathramF",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "I don’t know their kind well, but I’m sure he enjoys it. He used my ashes to create an undead servant loyal only to him. Some evil necromantic ritual. A mockery of sacred Dunmeri tomb guardians. But whatever else can be said about the Sload, he can’t be called weak. I can’t hurt him. I can’t break free. As much as I hate to admit it, he can do with me as he pleases. My greatest defeat came after my death, then.",
+    "filters": [],
+    "script_text": "Choice \"I wasn’t even supposed to reach this place. I can free you from the Sload’s influence.\" 1\nChoice \"I can help you. We can become allies against the Sload.\" 2\nChoice \"You shouldn’t serve the Sload. You should serve me.\" 3\nChoice \"You are in pain. I can free you from your misery.\" 4\nChoice \"I think it’s time to banish you for good.\" 5\n\nif ( getjournalindex \"AV_pocket_realm\" < 10 )\njournal \"AV_pocket_realm\" 10\nendif"
   }
 ]
