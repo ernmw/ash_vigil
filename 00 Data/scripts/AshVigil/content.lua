@@ -3,7 +3,7 @@ AshVigil for OpenMW.
 Copyright (C) 2026 Ash Vigil contributors (see AUTHORS.md)
 
 This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU Affero General Public License as
+it under the terms of the GNU Affero General Public License as.
 published by the Free Software Foundation, either version 3 of the
 License, or (at your option) any later version.
 
@@ -50,6 +50,28 @@ local function onContentFilesLoaded()
               magnitudeMin = 1, magnitudeMax = 1 },
         },
     }
+
+    -- update sload scroll enchantment
+    local original = content.enchantments.records[const.SLOADSCROLL_ENCHANTMENT]
+    if original then
+        content.enchantments.records[const.SLOADSCROLL_ENCHANTMENT] = {
+            type = content.enchantments.TYPE.CastOnce,
+            charge = original.charge,
+            cost = original.cost,
+            isAutocalc = original.isAutocalc,
+            effects = {
+                {
+                    id = "T_mysticism_BanishDae",
+                    range = content.RANGE.Target,
+                    duration = 1,
+                    area = 0,
+                    magnitudeMin = 20,
+                    magnitudeMax = 20,
+                },
+            },
+        }
+    end
+
 end
 
 return {
