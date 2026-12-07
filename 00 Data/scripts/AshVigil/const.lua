@@ -58,5 +58,6 @@ return {
     INSIDE_TOMB_GVAR = "AV_InsideTomb",
     SUMMON_CLATTERBONES_EFFECT = "AV_summon_clatterbones_effect",
     SUMMON_CLATTERBONES_SPELL = "AV_summon_clatterbones_spell",
-    CLATTERBONES_MWSCRIPT = "AV_clatterbones_script"
+    CLATTERBONES_MWSCRIPT = "AV_clatterbones_script",
+    SLOADSCROLL_ENCHANTMENT = "AV_SloadScroll_en"
 }
