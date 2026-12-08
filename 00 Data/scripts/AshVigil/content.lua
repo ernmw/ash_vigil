@@ -3,7 +3,7 @@ AshVigil for OpenMW.
 Copyright (C) 2026 Ash Vigil contributors (see AUTHORS.md)
 
 This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU Affero General Public License as.
+it under the terms of the GNU Affero General Public License as
 published by the Free Software Foundation, either version 3 of the
 License, or (at your option) any later version.
 
@@ -67,6 +67,55 @@ local function onContentFilesLoaded()
                     area = 0,
                     magnitudeMin = 20,
                     magnitudeMax = 20,
+                },
+            },
+        }
+    end
+
+    -- special critter abilities
+    local originalSpell = content.spells.records[const.REFLECT_DAMAGE_SPELL]
+    if originalSpell then
+        content.spells.records[const.REFLECT_DAMAGE_SPELL] = {
+            name = originalSpell.name,
+            cost = 50,
+            effects = {
+                {
+                    id = "T_mysticism_ReflectDmg",
+                    range = content.RANGE.Self,
+                    duration = 30,
+                    area = 0,
+                    magnitudeMin = 30,
+                    magnitudeMax = 30,
+                },
+            },
+        }
+    end
+
+    local originalSpell = content.spells.records[const.BLINK_SPELL]
+    if originalSpell then
+        content.spells.records[const.BLINK_SPELL] = {
+            name = originalSpell.name,
+            cost = 50,
+            effects = {
+                {
+                    id = "T_mysticism_Blink",
+                    range = content.RANGE.Self,
+                    magnitudeMin = 30,
+                    magnitudeMax = 30,
+                },
+				{
+                    id = "sanctuary",
+                    range = content.RANGE.Self,
+                    magnitudeMin = 25,
+                    magnitudeMax = 25,
+					duration = 15,
+                },
+				{
+                    id = "fortifyattack",
+                    range = content.RANGE.Self,
+                    magnitudeMin = 25,
+                    magnitudeMax = 25,
+					duration = 15,
                 },
             },
         }

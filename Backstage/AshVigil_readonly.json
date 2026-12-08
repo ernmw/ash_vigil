@@ -6,7 +6,7 @@
     "file_type": "Esp",
     "author": "House Fargoth",
     "description": "https://github.com/ernmw/ash_vigil",
-    "num_objects": 1003,
+    "num_objects": 1027,
     "masters": [
       [
         "Morrowind.esm",
@@ -425,6 +425,51 @@
   {
     "type": "Script",
     "flags": "",
+    "id": "AV_SoulRot",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 48,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYoQEAMAAAAF8RBgEBCSBYHxAgPT0gMCQBCQEGAQEJIFhJESA9PSAwHREJYnJvd24gcm90CQEBAQ==",
+    "text": "Begin AV_SoulRot\n\nDontSaveObject\n\nif ( CellChanged == 0 )\n\treturn\nendif\n\nif ( GetCommonDisease == 0 )\n\tAddSpell \"AV_SloadDisease\"\n\tAddSpell \"AV_SloadDisease2\"\nendif\n\nEnd"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "AV_SoulRotArch",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 48,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYoQEAMAAAAF8RBgEBCSBYHxAgPT0gMCQBCQEGAQEJIFhJESA9PSAwHREJYnJvd24gcm90CQEBAQ==",
+    "text": "Begin AV_SoulRotArch\n\nDontSaveObject\n\nif ( getinvisible == 1 )\n\tif ( getspell \"cybSkeleArchInvisStrike\" == 0 )\n\t\taddspell \"cybSkeleArchInvisStrike\"\n\tendif\nelse\n\tif ( getspell \"cybSkeleArchInvisStrike\" == 1 )\n\t\tremovespell \"cybSkeleArchInvisStrike\"\n\tendif\nendif\n\nif ( CellChanged == 0 )\n\treturn\nendif\n\nif ( GetCommonDisease == 0 )\n\tAddSpell \"AV_SloadDisease\"\n\tAddSpell \"AV_SloadDisease2\"\nendif\n\nEnd"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "AV_SoulRotChamp",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 48,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYoQEAMAAAAF8RBgEBCSBYHxAgPT0gMCQBCQEGAQEJIFhJESA9PSAwHREJYnJvd24gcm90CQEBAQ==",
+    "text": "Begin AV_SoulRotChamp\n\nshort doonce\n\nDontSaveObject\n\nif ( doonce == 0 )\n\tsetarmorbonus 75 \n\tset doonce to 1\nendif\n\nif ( CellChanged == 0 )\n\treturn\nendif\n\nif ( GetCommonDisease == 0 )\n\tAddSpell \"AV_SloadDisease\"\n\tAddSpell \"AV_SloadDisease2\"\nendif\n\nEnd"
+  },
+  {
+    "type": "Script",
+    "flags": "",
     "id": "AV_TaluriScript",
     "header": {
       "num_shorts": 0,
@@ -571,6 +616,21 @@
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYIQAAAAAAAA==",
     "text": "Begin cybDSFight\n\nshort OnPCHitMe\n\nif ( OnPCHitMe == 1 )\n\tif ( getdistance, player <= 200 ) \n\t\tif ( getspell \"cybDSshield\" == 0 )\n\t\t\taddspell \"cybDSshield\"\n\t\t\tplaysound3d \"alteration hit\"\n\t\tendif\n\tendif\n\tset OnPCHitMe to 0\nendif\n\nif ( geteffect, sEffectFrostDamage == 1 )\n\tif ( getspell \"cybDSFrostShield\" == 0 )\n\t\taddspell \"cybDSFrostShield\"\n\tendif\nendif\n\nif ( GetJournalIndex \"AV_audit_arano\" < 10 )\n\t; quest hasn't started\n\tDisable\n\nelseif ( GetJournalIndex \"AV_audit_arano\" == 10 )\n\t; appear\n\tEnable\nendif\n\nEnd cybDSFight"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "cybDwemerSc",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 0,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYIQAAAAAAAA==",
+    "text": "Begin cybDwemerSc\n\nshort doonce\n\nif ( doonce == 0 )\n\tplaceatme \"AV_DwemerGhostHelper\" 1,100,2\n\tset doonce to 1\nendif\n\t\n\nEnd cybDwemerSc"
   },
   {
     "type": "Script",
@@ -791,6 +851,298 @@
   {
     "type": "Spell",
     "flags": "",
+    "id": "AV_SloadDisease",
+    "name": "Soul Rot",
+    "effects": [
+      {
+        "magic_effect": "DrainAttribute",
+        "skill": "None",
+        "attribute": "Personality",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "DrainAttribute",
+        "skill": "None",
+        "attribute": "Willpower",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "DrainAttribute",
+        "skill": "None",
+        "attribute": "Intelligence",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "DamageMagicka",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "StuntedMagicka",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "WeaknessToCommonDisease",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 100,
+        "max_magnitude": 100
+      },
+      {
+        "magic_effect": "WeaknessToMagicka",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      }
+    ],
+    "data": {
+      "spell_type": "Disease",
+      "cost": 0,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "AV_SloadDisease2",
+    "name": "Thrassian Chills",
+    "effects": [
+      {
+        "magic_effect": "DrainAttribute",
+        "skill": "None",
+        "attribute": "Endurance",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      },
+      {
+        "magic_effect": "DrainAttribute",
+        "skill": "None",
+        "attribute": "Agility",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      },
+      {
+        "magic_effect": "DrainAttribute",
+        "skill": "None",
+        "attribute": "Speed",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      },
+      {
+        "magic_effect": "DrainAttribute",
+        "skill": "None",
+        "attribute": "Strength",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      },
+      {
+        "magic_effect": "DamageFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 2,
+        "max_magnitude": 2
+      },
+      {
+        "magic_effect": "WeaknessToCommonDisease",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 100,
+        "max_magnitude": 100
+      },
+      {
+        "magic_effect": "WeaknessToPoison",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      }
+    ],
+    "data": {
+      "spell_type": "Disease",
+      "cost": 0,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "AV_SloadDisease2Counter",
+    "name": "Thrassian Chills Counter",
+    "effects": [
+      {
+        "magic_effect": "RestoreAttribute",
+        "skill": "None",
+        "attribute": "Endurance",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      },
+      {
+        "magic_effect": "RestoreAttribute",
+        "skill": "None",
+        "attribute": "Agility",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      },
+      {
+        "magic_effect": "RestoreAttribute",
+        "skill": "None",
+        "attribute": "Speed",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      },
+      {
+        "magic_effect": "RestoreAttribute",
+        "skill": "None",
+        "attribute": "Strength",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      },
+      {
+        "magic_effect": "RestoreFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 2,
+        "max_magnitude": 2
+      },
+      {
+        "magic_effect": "ResistPoison",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      }
+    ],
+    "data": {
+      "spell_type": "Ability",
+      "cost": 0,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "AV_SloadDiseaseCounter",
+    "name": "Soul Rot Counter",
+    "effects": [
+      {
+        "magic_effect": "RestoreAttribute",
+        "skill": "None",
+        "attribute": "Personality",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "RestoreAttribute",
+        "skill": "None",
+        "attribute": "Willpower",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "RestoreAttribute",
+        "skill": "None",
+        "attribute": "Intelligence",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "RestoreMagicka",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      }
+    ],
+    "data": {
+      "spell_type": "Ability",
+      "cost": 0,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
     "id": "AV_calmtomb",
     "name": "Peace",
     "effects": [
@@ -971,6 +1323,165 @@
       "spell_type": "Ability",
       "cost": 0,
       "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "cybBonelordBlink",
+    "name": "Blink",
+    "effects": [
+      {
+        "magic_effect": "Reflect",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 10,
+        "max_magnitude": 10
+      },
+      {
+        "magic_effect": "Shield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 30,
+        "max_magnitude": 30
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 50,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "cybBonelordShieldAb",
+    "name": "Shield",
+    "effects": [
+      {
+        "magic_effect": "Shield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 45,
+        "max_magnitude": 45
+      },
+      {
+        "magic_effect": "RestoreHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 5
+      },
+      {
+        "magic_effect": "RestoreMagicka",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      }
+    ],
+    "data": {
+      "spell_type": "Ability",
+      "cost": 0,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "cybBonewalkerBerserk",
+    "name": "Berserk",
+    "effects": [
+      {
+        "magic_effect": "FortifyHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 20,
+        "min_magnitude": 70,
+        "max_magnitude": 70
+      },
+      {
+        "magic_effect": "FortifyHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 45,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      },
+      {
+        "magic_effect": "FortifyFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 20,
+        "min_magnitude": 150,
+        "max_magnitude": 150
+      },
+      {
+        "magic_effect": "FortifyFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 45,
+        "min_magnitude": 100,
+        "max_magnitude": 100
+      },
+      {
+        "magic_effect": "FortifyAttribute",
+        "skill": "None",
+        "attribute": "Speed",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 20,
+        "min_magnitude": 9,
+        "max_magnitude": 9
+      },
+      {
+        "magic_effect": "FortifyAttribute",
+        "skill": "None",
+        "attribute": "Speed",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 45,
+        "min_magnitude": 9,
+        "max_magnitude": 9
+      },
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 25,
+        "max_magnitude": 30
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 35,
+      "flags": ""
     }
   },
   {
@@ -1966,6 +2477,62 @@
   {
     "type": "Spell",
     "flags": "",
+    "id": "cybSkeleArchInvis",
+    "name": "Invisiblity",
+    "effects": [
+      {
+        "magic_effect": "Invisibility",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      }
+    ],
+    "data": {
+      "spell_type": "Ability",
+      "cost": 0,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "cybSkeleArchInvisStrike",
+    "name": "Invisiblity Boost",
+    "effects": [
+      {
+        "magic_effect": "FortifyAttribute",
+        "skill": "None",
+        "attribute": "Strength",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 70,
+        "max_magnitude": 70
+      },
+      {
+        "magic_effect": "FortifyAttribute",
+        "skill": "None",
+        "attribute": "Luck",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      }
+    ],
+    "data": {
+      "spell_type": "Ability",
+      "cost": 0,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
     "id": "cybSloadPoison2",
     "name": "Sload Poison",
     "effects": [
@@ -2365,6 +2932,155 @@
       "spell_type": "Spell",
       "cost": 0,
       "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "cybSpectreAbsorb",
+    "name": "Absorbing Aura",
+    "effects": [
+      {
+        "magic_effect": "AbsorbAttribute",
+        "skill": "None",
+        "attribute": "Strength",
+        "range": "OnTarget",
+        "area": 12,
+        "duration": 30,
+        "min_magnitude": 15,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "AbsorbAttribute",
+        "skill": "None",
+        "attribute": "Willpower",
+        "range": "OnTarget",
+        "area": 12,
+        "duration": 30,
+        "min_magnitude": 15,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "AbsorbAttribute",
+        "skill": "None",
+        "attribute": "Agility",
+        "range": "OnTarget",
+        "area": 12,
+        "duration": 30,
+        "min_magnitude": 15,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "AbsorbAttribute",
+        "skill": "None",
+        "attribute": "Luck",
+        "range": "OnTarget",
+        "area": 12,
+        "duration": 30,
+        "min_magnitude": 15,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "AbsorbAttribute",
+        "skill": "None",
+        "attribute": "Intelligence",
+        "range": "OnTarget",
+        "area": 12,
+        "duration": 30,
+        "min_magnitude": 15,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "AbsorbAttribute",
+        "skill": "None",
+        "attribute": "Endurance",
+        "range": "OnTarget",
+        "area": 12,
+        "duration": 30,
+        "min_magnitude": 15,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "AbsorbHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 12,
+        "duration": 30,
+        "min_magnitude": 5,
+        "max_magnitude": 5
+      },
+      {
+        "magic_effect": "AbsorbMagicka",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 12,
+        "duration": 30,
+        "min_magnitude": 5,
+        "max_magnitude": 5
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 50,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "cybSpectreReflect",
+    "name": "Damage Reflection",
+    "effects": [
+      {
+        "magic_effect": "Shield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 30,
+        "max_magnitude": 30
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 50,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "cybSpectreTouch",
+    "name": "Burning Hand",
+    "effects": [
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 5,
+        "duration": 10,
+        "min_magnitude": 5,
+        "max_magnitude": 5
+      },
+      {
+        "magic_effect": "AbsorbHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 5,
+        "duration": 0,
+        "min_magnitude": 30,
+        "max_magnitude": 40
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 30,
+      "flags": ""
     }
   },
   {
@@ -2868,6 +3584,39 @@
     }
   },
   {
+    "type": "Spell",
+    "flags": "",
+    "id": "cybdwemershield",
+    "name": "Advanced Dwemer Shield",
+    "effects": [
+      {
+        "magic_effect": "Shield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 60,
+        "max_magnitude": 60
+      },
+      {
+        "magic_effect": "FortifyAttribute",
+        "skill": "None",
+        "attribute": "Strength",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 50,
+      "flags": ""
+    }
+  },
+  {
     "type": "Static",
     "flags": "",
     "id": "AV_ABvel_ruin1",
@@ -3294,6 +4043,357 @@
   {
     "type": "Creature",
     "flags": "",
+    "id": "AV_CorruptBonelord",
+    "name": "Corrupted Bonelord",
+    "script": "AV_SoulRot",
+    "mesh": "r\\BoneLord.NIF",
+    "inventory": [
+      [
+        1,
+        "random_loot_bonewalker_greater"
+      ],
+      [
+        10,
+        "random_bonemeal"
+      ]
+    ],
+    "spells": [
+      "resist frost_75",
+      "resist poison_75",
+      "resist shock_75",
+      "immune to normal weapons",
+      "AV_SloadDisease",
+      "AV_SloadDisease2",
+      "AV_SloadDiseaseCounter",
+      "AV_SloadDisease2Counter",
+      "cybBonelordShieldAb",
+      "cybBonelordBlink"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 100,
+      "flee": 0,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 5,
+        "idle3": 5,
+        "idle4": 5,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "bonelord",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 1,
+    "data": {
+      "creature_type": "Undead",
+      "level": 10,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 80,
+      "agility": 80,
+      "speed": 55,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 125,
+      "magicka": 100,
+      "fatigue": 500,
+      "soul": 0,
+      "combat": 75,
+      "magic": 90,
+      "stealth": 50,
+      "attack1": [
+        18,
+        36
+      ],
+      "attack2": [
+        18,
+        36
+      ],
+      "attack3": [
+        18,
+        36
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "AV_CorruptBonewalker",
+    "name": "Corrupted Greater Bonewalker",
+    "script": "AV_SoulRot",
+    "mesh": "r\\GreatBonewalker.NIF",
+    "inventory": [
+      [
+        5,
+        "random_bonemeal"
+      ],
+      [
+        1,
+        "random_loot_bonewalker_greater"
+      ]
+    ],
+    "spells": [
+      "AV_SloadDisease",
+      "AV_SloadDisease2",
+      "AV_SloadDiseaseCounter",
+      "AV_SloadDisease2Counter",
+      "resist frost_75",
+      "resist shock_75",
+      "resist poison_75",
+      "cybBonewalkerBerserk"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 0,
+      "alarm": 0,
+      "services": "0xa00000"
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 30,
+        "idle3": 50,
+        "idle4": 30,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "Bonewalker_Greater",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Undead",
+      "level": 9,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 60,
+      "agility": 50,
+      "speed": 18,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 100,
+      "magicka": 75,
+      "fatigue": 400,
+      "soul": 0,
+      "combat": 50,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        21,
+        33
+      ],
+      "attack2": [
+        21,
+        33
+      ],
+      "attack3": [
+        21,
+        33
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "AV_CorruptSkelChamp",
+    "name": "Corrupted Skeleton Champion",
+    "script": "AV_SoulRotChamp",
+    "mesh": "r\\Skeleton.NIF",
+    "inventory": [
+      [
+        1,
+        "ingred_bonemeal_01"
+      ],
+      [
+        3,
+        "random_bonemeal"
+      ],
+      [
+        1,
+        "random_silver_weapon"
+      ],
+      [
+        1,
+        "iron_shield"
+      ]
+    ],
+    "spells": [
+      "immune to poison",
+      "immune to disease",
+      "immune to frost",
+      "resist shock_50",
+      "AV_SloadDisease",
+      "AV_SloadDiseaseCounter",
+      "AV_SloadDisease2",
+      "AV_SloadDisease2Counter"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 100,
+      "flee": 0,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [],
+    "travel_destinations": [],
+    "sound": "skeleton",
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 1,
+    "data": {
+      "creature_type": "Undead",
+      "level": 15,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 100,
+      "speed": 60,
+      "endurance": 100,
+      "personality": 50,
+      "luck": 50,
+      "health": 200,
+      "magicka": 30,
+      "fatigue": 1000,
+      "soul": 0,
+      "combat": 90,
+      "magic": 20,
+      "stealth": 50,
+      "attack1": [
+        20,
+        40
+      ],
+      "attack2": [
+        20,
+        40
+      ],
+      "attack3": [
+        20,
+        40
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "AV_CorruptSkeleArch",
+    "name": "Corrupted Skeleton Archer",
+    "script": "AV_SoulRotArch",
+    "mesh": "r\\Skeleton.NIF",
+    "inventory": [
+      [
+        60,
+        "iron arrow"
+      ],
+      [
+        1,
+        "long bow"
+      ],
+      [
+        50,
+        "l_m_wpn_missle_arrow"
+      ]
+    ],
+    "spells": [
+      "immune to poison",
+      "immune to disease",
+      "immune to frost",
+      "resist shock_50",
+      "AV_SloadDisease",
+      "AV_SloadDiseaseCounter",
+      "AV_SloadDisease2",
+      "AV_SloadDisease2Counter",
+      "cybSkeleArchInvis"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 0,
+      "alarm": 50,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "skeleton",
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 1,
+    "data": {
+      "creature_type": "Undead",
+      "level": 7,
+      "strength": 70,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 75,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 66,
+      "magicka": 30,
+      "fatigue": 1000,
+      "soul": 0,
+      "combat": 75,
+      "magic": 90,
+      "stealth": 90,
+      "attack1": [
+        3,
+        9
+      ],
+      "attack2": [
+        3,
+        9
+      ],
+      "attack3": [
+        3,
+        9
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
     "id": "AV_DarkSeducerV",
     "name": "Vep'ious'andra",
     "script": "cybDSFight",
@@ -3360,6 +4460,177 @@
       "attack3": [
         20,
         60
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "AV_DwemerGhost",
+    "name": "Dwarven Spectre",
+    "script": "cybDwemerSc",
+    "mesh": "r\\DwarvenSpecter.NIF",
+    "inventory": [
+      [
+        3,
+        "random_ectoplasm"
+      ]
+    ],
+    "spells": [
+      "immune to normal weapons",
+      "chameleon_60",
+      "reflect_20",
+      "resist fire_50",
+      "resist magicka_50",
+      "cybSpectreAbsorb",
+      "cybSpectreTouch",
+      "cybSpectreReflect"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 500,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 20,
+        "idle3": 20,
+        "idle4": 50,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 20,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "dwarven ghost",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 1,
+    "data": {
+      "creature_type": "Undead",
+      "level": 18,
+      "strength": 50,
+      "intelligence": 100,
+      "willpower": 100,
+      "agility": 80,
+      "speed": 38,
+      "endurance": 80,
+      "personality": 50,
+      "luck": 50,
+      "health": 180,
+      "magicka": 200,
+      "fatigue": 400,
+      "soul": 400,
+      "combat": 75,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        18,
+        36
+      ],
+      "attack2": [
+        18,
+        36
+      ],
+      "attack3": [
+        18,
+        36
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "AV_DwemerGhostHelper",
+    "name": "Advanced Centurion Sphere",
+    "script": "",
+    "mesh": "r\\SphereArcher.NIF",
+    "inventory": [
+      [
+        1,
+        "random_scrap_metal"
+      ],
+      [
+        1,
+        "dwarven mace"
+      ]
+    ],
+    "spells": [
+      "resist paralysis_100",
+      "immune to disease",
+      "immune to shock",
+      "immune to poison",
+      "resist fire_50",
+      "weakness frost_25",
+      "cybdwemershield"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 500,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 50,
+        "idle4": 0,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "centurion_sphere",
+    "creature_flags": "WEAPON_AND_SHIELD | IS_BASE | WALKS",
+    "blood_type": 2,
+    "data": {
+      "creature_type": "Normal",
+      "level": 10,
+      "strength": 90,
+      "intelligence": 50,
+      "willpower": 70,
+      "agility": 100,
+      "speed": 65,
+      "endurance": 90,
+      "personality": 25,
+      "luck": 50,
+      "health": 300,
+      "magicka": 100,
+      "fatigue": 1000,
+      "soul": 0,
+      "combat": 100,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        10,
+        35
+      ],
+      "attack2": [
+        10,
+        35
+      ],
+      "attack3": [
+        10,
+        35
       ],
       "gold": 0
     }
