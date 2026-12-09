@@ -350,6 +350,51 @@
   {
     "type": "Script",
     "flags": "",
+    "id": "AV_DSFight",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 0,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYIQAAAAAAAA==",
+    "text": "Begin AV_DSFight\n\nshort OnPCHitMe\n\nif ( OnPCHitMe == 1 )\n\tif ( getdistance, player <= 200 ) \n\t\tif ( getspell \"AV_DSshield\" == 0 )\n\t\t\taddspell \"AV_DSshield\"\n\t\t\tplaysound3d \"alteration hit\"\n\t\tendif\n\tendif\n\tset OnPCHitMe to 0\nendif\n\nif ( geteffect, sEffectFrostDamage == 1 )\n\tif ( getspell \"AV_DSFrostShield\" == 0 )\n\t\taddspell \"AV_DSFrostShield\"\n\tendif\nendif\n\nif ( GetJournalIndex \"AV_audit_arano\" < 10 )\n\t; quest hasn't started\n\tDisable\n\nelseif ( GetJournalIndex \"AV_audit_arano\" == 10 )\n\t; appear\n\tEnable\nendif\n\nEnd AV_DSFight"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "AV_DwemerSc",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 0,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYIQAAAAAAAA==",
+    "text": "Begin AV_DwemerSc\n\nshort doonce\n\nif ( doonce == 0 )\n\tplaceatme \"AV_DwemerGhostHelper\" 1,100,2\n\tset doonce to 1\nendif\n\t\n\nEnd AV_DwemerSc"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "AV_FadathramGuard",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 0,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYIQAAAAAAAA==",
+    "text": "Begin AV_FadathramGuard\n\nshort doonce\n\nif ( doonce == 0 )\n\t\tsetarmorbonus 90\n\t\tset doonce to 1\nendif\n\nEnd AV_FadathramGuard"
+  },
+  {
+    "type": "Script",
+    "flags": "",
     "id": "AV_FadathramScr",
     "header": {
       "num_shorts": 0,
@@ -376,6 +421,51 @@
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYIQAAAAAAAA==",
     "text": "Begin AV_FirsyllaS\n\nshort nolore\nshort AV_FirsyllaCinia\nshort AV_FirsyllaCiniaCC\n\nif ( AV_FirsyllaCinia == 1 )\n\tif ( AV_FirsyllaCiniaCC == 0 )\n\tif ( CellChanged == 1 )\n\t\tset AV_FirsyllaCiniaCC to 1\n\tendif\n\tendif\nendif\n\nEnd AV_FirsyllaS\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "AV_GSFight",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 0,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYIQAAAAAAAA==",
+    "text": "Begin AV_GSFight\n\nshort doonce\nshort GSARb\n\nif ( GSARb == 0 )\n\tsetarmorbonus 100\n\tset GSARb to 1\nendif\n\nif ( doonce == 0 )\n\tif ( GetHealthGetRatio <= 0.5 )\n\t\taddspell \"AV_GSscamps\"\n\t\tset doonce to 1\n\tendif\nendif\n\nif ( GetJournalIndex \"AV_audit_beran\" < 10 )\n\t; quest hasn't started\n\tDisable\nelse\n\t; appear\n\tEnable\nendif\n\nEnd AV_GSFight"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "AV_GhostFight",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 0,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYIQAAAAAAAA==",
+    "text": "Begin AV_GhostFight\n\nif ( OnActivate == 1 )\n\treturn\nendif\n\nif ( onDeath == 1 )\n\tif ( getdisabled == 0 )\n\t\tplaysound \"mysticism hit\"\n\t\tdisable\n\tendif\nendif\n\nif ( geteffect, sEffectTurnUndead == 1 )\n\tif ( getdisabled == 0 )\n\t\tplaysound \"conjuration hit\"\n\t\tMessageBox \"Angry ghost was banished with magic.\"\n\t\tdisable\n\tendif\nendif\n\nif ( geteffect, sEffectCalmCreature == 1 )\n\tif ( getdisabled == 0 )\n\t\tplaysound \"illusion hit\"\n\t\tMessageBox \"Angry ghost was calmed with magic and vanished.\"\n\t\tdisable\n\tendif\nendif\n\nif ( geteffect, sEffectCalmHumanoid == 1 )\n\tif ( getdisabled == 0 )\n\t\tplaysound \"illusion hit\"\n\t\tMessageBox \"Angry ghost was calmed with magic and vanished.\"\n\t\tdisable\n\tendif\nendif\n\nEnd AV_GhostFight"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "AV_GhostSpawn",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 0,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYIQAAAAAAAA==",
+    "text": "Begin AV_GhostSpawn\n\nshort triggered\n\nif ( triggered == 0 )\n\n    if ( OnActivate )\n\n        if ( GetPCCell \"Savel Ancestral Tomb\" == 1 )\n\n            set triggered to 1\n\n            PlaceAtPC \"AV_AngryGhost\" 1, 200, 0\n\n            PlaySound \"illusion cast\"\n\n        endif\n\n        Activate\n\n    endif\n\nendif\n\nEnd"
   },
   {
     "type": "Script",
@@ -410,6 +500,36 @@
   {
     "type": "Script",
     "flags": "",
+    "id": "AV_LichFight",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 0,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYIQAAAAAAAA==",
+    "text": "Begin AV_LichFight\n\nshort doonce\nfloat cooldown\nshort summondetected\n\nif ( OnDeath == 1 )\n\tJournal \"AV_mm_andas\" 30\nendif\n\nif ( doonce == 0 )\n\tif ( getdistance, player < 400 )\n\t\tif ( GetDetected, Player == 1 )\n\t\t\tif ( player->getinvisible == 0 )\n\t\t\t\taddspell \"T_Com_Cnj_SummonSkeletonChamp\"\n\t\t\t\tplaceatpc \"AV_LichPGhost\" 1,128,1\n\t\t\t\tset doonce to 1\n\t\t\tendif\n\t\tendif\n\tendif\nendif\n\nif ( getdistance, player <= 250 )\n\tif ( getspell \"AV_LichShieldAV\" == 0 )\n\t\taddspell \"AV_LichShieldAV\"\n\tendif\nendif\n\nif ( cooldown > 0 )\n    set cooldown to ( cooldown - GetSecondsPassed )\nendif\n\nset summondetected to 0\n\nif ( player->GetEffect, sEffectSummonDaedroth == 1 )\n    set summondetected to 1\nelseif ( player->GetEffect, sEffectSummonDremora == 1 )\n    set summondetected to 1\nelseif ( player->GetEffect, sEffectSummonFlameAtronach == 1 )\n    set summondetected to 1\nelseif ( player->GetEffect, sEffectSummonGoldensaint == 1 )\n    set summondetected to 1\nelseif ( player->GetEffect, sEffectSummonHunger == 1 )\n    set summondetected to 1\nelseif ( player->GetEffect, sEffectSummonStormAtronach == 1 )\n    set summondetected to 1\nelseif ( player->GetEffect, sEffectSummonWingedTwilight == 1 )\n    set summondetected to 1\nendif\n\nif ( summondetected == 1 )\n    if ( GetDetected, Player == 1 )\n        if ( Player->GetInvisible == 0 )\n            if ( cooldown <= 0 )\n                cast \"AV_LichDispel\" player\n                set cooldown to 20\n            endif\n        endif\n    endif\nendif\n\n\nEnd AV_LichFight"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "AV_RetheranAxeS",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 0,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYIQAAAAAAAA==",
+    "text": "Begin AV_RetheranAxeS\n\nif ( player->getitemcount \"AV__RetheranAxe\" > 0 )\n\tset AV_RetheranAxeEd to 0\n\tstopscript AV_RetheranAxeS\n\treturn\nendif\n\nif ( getjournalindex \"AV_retheran_apology\" >= 100 )\n\tset AV_RetheranAxeEd to 0\n\tstopscript AV_RetheranAxeS\n\treturn\nendif\n\nif ( \"edwinna elbert\"->getitemcount \"AV__RetheranAxe\" > 0 )\n\tset AV_RetheranAxeEd to 1\nelse\n\tset AV_RetheranAxeEd to 0\nendif\n\nEnd AV_RetheranAxeS"
+  },
+  {
+    "type": "Script",
+    "flags": "",
     "id": "AV_RolasaFatherS",
     "header": {
       "num_shorts": 0,
@@ -421,6 +541,36 @@
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYIQAAAAAAAA==",
     "text": "Begin AV_RolasaFatherS\n\nshort nolore\n\nif ( getjournalindex \"AV_Rolasa_Deleth\" < 10 )\n\tdisable\n\treturn\nendif\n\nif ( getjournalindex \"AV_Rolasa_Deleth\" >= 10 )\n\tif ( getjournalindex \"AV_Rolasa_Deleth\" < 19 )\n\t\tenable\n\tendif\nendif\n\n\nif ( getjournalindex \"AV_Rolasa_Deleth\" >= 19 )\n\tif ( GetDisabled == 0 )\n\t\tif ( CellChanged == 1 )\n\t\t\tdisable\n\t\tendif\n\tendif\nendif\n\nEnd AV_RolasaFatherS"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "AV_SkeletonFight",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 0,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYIQAAAAAAAA==",
+    "text": "Begin AV_SkeletonFight\n\nshort doonce\nshort OnPCHitMe\n\nif ( doonce == 0 )\n\t\tsetarmorbonus 140\n\t\tset doonce to 1\nendif\n\nif ( AV_SloadFightLair == 0 )\n\tif ( OnPCHitMe == 1 )\n\t\tset AV_SloadFightLair to 1\n\t\tset OnPCHitMe to 0\n\tendif\nelse\n\tstartcombat player\nendif\n\nEnd AV_SkeletonFight"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "AV_SloadFight",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 0,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYIQAAAAAAAA==",
+    "text": "Begin AV_SloadFight\n\nshort doonce\nshort SloadARb\nshort SloadEscape\nshort OnPCHitMe\nfloat StasisTimer\nfloat SloadEscapeTim\nshort SloadNgasta\nshort SloadFlask\n\nif ( SloadARb == 0 )\n\tsetarmorbonus 75\n\tset SloadARb to 1\nendif\n\nif ( AV_SloadFightLair == 0 )\n\tif ( OnPCHitMe == 1 )\n\t\tset AV_SloadFightLair to 1\n\t\tset OnPCHitMe to 0\n\tendif\nelse\n\tstartcombat player\nendif\n\nif ( doonce == 0 )\n\tif ( GetHealthGetRatio < 0.75 )\n\t\tcast \"AV_SloadStasis\" \"AV_Sload\"\n\t\tset doonce to 1\n\tendif\nendif\n\nif ( doonce == 1 )\n\tif ( GetSpellEffects \"AV_SloadStasis\" == 1 )\n\t\tsetparalysis 1\n\t\tset StasisTimer to 15\n\t\tset doonce to 2\n\tendif\nendif\n\nif ( doonce == 2 )\n    set StasisTimer to ( StasisTimer - GetSecondsPassed )\n\n    if ( StasisTimer <= 0 )\n        setparalysis 0\n        set doonce to 3\n    endif\n\n\tif ( GetSpellEffects \"AV_SloadStasis\" == 0 )\n\t\tset StasisTimer to 0\n\t\tsetparalysis 0\n        set doonce to 3\n\tendif\n\n\tif ( getspell \"AV_SloadStasisSum\" == 0 )\n\t\taddspell \"AV_SloadStasisSum\"\n\tendif\n\nendif\n\nif ( doonce == 3 )\n    if ( SloadEscape == 0 )\n        if ( GetHealthGetRatio <= 0.25 )\n            cast \"AV_SloadTeleport\" \"AV_Sload\"\n\n            if ( GetSpellEffects \"AV_SloadTeleport\" == 1 )\n                set SloadEscape to 1\n                set SloadEscapeTim to 1\n            endif\n        endif\n    endif\n\n    if ( SloadEscape == 1 )\n        set SloadEscapeTim to ( SloadEscapeTim - GetSecondsPassed )\n\n        if ( SloadEscapeTim <= 0 )\n            set SloadEscape to 2\n            disable\n        endif\n    endif\nendif\n\nif ( SloadNgasta == 0 )\n\n\tif ( player->getitemcount \"bk_NGastaKvataKvakis_c\" > 0)\n\t\taddtopic \"N'Gasta! Kvata! Kvakis!\"\n\t\tset SloadNgasta to 1\n\tendif\n\t\n\tif ( player->getitemcount \"bk_NGastaKvataKvakis_o\" > 0)\n\t\taddtopic \"N'Gasta! Kvata! Kvakis!\"\n\t\tset SloadNgasta to 1\n\tendif\n\nendif\n\nif ( SloadFlask == 0 )\n\n\tif ( player->getitemcount \"T_Dae_UNI_FlaskLillandril\" > 0 )\n\t\taddtopic \"Flask of Lillandril\"\n\t\tset SloadFlask to 1\n\tendif\n\nendif\n\nEnd AV_SloadFight"
   },
   {
     "type": "Script",
@@ -450,7 +600,7 @@
     },
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYoQEAMAAAAF8RBgEBCSBYHxAgPT0gMCQBCQEGAQEJIFhJESA9PSAwHREJYnJvd24gcm90CQEBAQ==",
-    "text": "Begin AV_SoulRotArch\n\nDontSaveObject\n\nif ( getinvisible == 1 )\n\tif ( getspell \"cybSkeleArchInvisStrike\" == 0 )\n\t\taddspell \"cybSkeleArchInvisStrike\"\n\tendif\nelse\n\tif ( getspell \"cybSkeleArchInvisStrike\" == 1 )\n\t\tremovespell \"cybSkeleArchInvisStrike\"\n\tendif\nendif\n\nif ( CellChanged == 0 )\n\treturn\nendif\n\nif ( GetCommonDisease == 0 )\n\tAddSpell \"AV_SloadDisease\"\n\tAddSpell \"AV_SloadDisease2\"\nendif\n\nEnd"
+    "text": "Begin AV_SoulRotArch\n\nDontSaveObject\n\nif ( getinvisible == 1 )\n\tif ( getspell \"AV_SkeleArchInvisStrike\" == 0 )\n\t\taddspell \"AV_SkeleArchInvisStrike\"\n\tendif\nelse\n\tif ( getspell \"AV_SkeleArchInvisStrike\" == 1 )\n\t\tremovespell \"AV_SkeleArchInvisStrike\"\n\tendif\nendif\n\nif ( CellChanged == 0 )\n\treturn\nendif\n\nif ( GetCommonDisease == 0 )\n\tAddSpell \"AV_SloadDisease\"\n\tAddSpell \"AV_SloadDisease2\"\nendif\n\nEnd"
   },
   {
     "type": "Script",
@@ -530,6 +680,36 @@
   {
     "type": "Script",
     "flags": "",
+    "id": "AV_VelsaFight",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 0,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYIQAAAAAAAA==",
+    "text": "Begin AV_VelsaFight\n\nshort nolore\nshort OnPCHitMe\n\nif ( AV_SloadFightLair == 0 )\n\tif ( OnPCHitMe == 1 )\n\t\tset AV_SloadFightLair to 1\n\t\tset OnPCHitMe to 0\n\tendif\nelse\n\tstartcombat player\nendif\n\nEnd AV_VelsaFight"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "AV_XIvilaiFight",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 0,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYIQAAAAAAAA==",
+    "text": "Begin AV_XivilaiFight\n\nshort doonce\n\nif ( doonce == 0 )\n\t\tsetarmorbonus 140\n\t\tset doonce to 1\nendif\n\nif ( geteffect, sEffectFireDamage == 1 )\n\tif ( getspell \"AV_XivilaiSummonAV\" == 0 )\n\t\taddspell \"AV_XivilaiSummonAV\"\n\t\tcast \"AV_XivilaiSummonAV\" \"AV_XivilaiBoss\"\n\tendif\nendif\n\nif ( geteffect, sEffectFrostDamage == 1 )\n\tif ( getspell \"AV_XivilaiSummonAV2\" == 0 )\n\t\taddspell \"AV_XivilaiSummonAV2\"\n\t\tcast \"AV_XivilaiSummonAV2\" \"AV_XivilaiBoss\"\n\tendif\nendif\n\nif ( geteffect, sEffectShockDamage == 1 )\n\tif ( getspell \"AV_XivilaiSummonAV3\" == 0 )\n\t\taddspell \"AV_XivilaiSummonAV3\"\n\t\tcast \"AV_XivilaiSummonAV3\" \"AV_XivilaiBoss\"\n\tendif\nendif\n\nif ( geteffect, sEffectDamageHealth == 1 )\n\tif ( getspell \"AV_XivilaiMagicka\" == 0 )\n\t\taddspell \"AV_XivilaiMagicka\"\n\t\tcast \"AV_XivilaiMagicka\" \"AV_XivilaiBoss\"\n\tendif\nendif\n\nEnd AV_XivilaiFight"
+  },
+  {
+    "type": "Script",
+    "flags": "",
     "id": "AV_baguard",
     "header": {
       "num_shorts": 0,
@@ -603,184 +783,610 @@
     "text": "Begin AV_kotdcrusader_script\n\nshort doonce\nshort nolore\nset nolore to 1\n\n\nif ( CellChanged == 1 )\n    if ( GetJournalIndex \"AV_mm_andas\" == 10 )\n        Disable\n    endif\nendif\n\nif ( doonce == 0 )\nif ( GetDeadCount \"AV_LichP\" > 0 )\n        set doonce to 1\n        Enable\nendif\nendif\n\nEnd AV_kotdcrusader_script\n"
   },
   {
-    "type": "Script",
+    "type": "Spell",
     "flags": "",
-    "id": "cybDSFight",
-    "header": {
-      "num_shorts": 0,
-      "num_longs": 0,
-      "num_floats": 0,
-      "bytecode_length": 0,
-      "variables_length": 0
-    },
-    "variables": "KLUv/QBYIQAAAAAAAA==",
-    "bytecode": "KLUv/QBYIQAAAAAAAA==",
-    "text": "Begin cybDSFight\n\nshort OnPCHitMe\n\nif ( OnPCHitMe == 1 )\n\tif ( getdistance, player <= 200 ) \n\t\tif ( getspell \"cybDSshield\" == 0 )\n\t\t\taddspell \"cybDSshield\"\n\t\t\tplaysound3d \"alteration hit\"\n\t\tendif\n\tendif\n\tset OnPCHitMe to 0\nendif\n\nif ( geteffect, sEffectFrostDamage == 1 )\n\tif ( getspell \"cybDSFrostShield\" == 0 )\n\t\taddspell \"cybDSFrostShield\"\n\tendif\nendif\n\nif ( GetJournalIndex \"AV_audit_arano\" < 10 )\n\t; quest hasn't started\n\tDisable\n\nelseif ( GetJournalIndex \"AV_audit_arano\" == 10 )\n\t; appear\n\tEnable\nendif\n\nEnd cybDSFight"
+    "id": "AV_BonelordBlink",
+    "name": "Blink",
+    "effects": [
+      {
+        "magic_effect": "Reflect",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 10,
+        "max_magnitude": 10
+      },
+      {
+        "magic_effect": "Shield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 30,
+        "max_magnitude": 30
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 50,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
   },
   {
-    "type": "Script",
+    "type": "Spell",
     "flags": "",
-    "id": "cybDwemerSc",
-    "header": {
-      "num_shorts": 0,
-      "num_longs": 0,
-      "num_floats": 0,
-      "bytecode_length": 0,
-      "variables_length": 0
-    },
-    "variables": "KLUv/QBYIQAAAAAAAA==",
-    "bytecode": "KLUv/QBYIQAAAAAAAA==",
-    "text": "Begin cybDwemerSc\n\nshort doonce\n\nif ( doonce == 0 )\n\tplaceatme \"AV_DwemerGhostHelper\" 1,100,2\n\tset doonce to 1\nendif\n\t\n\nEnd cybDwemerSc"
+    "id": "AV_BonelordShieldAb",
+    "name": "Shield",
+    "effects": [
+      {
+        "magic_effect": "Shield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 45,
+        "max_magnitude": 45
+      },
+      {
+        "magic_effect": "RestoreHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 5
+      },
+      {
+        "magic_effect": "RestoreMagicka",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      }
+    ],
+    "data": {
+      "spell_type": "Ability",
+      "cost": 0,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
   },
   {
-    "type": "Script",
+    "type": "Spell",
     "flags": "",
-    "id": "cybFadathramGuard",
-    "header": {
-      "num_shorts": 0,
-      "num_longs": 0,
-      "num_floats": 0,
-      "bytecode_length": 0,
-      "variables_length": 0
-    },
-    "variables": "KLUv/QBYIQAAAAAAAA==",
-    "bytecode": "KLUv/QBYIQAAAAAAAA==",
-    "text": "Begin cybFadathramGuard\n\nshort doonce\n\nif ( doonce == 0 )\n\t\tsetarmorbonus 90\n\t\tset doonce to 1\nendif\n\nEnd cybFadathramGuard"
+    "id": "AV_BonewalkerBerserk",
+    "name": "Berserk",
+    "effects": [
+      {
+        "magic_effect": "FortifyHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 20,
+        "min_magnitude": 70,
+        "max_magnitude": 70
+      },
+      {
+        "magic_effect": "FortifyHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 45,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      },
+      {
+        "magic_effect": "FortifyFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 20,
+        "min_magnitude": 150,
+        "max_magnitude": 150
+      },
+      {
+        "magic_effect": "FortifyFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 45,
+        "min_magnitude": 100,
+        "max_magnitude": 100
+      },
+      {
+        "magic_effect": "FortifyAttribute",
+        "skill": "None",
+        "attribute": "Speed",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 20,
+        "min_magnitude": 9,
+        "max_magnitude": 9
+      },
+      {
+        "magic_effect": "FortifyAttribute",
+        "skill": "None",
+        "attribute": "Speed",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 45,
+        "min_magnitude": 9,
+        "max_magnitude": 9
+      },
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 25,
+        "max_magnitude": 30
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 35,
+      "flags": ""
+    }
   },
   {
-    "type": "Script",
+    "type": "Spell",
     "flags": "",
-    "id": "cybGSFight",
-    "header": {
-      "num_shorts": 0,
-      "num_longs": 0,
-      "num_floats": 0,
-      "bytecode_length": 0,
-      "variables_length": 0
-    },
-    "variables": "KLUv/QBYIQAAAAAAAA==",
-    "bytecode": "KLUv/QBYIQAAAAAAAA==",
-    "text": "Begin cybGSFight\n\nshort doonce\nshort GSARb\n\nif ( GSARb == 0 )\n\tsetarmorbonus 100\n\tset GSARb to 1\nendif\n\nif ( doonce == 0 )\n\tif ( GetHealthGetRatio <= 0.5 )\n\t\taddspell \"cybGSscamps\"\n\t\tset doonce to 1\n\tendif\nendif\n\nif ( GetJournalIndex \"AV_audit_beran\" < 10 )\n\t; quest hasn't started\n\tDisable\nelse\n\t; appear\n\tEnable\nendif\n\nEnd cybGSFight"
+    "id": "AV_CiniaAVAb",
+    "name": "Cinia Perma Spells",
+    "effects": [
+      {
+        "magic_effect": "SummonBonelord",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "SummonGreaterBonewalker",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      }
+    ],
+    "data": {
+      "spell_type": "Ability",
+      "cost": 0,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
   },
   {
-    "type": "Script",
+    "type": "Spell",
     "flags": "",
-    "id": "cybGhostFight",
-    "header": {
-      "num_shorts": 0,
-      "num_longs": 0,
-      "num_floats": 0,
-      "bytecode_length": 0,
-      "variables_length": 0
-    },
-    "variables": "KLUv/QBYIQAAAAAAAA==",
-    "bytecode": "KLUv/QBYIQAAAAAAAA==",
-    "text": "Begin cybGhostFight\n\nif ( OnActivate == 1 )\n\treturn\nendif\n\nif ( onDeath == 1 )\n\tif ( getdisabled == 0 )\n\t\tplaysound \"mysticism hit\"\n\t\tdisable\n\tendif\nendif\n\nif ( geteffect, sEffectTurnUndead == 1 )\n\tif ( getdisabled == 0 )\n\t\tplaysound \"conjuration hit\"\n\t\tMessageBox \"Angry ghost was banished with magic.\"\n\t\tdisable\n\tendif\nendif\n\nif ( geteffect, sEffectCalmCreature == 1 )\n\tif ( getdisabled == 0 )\n\t\tplaysound \"illusion hit\"\n\t\tMessageBox \"Angry ghost was calmed with magic and vanished.\"\n\t\tdisable\n\tendif\nendif\n\nif ( geteffect, sEffectCalmHumanoid == 1 )\n\tif ( getdisabled == 0 )\n\t\tplaysound \"illusion hit\"\n\t\tMessageBox \"Angry ghost was calmed with magic and vanished.\"\n\t\tdisable\n\tendif\nendif\n\nEnd cybGhostFight"
+    "id": "AV_CiniaBall",
+    "name": "Devouring Blast",
+    "effects": [
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 5,
+        "duration": 0,
+        "min_magnitude": 20,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 5,
+        "duration": 20,
+        "min_magnitude": 2,
+        "max_magnitude": 2
+      },
+      {
+        "magic_effect": "AbsorbHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 5,
+        "duration": 0,
+        "min_magnitude": 20,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "AbsorbHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 5,
+        "duration": 20,
+        "min_magnitude": 2,
+        "max_magnitude": 2
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 40,
+      "flags": ""
+    }
   },
   {
-    "type": "Script",
+    "type": "Spell",
     "flags": "",
-    "id": "cybGhostSpawn",
-    "header": {
-      "num_shorts": 0,
-      "num_longs": 0,
-      "num_floats": 0,
-      "bytecode_length": 0,
-      "variables_length": 0
-    },
-    "variables": "KLUv/QBYIQAAAAAAAA==",
-    "bytecode": "KLUv/QBYIQAAAAAAAA==",
-    "text": "Begin cybGhostSpawn\n\nshort triggered\n\nif ( triggered == 0 )\n\n    if ( OnActivate )\n\n        if ( GetPCCell \"Savel Ancestral Tomb\" == 1 )\n\n            set triggered to 1\n\n            PlaceAtPC \"AV_AngryGhost\" 1, 200, 0\n\n            PlaySound \"illusion cast\"\n\n        endif\n\n        Activate\n\n    endif\n\nendif\n\nEnd"
+    "id": "AV_CiniaSpellDev",
+    "name": "Draining Aura",
+    "effects": [
+      {
+        "magic_effect": "SpellAbsorption",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 8,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      },
+      {
+        "magic_effect": "SpellAbsorption",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      },
+      {
+        "magic_effect": "WeaknessToMagicka",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 5,
+        "duration": 30,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "DrainSkill",
+        "skill": "Enchant",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 5,
+        "duration": 30,
+        "min_magnitude": 40,
+        "max_magnitude": 40
+      },
+      {
+        "magic_effect": "DrainAttribute",
+        "skill": "None",
+        "attribute": "Agility",
+        "range": "OnTarget",
+        "area": 5,
+        "duration": 30,
+        "min_magnitude": 40,
+        "max_magnitude": 40
+      },
+      {
+        "magic_effect": "DamageFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 5,
+        "duration": 30,
+        "min_magnitude": 5,
+        "max_magnitude": 5
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 60,
+      "flags": ""
+    }
   },
   {
-    "type": "Script",
+    "type": "Spell",
     "flags": "",
-    "id": "cybLichFight",
-    "header": {
-      "num_shorts": 0,
-      "num_longs": 0,
-      "num_floats": 0,
-      "bytecode_length": 0,
-      "variables_length": 0
-    },
-    "variables": "KLUv/QBYIQAAAAAAAA==",
-    "bytecode": "KLUv/QBYIQAAAAAAAA==",
-    "text": "Begin cybLichFight\n\nshort doonce\nfloat cooldown\nshort summondetected\n\nif ( OnDeath == 1 )\n\tJournal \"AV_mm_andas\" 30\nendif\n\nif ( doonce == 0 )\n\tif ( getdistance, player < 400 )\n\t\tif ( GetDetected, Player == 1 )\n\t\t\tif ( player->getinvisible == 0 )\n\t\t\t\taddspell \"T_Com_Cnj_SummonSkeletonChamp\"\n\t\t\t\tplaceatpc \"AV_LichPGhost\" 1,128,1\n\t\t\t\tset doonce to 1\n\t\t\tendif\n\t\tendif\n\tendif\nendif\n\nif ( getdistance, player <= 250 )\n\tif ( getspell \"cybLichShieldAV\" == 0 )\n\t\taddspell \"cybLichShieldAV\"\n\tendif\nendif\n\nif ( cooldown > 0 )\n    set cooldown to ( cooldown - GetSecondsPassed )\nendif\n\nset summondetected to 0\n\nif ( player->GetEffect, sEffectSummonDaedroth == 1 )\n    set summondetected to 1\nelseif ( player->GetEffect, sEffectSummonDremora == 1 )\n    set summondetected to 1\nelseif ( player->GetEffect, sEffectSummonFlameAtronach == 1 )\n    set summondetected to 1\nelseif ( player->GetEffect, sEffectSummonGoldensaint == 1 )\n    set summondetected to 1\nelseif ( player->GetEffect, sEffectSummonHunger == 1 )\n    set summondetected to 1\nelseif ( player->GetEffect, sEffectSummonStormAtronach == 1 )\n    set summondetected to 1\nelseif ( player->GetEffect, sEffectSummonWingedTwilight == 1 )\n    set summondetected to 1\nendif\n\nif ( summondetected == 1 )\n    if ( GetDetected, Player == 1 )\n        if ( Player->GetInvisible == 0 )\n            if ( cooldown <= 0 )\n                cast \"cybLichDispel\" player\n                set cooldown to 20\n            endif\n        endif\n    endif\nendif\n\n\nEnd cybLichFight"
+    "id": "AV_DSFrostShield",
+    "name": "Freezing Blast",
+    "effects": [
+      {
+        "magic_effect": "FrostShield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 30,
+        "max_magnitude": 30
+      },
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 5,
+        "duration": 0,
+        "min_magnitude": 30,
+        "max_magnitude": 40
+      },
+      {
+        "magic_effect": "Burden",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 5,
+        "duration": 5,
+        "min_magnitude": 300,
+        "max_magnitude": 300
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 60,
+      "flags": ""
+    }
   },
   {
-    "type": "Script",
+    "type": "Spell",
     "flags": "",
-    "id": "cybRetheranAxeS",
-    "header": {
-      "num_shorts": 0,
-      "num_longs": 0,
-      "num_floats": 0,
-      "bytecode_length": 0,
-      "variables_length": 0
-    },
-    "variables": "KLUv/QBYIQAAAAAAAA==",
-    "bytecode": "KLUv/QBYIQAAAAAAAA==",
-    "text": "Begin cybRetheranAxeS\n\nif ( player->getitemcount \"cyb_RetheranAxe\" > 0 )\n\tset AV_RetheranAxeEd to 0\n\tstopscript cybRetheranAxeS\n\treturn\nendif\n\nif ( getjournalindex \"AV_retheran_apology\" >= 100 )\n\tset AV_RetheranAxeEd to 0\n\tstopscript cybRetheranAxeS\n\treturn\nendif\n\nif ( \"edwinna elbert\"->getitemcount \"cyb_RetheranAxe\" > 0 )\n\tset AV_RetheranAxeEd to 1\nelse\n\tset AV_RetheranAxeEd to 0\nendif\n\nEnd cybRetheranAxeS"
+    "id": "AV_DSability",
+    "name": "Seducer Abilities",
+    "effects": [
+      {
+        "magic_effect": "FortifyMagickaMultiplier",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 16,
+        "max_magnitude": 16
+      },
+      {
+        "magic_effect": "Sanctuary",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      },
+      {
+        "magic_effect": "ResistMagicka",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      }
+    ],
+    "data": {
+      "spell_type": "Ability",
+      "cost": 0,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
   },
   {
-    "type": "Script",
+    "type": "Spell",
     "flags": "",
-    "id": "cybSkeletonFight",
-    "header": {
-      "num_shorts": 0,
-      "num_longs": 0,
-      "num_floats": 0,
-      "bytecode_length": 0,
-      "variables_length": 0
-    },
-    "variables": "KLUv/QBYIQAAAAAAAA==",
-    "bytecode": "KLUv/QBYIQAAAAAAAA==",
-    "text": "Begin cybSkeletonFight\n\nshort doonce\nshort OnPCHitMe\n\nif ( doonce == 0 )\n\t\tsetarmorbonus 140\n\t\tset doonce to 1\nendif\n\nif ( AV_SloadFightLair == 0 )\n\tif ( OnPCHitMe == 1 )\n\t\tset AV_SloadFightLair to 1\n\t\tset OnPCHitMe to 0\n\tendif\nelse\n\tstartcombat player\nendif\n\nEnd cybSkeletonFight"
+    "id": "AV_DSball",
+    "name": "Wild Elemental Strike",
+    "effects": [
+      {
+        "magic_effect": "WeaknessToShock",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 5,
+        "duration": 15,
+        "min_magnitude": 5,
+        "max_magnitude": 70
+      },
+      {
+        "magic_effect": "WeaknessToFire",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 5,
+        "duration": 15,
+        "min_magnitude": 5,
+        "max_magnitude": 70
+      },
+      {
+        "magic_effect": "WeaknessToFrost",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 5,
+        "duration": 15,
+        "min_magnitude": 5,
+        "max_magnitude": 70
+      },
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 5,
+        "duration": 15,
+        "min_magnitude": 3,
+        "max_magnitude": 3
+      },
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 5,
+        "duration": 15,
+        "min_magnitude": 3,
+        "max_magnitude": 3
+      },
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 5,
+        "duration": 15,
+        "min_magnitude": 3,
+        "max_magnitude": 3
+      },
+      {
+        "magic_effect": "SpellAbsorption",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 15,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 70,
+      "flags": ""
+    }
   },
   {
-    "type": "Script",
+    "type": "Spell",
     "flags": "",
-    "id": "cybSloadFight",
-    "header": {
-      "num_shorts": 0,
-      "num_longs": 0,
-      "num_floats": 0,
-      "bytecode_length": 0,
-      "variables_length": 0
-    },
-    "variables": "KLUv/QBYIQAAAAAAAA==",
-    "bytecode": "KLUv/QBYIQAAAAAAAA==",
-    "text": "Begin cybSloadFight\n\nshort doonce\nshort SloadARb\nshort SloadEscape\nshort OnPCHitMe\nfloat StasisTimer\nfloat SloadEscapeTim\nshort SloadNgasta\nshort SloadFlask\n\nif ( SloadARb == 0 )\n\tsetarmorbonus 75\n\tset SloadARb to 1\nendif\n\nif ( AV_SloadFightLair == 0 )\n\tif ( OnPCHitMe == 1 )\n\t\tset AV_SloadFightLair to 1\n\t\tset OnPCHitMe to 0\n\tendif\nelse\n\tstartcombat player\nendif\n\nif ( doonce == 0 )\n\tif ( GetHealthGetRatio < 0.75 )\n\t\tcast \"cybSloadStasis\" \"AV_Sload\"\n\t\tset doonce to 1\n\tendif\nendif\n\nif ( doonce == 1 )\n\tif ( GetSpellEffects \"cybSloadStasis\" == 1 )\n\t\tsetparalysis 1\n\t\tset StasisTimer to 15\n\t\tset doonce to 2\n\tendif\nendif\n\nif ( doonce == 2 )\n    set StasisTimer to ( StasisTimer - GetSecondsPassed )\n\n    if ( StasisTimer <= 0 )\n        setparalysis 0\n        set doonce to 3\n    endif\n\n\tif ( GetSpellEffects \"cybSloadStasis\" == 0 )\n\t\tset StasisTimer to 0\n\t\tsetparalysis 0\n        set doonce to 3\n\tendif\n\n\tif ( getspell \"cybSloadStasisSum\" == 0 )\n\t\taddspell \"cybSloadStasisSum\"\n\tendif\n\nendif\n\nif ( doonce == 3 )\n    if ( SloadEscape == 0 )\n        if ( GetHealthGetRatio <= 0.25 )\n            cast \"cybSloadTeleport\" \"AV_Sload\"\n\n            if ( GetSpellEffects \"cybSloadTeleport\" == 1 )\n                set SloadEscape to 1\n                set SloadEscapeTim to 1\n            endif\n        endif\n    endif\n\n    if ( SloadEscape == 1 )\n        set SloadEscapeTim to ( SloadEscapeTim - GetSecondsPassed )\n\n        if ( SloadEscapeTim <= 0 )\n            set SloadEscape to 2\n            disable\n        endif\n    endif\nendif\n\nif ( SloadNgasta == 0 )\n\n\tif ( player->getitemcount \"bk_NGastaKvataKvakis_c\" > 0)\n\t\taddtopic \"N'Gasta! Kvata! Kvakis!\"\n\t\tset SloadNgasta to 1\n\tendif\n\t\n\tif ( player->getitemcount \"bk_NGastaKvataKvakis_o\" > 0)\n\t\taddtopic \"N'Gasta! Kvata! Kvakis!\"\n\t\tset SloadNgasta to 1\n\tendif\n\nendif\n\nif ( SloadFlask == 0 )\n\n\tif ( player->getitemcount \"T_Dae_UNI_FlaskLillandril\" > 0 )\n\t\taddtopic \"Flask of Lillandril\"\n\t\tset SloadFlask to 1\n\tendif\n\nendif\n\nEnd cybSloadFight"
+    "id": "AV_DSheal",
+    "name": "Seducer Healing",
+    "effects": [
+      {
+        "magic_effect": "RestoreHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 80,
+        "max_magnitude": 90
+      },
+      {
+        "magic_effect": "RestoreHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 25,
+        "min_magnitude": 4,
+        "max_magnitude": 6
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 50,
+      "flags": ""
+    }
   },
   {
-    "type": "Script",
+    "type": "Spell",
     "flags": "",
-    "id": "cybVelsaFight",
-    "header": {
-      "num_shorts": 0,
-      "num_longs": 0,
-      "num_floats": 0,
-      "bytecode_length": 0,
-      "variables_length": 0
-    },
-    "variables": "KLUv/QBYIQAAAAAAAA==",
-    "bytecode": "KLUv/QBYIQAAAAAAAA==",
-    "text": "Begin cybVelsaFight\n\nshort nolore\nshort OnPCHitMe\n\nif ( AV_SloadFightLair == 0 )\n\tif ( OnPCHitMe == 1 )\n\t\tset AV_SloadFightLair to 1\n\t\tset OnPCHitMe to 0\n\tendif\nelse\n\tstartcombat player\nendif\n\nEnd cybVelsaFight"
+    "id": "AV_DSleech",
+    "name": "Mad Leech",
+    "effects": [
+      {
+        "magic_effect": "WeaknessToMagicka",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 5,
+        "duration": 30,
+        "min_magnitude": 25,
+        "max_magnitude": 50
+      },
+      {
+        "magic_effect": "Paralyze",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 5,
+        "duration": 3,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "AbsorbAttribute",
+        "skill": "None",
+        "attribute": "Speed",
+        "range": "OnTarget",
+        "area": 5,
+        "duration": 30,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "AbsorbHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 5,
+        "duration": 0,
+        "min_magnitude": 25,
+        "max_magnitude": 30
+      },
+      {
+        "magic_effect": "AbsorbHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 5,
+        "duration": 30,
+        "min_magnitude": 2,
+        "max_magnitude": 3
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 75,
+      "flags": ""
+    }
   },
   {
-    "type": "Script",
+    "type": "Spell",
     "flags": "",
-    "id": "cybXIvilaiFight",
-    "header": {
-      "num_shorts": 0,
-      "num_longs": 0,
-      "num_floats": 0,
-      "bytecode_length": 0,
-      "variables_length": 0
-    },
-    "variables": "KLUv/QBYIQAAAAAAAA==",
-    "bytecode": "KLUv/QBYIQAAAAAAAA==",
-    "text": "Begin cybXivilaiFight\n\nshort doonce\n\nif ( doonce == 0 )\n\t\tsetarmorbonus 140\n\t\tset doonce to 1\nendif\n\nif ( geteffect, sEffectFireDamage == 1 )\n\tif ( getspell \"cybXivilaiSummonAV\" == 0 )\n\t\taddspell \"cybXivilaiSummonAV\"\n\t\tcast \"cybXivilaiSummonAV\" \"cybXivilaiBoss\"\n\tendif\nendif\n\nif ( geteffect, sEffectFrostDamage == 1 )\n\tif ( getspell \"cybXivilaiSummonAV2\" == 0 )\n\t\taddspell \"cybXivilaiSummonAV2\"\n\t\tcast \"cybXivilaiSummonAV2\" \"cybXivilaiBoss\"\n\tendif\nendif\n\nif ( geteffect, sEffectShockDamage == 1 )\n\tif ( getspell \"cybXivilaiSummonAV3\" == 0 )\n\t\taddspell \"cybXivilaiSummonAV3\"\n\t\tcast \"cybXivilaiSummonAV3\" \"cybXivilaiBoss\"\n\tendif\nendif\n\nif ( geteffect, sEffectDamageHealth == 1 )\n\tif ( getspell \"cybXivilaiMagicka\" == 0 )\n\t\taddspell \"cybXivilaiMagicka\"\n\t\tcast \"cybXivilaiMagicka\" \"cybXivilaiBoss\"\n\tendif\nendif\n\nEnd cybXivilaiFight"
+    "id": "AV_DSshield",
+    "name": "Seducer Shield",
+    "effects": [
+      {
+        "magic_effect": "Shield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 60,
+        "max_magnitude": 60
+      }
+    ],
+    "data": {
+      "spell_type": "Ability",
+      "cost": 0,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
   },
   {
     "type": "Spell",
@@ -802,6 +1408,549 @@
     "data": {
       "spell_type": "Spell",
       "cost": 25,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "AV_FadathramAB",
+    "name": "Fadathram Ability",
+    "effects": [
+      {
+        "magic_effect": "BoundBattleAxe",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "RestoreFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 5,
+        "max_magnitude": 10
+      },
+      {
+        "magic_effect": "RestoreHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      }
+    ],
+    "data": {
+      "spell_type": "Ability",
+      "cost": 0,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "AV_GSboost",
+    "name": "GS Boost",
+    "effects": [
+      {
+        "magic_effect": "FortifyAttackBonus",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "Chameleon",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      },
+      {
+        "magic_effect": "RestoreFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 5,
+        "max_magnitude": 5
+      },
+      {
+        "magic_effect": "RestoreHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 3,
+        "max_magnitude": 3
+      },
+      {
+        "magic_effect": "BoundSpear",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "StuntedMagicka",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      }
+    ],
+    "data": {
+      "spell_type": "Ability",
+      "cost": 0,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "AV_GSdispel",
+    "name": "Dispel",
+    "effects": [
+      {
+        "magic_effect": "Dispel",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 15,
+        "duration": 1,
+        "min_magnitude": 100,
+        "max_magnitude": 100
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 15,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "AV_GSscamps",
+    "name": "Summon Scamps",
+    "effects": [
+      {
+        "magic_effect": "SummonScamp",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "SummonScamp",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "SummonScamp",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "FortifyHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      },
+      {
+        "magic_effect": "FortifyFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 30,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "AV_GhostBoostAV",
+    "name": "Ghost Abilities",
+    "effects": [
+      {
+        "magic_effect": "RestoreAttribute",
+        "skill": "None",
+        "attribute": "Agility",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "RestoreAttribute",
+        "skill": "None",
+        "attribute": "Endurance",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "RestoreAttribute",
+        "skill": "None",
+        "attribute": "Strength",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "RestoreAttribute",
+        "skill": "None",
+        "attribute": "Speed",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "RestoreAttribute",
+        "skill": "None",
+        "attribute": "Willpower",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      }
+    ],
+    "data": {
+      "spell_type": "Ability",
+      "cost": 0,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "AV_LichBoostAV",
+    "name": "Lich Abilities",
+    "effects": [
+      {
+        "magic_effect": "RestoreAttribute",
+        "skill": "None",
+        "attribute": "Agility",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "RestoreAttribute",
+        "skill": "None",
+        "attribute": "Endurance",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "RestoreAttribute",
+        "skill": "None",
+        "attribute": "Intelligence",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "RestoreAttribute",
+        "skill": "None",
+        "attribute": "Strength",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "RestoreAttribute",
+        "skill": "None",
+        "attribute": "Speed",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "RestoreAttribute",
+        "skill": "None",
+        "attribute": "Willpower",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "FortifyMagickaMultiplier",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 100,
+        "max_magnitude": 100
+      },
+      {
+        "magic_effect": "RestoreMagicka",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 5,
+        "max_magnitude": 5
+      },
+      {
+        "magic_effect": "SpellAbsorption",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "spell_type": "Ability",
+      "cost": 0,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "AV_LichCorrosiveAV",
+    "name": "Corrosive Flames",
+    "effects": [
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 5,
+        "duration": 0,
+        "min_magnitude": 40,
+        "max_magnitude": 60
+      },
+      {
+        "magic_effect": "DisintegrateWeapon",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 5,
+        "duration": 0,
+        "min_magnitude": 80,
+        "max_magnitude": 100
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 50,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "AV_LichDispel",
+    "name": "Spell Nullification",
+    "effects": [
+      {
+        "magic_effect": "Dispel",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 12,
+        "duration": 0,
+        "min_magnitude": 100,
+        "max_magnitude": 100
+      },
+      {
+        "magic_effect": "SpellAbsorption",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 5,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 0,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "AV_LichPoisonAV",
+    "name": "Corrosive Cloud",
+    "effects": [
+      {
+        "magic_effect": "Poison",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 5,
+        "duration": 10,
+        "min_magnitude": 10,
+        "max_magnitude": 10
+      },
+      {
+        "magic_effect": "DisintegrateWeapon",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 5,
+        "duration": 10,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 50,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "AV_LichRestoration",
+    "name": "Lich Restoration",
+    "effects": [
+      {
+        "magic_effect": "RestoreHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 80,
+        "max_magnitude": 80
+      },
+      {
+        "magic_effect": "RestoreHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 3,
+        "max_magnitude": 3
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 50,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "AV_LichShieldAV",
+    "name": "Lich Shield",
+    "effects": [
+      {
+        "magic_effect": "FireShield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      },
+      {
+        "magic_effect": "Shield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      },
+      {
+        "magic_effect": "Shield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 70,
       "flags": ""
     }
   },
@@ -844,6 +1993,62 @@
     ],
     "data": {
       "spell_type": "Power",
+      "cost": 0,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "AV_SkeleArchInvis",
+    "name": "Invisiblity",
+    "effects": [
+      {
+        "magic_effect": "Invisibility",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      }
+    ],
+    "data": {
+      "spell_type": "Ability",
+      "cost": 0,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "AV_SkeleArchInvisStrike",
+    "name": "Invisiblity Boost",
+    "effects": [
+      {
+        "magic_effect": "FortifyAttribute",
+        "skill": "None",
+        "attribute": "Strength",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 70,
+        "max_magnitude": 70
+      },
+      {
+        "magic_effect": "FortifyAttribute",
+        "skill": "None",
+        "attribute": "Luck",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      }
+    ],
+    "data": {
+      "spell_type": "Ability",
       "cost": 0,
       "flags": "ALWAYS_SUCCEEDS"
     }
@@ -1143,1397 +2348,7 @@
   {
     "type": "Spell",
     "flags": "",
-    "id": "AV_calmtomb",
-    "name": "Peace",
-    "effects": [
-      {
-        "magic_effect": "CalmCreature",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 10800,
-        "min_magnitude": 100,
-        "max_magnitude": 100
-      }
-    ],
-    "data": {
-      "spell_type": "Spell",
-      "cost": 0,
-      "flags": "ALWAYS_SUCCEEDS"
-    }
-  },
-  {
-    "type": "Spell",
-    "flags": "",
-    "id": "AV_clatterbones_invis",
-    "name": "Clatterbones Sneaking",
-    "effects": [
-      {
-        "magic_effect": "Chameleon",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 95,
-        "max_magnitude": 100
-      }
-    ],
-    "data": {
-      "spell_type": "Ability",
-      "cost": 0,
-      "flags": ""
-    }
-  },
-  {
-    "type": "Spell",
-    "flags": "",
-    "id": "AV_disintegrate",
-    "name": "Disintegrate",
-    "effects": [
-      {
-        "magic_effect": "DisintegrateArmor",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 0,
-        "duration": 1,
-        "min_magnitude": 50,
-        "max_magnitude": 50
-      },
-      {
-        "magic_effect": "DisintegrateWeapon",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 0,
-        "duration": 1,
-        "min_magnitude": 30,
-        "max_magnitude": 30
-      }
-    ],
-    "data": {
-      "spell_type": "Spell",
-      "cost": 15,
-      "flags": ""
-    }
-  },
-  {
-    "type": "Spell",
-    "flags": "",
-    "id": "AV_necro skeleton",
-    "name": "Summon Skeletal Minion",
-    "effects": [
-      {
-        "magic_effect": "SummonSkeleton",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 60,
-        "min_magnitude": 1,
-        "max_magnitude": 1
-      },
-      {
-        "magic_effect": "FireShield",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 60,
-        "min_magnitude": 25,
-        "max_magnitude": 25
-      }
-    ],
-    "data": {
-      "spell_type": "Spell",
-      "cost": 39,
-      "flags": ""
-    }
-  },
-  {
-    "type": "Spell",
-    "flags": "",
-    "id": "av_clatterbones_heal",
-    "name": "Clatterbones Abilities",
-    "effects": [
-      {
-        "magic_effect": "Burden",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 150,
-        "max_magnitude": 150
-      },
-      {
-        "magic_effect": "RestoreAttribute",
-        "skill": "None",
-        "attribute": "Agility",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 1,
-        "max_magnitude": 1
-      },
-      {
-        "magic_effect": "RestoreAttribute",
-        "skill": "None",
-        "attribute": "Endurance",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 1,
-        "max_magnitude": 1
-      },
-      {
-        "magic_effect": "RestoreAttribute",
-        "skill": "None",
-        "attribute": "Strength",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 1,
-        "max_magnitude": 1
-      },
-      {
-        "magic_effect": "RestoreAttribute",
-        "skill": "None",
-        "attribute": "Speed",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 1,
-        "max_magnitude": 1
-      },
-      {
-        "magic_effect": "RestoreAttribute",
-        "skill": "None",
-        "attribute": "Willpower",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 1,
-        "max_magnitude": 1
-      }
-    ],
-    "data": {
-      "spell_type": "Ability",
-      "cost": 0,
-      "flags": "ALWAYS_SUCCEEDS"
-    }
-  },
-  {
-    "type": "Spell",
-    "flags": "",
-    "id": "cybBonelordBlink",
-    "name": "Blink",
-    "effects": [
-      {
-        "magic_effect": "Reflect",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 30,
-        "min_magnitude": 10,
-        "max_magnitude": 10
-      },
-      {
-        "magic_effect": "Shield",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 30,
-        "min_magnitude": 30,
-        "max_magnitude": 30
-      }
-    ],
-    "data": {
-      "spell_type": "Spell",
-      "cost": 50,
-      "flags": "ALWAYS_SUCCEEDS"
-    }
-  },
-  {
-    "type": "Spell",
-    "flags": "",
-    "id": "cybBonelordShieldAb",
-    "name": "Shield",
-    "effects": [
-      {
-        "magic_effect": "Shield",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 45,
-        "max_magnitude": 45
-      },
-      {
-        "magic_effect": "RestoreHealth",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 1,
-        "max_magnitude": 5
-      },
-      {
-        "magic_effect": "RestoreMagicka",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 1,
-        "max_magnitude": 1
-      }
-    ],
-    "data": {
-      "spell_type": "Ability",
-      "cost": 0,
-      "flags": "ALWAYS_SUCCEEDS"
-    }
-  },
-  {
-    "type": "Spell",
-    "flags": "",
-    "id": "cybBonewalkerBerserk",
-    "name": "Berserk",
-    "effects": [
-      {
-        "magic_effect": "FortifyHealth",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 20,
-        "min_magnitude": 70,
-        "max_magnitude": 70
-      },
-      {
-        "magic_effect": "FortifyHealth",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 45,
-        "min_magnitude": 50,
-        "max_magnitude": 50
-      },
-      {
-        "magic_effect": "FortifyFatigue",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 20,
-        "min_magnitude": 150,
-        "max_magnitude": 150
-      },
-      {
-        "magic_effect": "FortifyFatigue",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 45,
-        "min_magnitude": 100,
-        "max_magnitude": 100
-      },
-      {
-        "magic_effect": "FortifyAttribute",
-        "skill": "None",
-        "attribute": "Speed",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 20,
-        "min_magnitude": 9,
-        "max_magnitude": 9
-      },
-      {
-        "magic_effect": "FortifyAttribute",
-        "skill": "None",
-        "attribute": "Speed",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 45,
-        "min_magnitude": 9,
-        "max_magnitude": 9
-      },
-      {
-        "magic_effect": "DamageHealth",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 25,
-        "max_magnitude": 30
-      }
-    ],
-    "data": {
-      "spell_type": "Spell",
-      "cost": 35,
-      "flags": ""
-    }
-  },
-  {
-    "type": "Spell",
-    "flags": "",
-    "id": "cybCiniaAVAb",
-    "name": "Cinia Perma Spells",
-    "effects": [
-      {
-        "magic_effect": "SummonBonelord",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 1,
-        "max_magnitude": 1
-      },
-      {
-        "magic_effect": "SummonGreaterBonewalker",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 1,
-        "max_magnitude": 1
-      }
-    ],
-    "data": {
-      "spell_type": "Ability",
-      "cost": 0,
-      "flags": "ALWAYS_SUCCEEDS"
-    }
-  },
-  {
-    "type": "Spell",
-    "flags": "",
-    "id": "cybCiniaBall",
-    "name": "Devouring Blast",
-    "effects": [
-      {
-        "magic_effect": "ShockDamage",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 5,
-        "duration": 0,
-        "min_magnitude": 20,
-        "max_magnitude": 25
-      },
-      {
-        "magic_effect": "ShockDamage",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 5,
-        "duration": 20,
-        "min_magnitude": 2,
-        "max_magnitude": 2
-      },
-      {
-        "magic_effect": "AbsorbHealth",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 5,
-        "duration": 0,
-        "min_magnitude": 20,
-        "max_magnitude": 25
-      },
-      {
-        "magic_effect": "AbsorbHealth",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 5,
-        "duration": 20,
-        "min_magnitude": 2,
-        "max_magnitude": 2
-      }
-    ],
-    "data": {
-      "spell_type": "Spell",
-      "cost": 40,
-      "flags": ""
-    }
-  },
-  {
-    "type": "Spell",
-    "flags": "",
-    "id": "cybCiniaSpellDev",
-    "name": "Draining Aura",
-    "effects": [
-      {
-        "magic_effect": "SpellAbsorption",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 8,
-        "min_magnitude": 50,
-        "max_magnitude": 50
-      },
-      {
-        "magic_effect": "SpellAbsorption",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 30,
-        "min_magnitude": 20,
-        "max_magnitude": 20
-      },
-      {
-        "magic_effect": "WeaknessToMagicka",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 5,
-        "duration": 30,
-        "min_magnitude": 25,
-        "max_magnitude": 25
-      },
-      {
-        "magic_effect": "DrainSkill",
-        "skill": "Enchant",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 5,
-        "duration": 30,
-        "min_magnitude": 40,
-        "max_magnitude": 40
-      },
-      {
-        "magic_effect": "DrainAttribute",
-        "skill": "None",
-        "attribute": "Agility",
-        "range": "OnTarget",
-        "area": 5,
-        "duration": 30,
-        "min_magnitude": 40,
-        "max_magnitude": 40
-      },
-      {
-        "magic_effect": "DamageFatigue",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 5,
-        "duration": 30,
-        "min_magnitude": 5,
-        "max_magnitude": 5
-      }
-    ],
-    "data": {
-      "spell_type": "Spell",
-      "cost": 60,
-      "flags": ""
-    }
-  },
-  {
-    "type": "Spell",
-    "flags": "",
-    "id": "cybDSFrostShield",
-    "name": "Freezing Blast",
-    "effects": [
-      {
-        "magic_effect": "FrostShield",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 30,
-        "min_magnitude": 30,
-        "max_magnitude": 30
-      },
-      {
-        "magic_effect": "FrostDamage",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 5,
-        "duration": 0,
-        "min_magnitude": 30,
-        "max_magnitude": 40
-      },
-      {
-        "magic_effect": "Burden",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 5,
-        "duration": 5,
-        "min_magnitude": 300,
-        "max_magnitude": 300
-      }
-    ],
-    "data": {
-      "spell_type": "Spell",
-      "cost": 60,
-      "flags": ""
-    }
-  },
-  {
-    "type": "Spell",
-    "flags": "",
-    "id": "cybDSability",
-    "name": "Seducer Abilities",
-    "effects": [
-      {
-        "magic_effect": "FortifyMagickaMultiplier",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 16,
-        "max_magnitude": 16
-      },
-      {
-        "magic_effect": "Sanctuary",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 20,
-        "max_magnitude": 20
-      },
-      {
-        "magic_effect": "ResistMagicka",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 50,
-        "max_magnitude": 50
-      }
-    ],
-    "data": {
-      "spell_type": "Ability",
-      "cost": 0,
-      "flags": "ALWAYS_SUCCEEDS"
-    }
-  },
-  {
-    "type": "Spell",
-    "flags": "",
-    "id": "cybDSball",
-    "name": "Wild Elemental Strike",
-    "effects": [
-      {
-        "magic_effect": "WeaknessToShock",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 5,
-        "duration": 15,
-        "min_magnitude": 5,
-        "max_magnitude": 70
-      },
-      {
-        "magic_effect": "WeaknessToFire",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 5,
-        "duration": 15,
-        "min_magnitude": 5,
-        "max_magnitude": 70
-      },
-      {
-        "magic_effect": "WeaknessToFrost",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 5,
-        "duration": 15,
-        "min_magnitude": 5,
-        "max_magnitude": 70
-      },
-      {
-        "magic_effect": "ShockDamage",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 5,
-        "duration": 15,
-        "min_magnitude": 3,
-        "max_magnitude": 3
-      },
-      {
-        "magic_effect": "FrostDamage",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 5,
-        "duration": 15,
-        "min_magnitude": 3,
-        "max_magnitude": 3
-      },
-      {
-        "magic_effect": "FireDamage",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 5,
-        "duration": 15,
-        "min_magnitude": 3,
-        "max_magnitude": 3
-      },
-      {
-        "magic_effect": "SpellAbsorption",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 15,
-        "min_magnitude": 20,
-        "max_magnitude": 20
-      }
-    ],
-    "data": {
-      "spell_type": "Spell",
-      "cost": 70,
-      "flags": ""
-    }
-  },
-  {
-    "type": "Spell",
-    "flags": "",
-    "id": "cybDSheal",
-    "name": "Seducer Healing",
-    "effects": [
-      {
-        "magic_effect": "RestoreHealth",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 1,
-        "min_magnitude": 80,
-        "max_magnitude": 90
-      },
-      {
-        "magic_effect": "RestoreHealth",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 25,
-        "min_magnitude": 4,
-        "max_magnitude": 6
-      }
-    ],
-    "data": {
-      "spell_type": "Spell",
-      "cost": 50,
-      "flags": ""
-    }
-  },
-  {
-    "type": "Spell",
-    "flags": "",
-    "id": "cybDSleech",
-    "name": "Mad Leech",
-    "effects": [
-      {
-        "magic_effect": "WeaknessToMagicka",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 5,
-        "duration": 30,
-        "min_magnitude": 25,
-        "max_magnitude": 50
-      },
-      {
-        "magic_effect": "Paralyze",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 5,
-        "duration": 3,
-        "min_magnitude": 1,
-        "max_magnitude": 1
-      },
-      {
-        "magic_effect": "AbsorbAttribute",
-        "skill": "None",
-        "attribute": "Speed",
-        "range": "OnTarget",
-        "area": 5,
-        "duration": 30,
-        "min_magnitude": 25,
-        "max_magnitude": 25
-      },
-      {
-        "magic_effect": "AbsorbHealth",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 5,
-        "duration": 0,
-        "min_magnitude": 25,
-        "max_magnitude": 30
-      },
-      {
-        "magic_effect": "AbsorbHealth",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 5,
-        "duration": 30,
-        "min_magnitude": 2,
-        "max_magnitude": 3
-      }
-    ],
-    "data": {
-      "spell_type": "Spell",
-      "cost": 75,
-      "flags": ""
-    }
-  },
-  {
-    "type": "Spell",
-    "flags": "",
-    "id": "cybDSshield",
-    "name": "Seducer Shield",
-    "effects": [
-      {
-        "magic_effect": "Shield",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 60,
-        "max_magnitude": 60
-      }
-    ],
-    "data": {
-      "spell_type": "Ability",
-      "cost": 0,
-      "flags": "ALWAYS_SUCCEEDS"
-    }
-  },
-  {
-    "type": "Spell",
-    "flags": "",
-    "id": "cybFadathramAB",
-    "name": "Fadathram Ability",
-    "effects": [
-      {
-        "magic_effect": "BoundBattleAxe",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 1,
-        "max_magnitude": 1
-      },
-      {
-        "magic_effect": "RestoreFatigue",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 5,
-        "max_magnitude": 10
-      },
-      {
-        "magic_effect": "RestoreHealth",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 1,
-        "max_magnitude": 1
-      }
-    ],
-    "data": {
-      "spell_type": "Ability",
-      "cost": 0,
-      "flags": "ALWAYS_SUCCEEDS"
-    }
-  },
-  {
-    "type": "Spell",
-    "flags": "",
-    "id": "cybGSboost",
-    "name": "GS Boost",
-    "effects": [
-      {
-        "magic_effect": "FortifyAttackBonus",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 25,
-        "max_magnitude": 25
-      },
-      {
-        "magic_effect": "Chameleon",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 50,
-        "max_magnitude": 50
-      },
-      {
-        "magic_effect": "RestoreFatigue",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 5,
-        "max_magnitude": 5
-      },
-      {
-        "magic_effect": "RestoreHealth",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 3,
-        "max_magnitude": 3
-      },
-      {
-        "magic_effect": "BoundSpear",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 1,
-        "max_magnitude": 1
-      },
-      {
-        "magic_effect": "StuntedMagicka",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 1,
-        "max_magnitude": 1
-      }
-    ],
-    "data": {
-      "spell_type": "Ability",
-      "cost": 0,
-      "flags": "ALWAYS_SUCCEEDS"
-    }
-  },
-  {
-    "type": "Spell",
-    "flags": "",
-    "id": "cybGSdispel",
-    "name": "Dispel",
-    "effects": [
-      {
-        "magic_effect": "Dispel",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 15,
-        "duration": 1,
-        "min_magnitude": 100,
-        "max_magnitude": 100
-      }
-    ],
-    "data": {
-      "spell_type": "Spell",
-      "cost": 15,
-      "flags": "ALWAYS_SUCCEEDS"
-    }
-  },
-  {
-    "type": "Spell",
-    "flags": "",
-    "id": "cybGSscamps",
-    "name": "Summon Scamps",
-    "effects": [
-      {
-        "magic_effect": "SummonScamp",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 60,
-        "min_magnitude": 1,
-        "max_magnitude": 1
-      },
-      {
-        "magic_effect": "SummonScamp",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 60,
-        "min_magnitude": 1,
-        "max_magnitude": 1
-      },
-      {
-        "magic_effect": "SummonScamp",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 60,
-        "min_magnitude": 1,
-        "max_magnitude": 1
-      },
-      {
-        "magic_effect": "FortifyHealth",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 60,
-        "min_magnitude": 50,
-        "max_magnitude": 50
-      },
-      {
-        "magic_effect": "FortifyFatigue",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 60,
-        "min_magnitude": 50,
-        "max_magnitude": 50
-      }
-    ],
-    "data": {
-      "spell_type": "Spell",
-      "cost": 30,
-      "flags": "ALWAYS_SUCCEEDS"
-    }
-  },
-  {
-    "type": "Spell",
-    "flags": "",
-    "id": "cybGhostBoostAV",
-    "name": "Ghost Abilities",
-    "effects": [
-      {
-        "magic_effect": "RestoreAttribute",
-        "skill": "None",
-        "attribute": "Agility",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 25,
-        "max_magnitude": 25
-      },
-      {
-        "magic_effect": "RestoreAttribute",
-        "skill": "None",
-        "attribute": "Endurance",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 25,
-        "max_magnitude": 25
-      },
-      {
-        "magic_effect": "RestoreAttribute",
-        "skill": "None",
-        "attribute": "Strength",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 25,
-        "max_magnitude": 25
-      },
-      {
-        "magic_effect": "RestoreAttribute",
-        "skill": "None",
-        "attribute": "Speed",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 25,
-        "max_magnitude": 25
-      },
-      {
-        "magic_effect": "RestoreAttribute",
-        "skill": "None",
-        "attribute": "Willpower",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 25,
-        "max_magnitude": 25
-      }
-    ],
-    "data": {
-      "spell_type": "Ability",
-      "cost": 0,
-      "flags": "ALWAYS_SUCCEEDS"
-    }
-  },
-  {
-    "type": "Spell",
-    "flags": "",
-    "id": "cybLichBoostAV",
-    "name": "Lich Abilities",
-    "effects": [
-      {
-        "magic_effect": "RestoreAttribute",
-        "skill": "None",
-        "attribute": "Agility",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 25,
-        "max_magnitude": 25
-      },
-      {
-        "magic_effect": "RestoreAttribute",
-        "skill": "None",
-        "attribute": "Endurance",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 25,
-        "max_magnitude": 25
-      },
-      {
-        "magic_effect": "RestoreAttribute",
-        "skill": "None",
-        "attribute": "Intelligence",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 25,
-        "max_magnitude": 25
-      },
-      {
-        "magic_effect": "RestoreAttribute",
-        "skill": "None",
-        "attribute": "Strength",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 25,
-        "max_magnitude": 25
-      },
-      {
-        "magic_effect": "RestoreAttribute",
-        "skill": "None",
-        "attribute": "Speed",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 25,
-        "max_magnitude": 25
-      },
-      {
-        "magic_effect": "RestoreAttribute",
-        "skill": "None",
-        "attribute": "Willpower",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 25,
-        "max_magnitude": 25
-      },
-      {
-        "magic_effect": "FortifyMagickaMultiplier",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 100,
-        "max_magnitude": 100
-      },
-      {
-        "magic_effect": "RestoreMagicka",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 5,
-        "max_magnitude": 5
-      },
-      {
-        "magic_effect": "SpellAbsorption",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 20,
-        "max_magnitude": 20
-      }
-    ],
-    "data": {
-      "spell_type": "Ability",
-      "cost": 0,
-      "flags": "ALWAYS_SUCCEEDS"
-    }
-  },
-  {
-    "type": "Spell",
-    "flags": "",
-    "id": "cybLichCorrosiveAV",
-    "name": "Corrosive Flames",
-    "effects": [
-      {
-        "magic_effect": "FireDamage",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 5,
-        "duration": 0,
-        "min_magnitude": 40,
-        "max_magnitude": 60
-      },
-      {
-        "magic_effect": "DisintegrateWeapon",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 5,
-        "duration": 0,
-        "min_magnitude": 80,
-        "max_magnitude": 100
-      }
-    ],
-    "data": {
-      "spell_type": "Spell",
-      "cost": 50,
-      "flags": ""
-    }
-  },
-  {
-    "type": "Spell",
-    "flags": "",
-    "id": "cybLichDispel",
-    "name": "Spell Nullification",
-    "effects": [
-      {
-        "magic_effect": "Dispel",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 12,
-        "duration": 0,
-        "min_magnitude": 100,
-        "max_magnitude": 100
-      },
-      {
-        "magic_effect": "SpellAbsorption",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 5,
-        "min_magnitude": 50,
-        "max_magnitude": 50
-      }
-    ],
-    "data": {
-      "spell_type": "Spell",
-      "cost": 0,
-      "flags": "ALWAYS_SUCCEEDS"
-    }
-  },
-  {
-    "type": "Spell",
-    "flags": "",
-    "id": "cybLichPoisonAV",
-    "name": "Corrosive Cloud",
-    "effects": [
-      {
-        "magic_effect": "Poison",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 5,
-        "duration": 10,
-        "min_magnitude": 10,
-        "max_magnitude": 10
-      },
-      {
-        "magic_effect": "DisintegrateWeapon",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 5,
-        "duration": 10,
-        "min_magnitude": 20,
-        "max_magnitude": 20
-      }
-    ],
-    "data": {
-      "spell_type": "Spell",
-      "cost": 50,
-      "flags": ""
-    }
-  },
-  {
-    "type": "Spell",
-    "flags": "",
-    "id": "cybLichRestoration",
-    "name": "Lich Restoration",
-    "effects": [
-      {
-        "magic_effect": "RestoreHealth",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 1,
-        "min_magnitude": 80,
-        "max_magnitude": 80
-      },
-      {
-        "magic_effect": "RestoreHealth",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 10,
-        "min_magnitude": 3,
-        "max_magnitude": 3
-      }
-    ],
-    "data": {
-      "spell_type": "Spell",
-      "cost": 50,
-      "flags": ""
-    }
-  },
-  {
-    "type": "Spell",
-    "flags": "",
-    "id": "cybLichShieldAV",
-    "name": "Lich Shield",
-    "effects": [
-      {
-        "magic_effect": "FireShield",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 60,
-        "min_magnitude": 50,
-        "max_magnitude": 50
-      },
-      {
-        "magic_effect": "Shield",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 60,
-        "min_magnitude": 50,
-        "max_magnitude": 50
-      },
-      {
-        "magic_effect": "Shield",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 10,
-        "min_magnitude": 50,
-        "max_magnitude": 50
-      }
-    ],
-    "data": {
-      "spell_type": "Spell",
-      "cost": 70,
-      "flags": ""
-    }
-  },
-  {
-    "type": "Spell",
-    "flags": "",
-    "id": "cybSkeleArchInvis",
-    "name": "Invisiblity",
-    "effects": [
-      {
-        "magic_effect": "Invisibility",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 1,
-        "max_magnitude": 1
-      }
-    ],
-    "data": {
-      "spell_type": "Ability",
-      "cost": 0,
-      "flags": "ALWAYS_SUCCEEDS"
-    }
-  },
-  {
-    "type": "Spell",
-    "flags": "",
-    "id": "cybSkeleArchInvisStrike",
-    "name": "Invisiblity Boost",
-    "effects": [
-      {
-        "magic_effect": "FortifyAttribute",
-        "skill": "None",
-        "attribute": "Strength",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 70,
-        "max_magnitude": 70
-      },
-      {
-        "magic_effect": "FortifyAttribute",
-        "skill": "None",
-        "attribute": "Luck",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 50,
-        "max_magnitude": 50
-      }
-    ],
-    "data": {
-      "spell_type": "Ability",
-      "cost": 0,
-      "flags": "ALWAYS_SUCCEEDS"
-    }
-  },
-  {
-    "type": "Spell",
-    "flags": "",
-    "id": "cybSloadPoison2",
+    "id": "AV_SloadPoison2",
     "name": "Sload Poison",
     "effects": [
       {
@@ -2566,7 +2381,7 @@
   {
     "type": "Spell",
     "flags": "",
-    "id": "cybSloadRestore",
+    "id": "AV_SloadRestore",
     "name": "Sload Restoration",
     "effects": [
       {
@@ -2639,7 +2454,7 @@
   {
     "type": "Spell",
     "flags": "",
-    "id": "cybSloadSound",
+    "id": "AV_SloadSound",
     "name": "Screaming Flames",
     "effects": [
       {
@@ -2682,7 +2497,7 @@
   {
     "type": "Spell",
     "flags": "",
-    "id": "cybSloadSpell1",
+    "id": "AV_SloadSpell1",
     "name": "Sload Shield",
     "effects": [
       {
@@ -2725,7 +2540,7 @@
   {
     "type": "Spell",
     "flags": "",
-    "id": "cybSloadSpellPoison",
+    "id": "AV_SloadSpellPoison",
     "name": "Sload Poison",
     "effects": [
       {
@@ -2768,7 +2583,7 @@
   {
     "type": "Spell",
     "flags": "",
-    "id": "cybSloadStasis",
+    "id": "AV_SloadStasis",
     "name": "Sload Stasis",
     "effects": [
       {
@@ -2881,7 +2696,7 @@
   {
     "type": "Spell",
     "flags": "",
-    "id": "cybSloadStasisSum",
+    "id": "AV_SloadStasisSum",
     "name": "Sload Helpers",
     "effects": [
       {
@@ -2914,7 +2729,7 @@
   {
     "type": "Spell",
     "flags": "",
-    "id": "cybSloadTeleport",
+    "id": "AV_SloadTeleport",
     "name": "Sload Teleport",
     "effects": [
       {
@@ -2937,7 +2752,7 @@
   {
     "type": "Spell",
     "flags": "",
-    "id": "cybSpectreAbsorb",
+    "id": "AV_SpectreAbsorb",
     "name": "Absorbing Aura",
     "effects": [
       {
@@ -3030,7 +2845,7 @@
   {
     "type": "Spell",
     "flags": "",
-    "id": "cybSpectreReflect",
+    "id": "AV_SpectreReflect",
     "name": "Damage Reflection",
     "effects": [
       {
@@ -3053,7 +2868,7 @@
   {
     "type": "Spell",
     "flags": "",
-    "id": "cybSpectreTouch",
+    "id": "AV_SpectreTouch",
     "name": "Burning Hand",
     "effects": [
       {
@@ -3086,7 +2901,7 @@
   {
     "type": "Spell",
     "flags": "",
-    "id": "cybTerisFortify",
+    "id": "AV_TerisFortify",
     "name": "Crusader's Path",
     "effects": [
       {
@@ -3159,7 +2974,7 @@
   {
     "type": "Spell",
     "flags": "",
-    "id": "cybXivilaiBoostAV",
+    "id": "AV_XivilaiBoostAV",
     "name": "Xivilai Abilities",
     "effects": [
       {
@@ -3202,7 +3017,7 @@
   {
     "type": "Spell",
     "flags": "",
-    "id": "cybXivilaiDoomAV",
+    "id": "AV_XivilaiDoomAV",
     "name": "Doombolt",
     "effects": [
       {
@@ -3235,7 +3050,7 @@
   {
     "type": "Spell",
     "flags": "",
-    "id": "cybXivilaiMagicka",
+    "id": "AV_XivilaiMagicka",
     "name": "Magicka Feeder",
     "effects": [
       {
@@ -3268,7 +3083,7 @@
   {
     "type": "Spell",
     "flags": "",
-    "id": "cybXivilaiRestore",
+    "id": "AV_XivilaiRestore",
     "name": "Daedric Feeding",
     "effects": [
       {
@@ -3371,7 +3186,7 @@
   {
     "type": "Spell",
     "flags": "",
-    "id": "cybXivilaiSummonAV",
+    "id": "AV_XivilaiSummonAV",
     "name": "Flame Summons",
     "effects": [
       {
@@ -3414,7 +3229,7 @@
   {
     "type": "Spell",
     "flags": "",
-    "id": "cybXivilaiSummonAV2",
+    "id": "AV_XivilaiSummonAV2",
     "name": "Frost Summons",
     "effects": [
       {
@@ -3467,7 +3282,7 @@
   {
     "type": "Spell",
     "flags": "",
-    "id": "cybXivilaiSummonAV3",
+    "id": "AV_XivilaiSummonAV3",
     "name": "Storm Summons",
     "effects": [
       {
@@ -3520,7 +3335,7 @@
   {
     "type": "Spell",
     "flags": "",
-    "id": "cyb_TaluriSpell",
+    "id": "AV__TaluriSpell",
     "name": "Velas Revenge",
     "effects": [
       {
@@ -3553,7 +3368,7 @@
   {
     "type": "Spell",
     "flags": "",
-    "id": "cyb_TorosiWrath",
+    "id": "AV__TorosiWrath",
     "name": "Arethan Wrath",
     "effects": [
       {
@@ -3586,7 +3401,86 @@
   {
     "type": "Spell",
     "flags": "",
-    "id": "cybdwemershield",
+    "id": "AV_calmtomb",
+    "name": "Peace",
+    "effects": [
+      {
+        "magic_effect": "CalmCreature",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 10800,
+        "min_magnitude": 100,
+        "max_magnitude": 100
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 0,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "AV_clatterbones_invis",
+    "name": "Clatterbones Sneaking",
+    "effects": [
+      {
+        "magic_effect": "Chameleon",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 95,
+        "max_magnitude": 100
+      }
+    ],
+    "data": {
+      "spell_type": "Ability",
+      "cost": 0,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "AV_disintegrate",
+    "name": "Disintegrate",
+    "effects": [
+      {
+        "magic_effect": "DisintegrateArmor",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      },
+      {
+        "magic_effect": "DisintegrateWeapon",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 30,
+        "max_magnitude": 30
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 15,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "AV_dwemershield",
     "name": "Advanced Dwemer Shield",
     "effects": [
       {
@@ -3614,6 +3508,112 @@
       "spell_type": "Spell",
       "cost": 50,
       "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "AV_necro skeleton",
+    "name": "Summon Skeletal Minion",
+    "effects": [
+      {
+        "magic_effect": "SummonSkeleton",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "FireShield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 39,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "av_clatterbones_heal",
+    "name": "Clatterbones Abilities",
+    "effects": [
+      {
+        "magic_effect": "Burden",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 150,
+        "max_magnitude": 150
+      },
+      {
+        "magic_effect": "RestoreAttribute",
+        "skill": "None",
+        "attribute": "Agility",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "RestoreAttribute",
+        "skill": "None",
+        "attribute": "Endurance",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "RestoreAttribute",
+        "skill": "None",
+        "attribute": "Strength",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "RestoreAttribute",
+        "skill": "None",
+        "attribute": "Speed",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "RestoreAttribute",
+        "skill": "None",
+        "attribute": "Willpower",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      }
+    ],
+    "data": {
+      "spell_type": "Ability",
+      "cost": 0,
+      "flags": "ALWAYS_SUCCEEDS"
     }
   },
   {
@@ -3861,38 +3861,12 @@
   {
     "type": "Weapon",
     "flags": "",
-    "id": "CybLichStaff",
-    "name": "Staff of Spell Nullification",
-    "script": "",
-    "mesh": "TR\\w\\TR_w_adamant_staff.NIF",
-    "icon": "TR\\w\\TR_w_adamant_staff.dds",
-    "enchanting": "cybLichStaff_en",
-    "data": {
-      "weight": 12.0,
-      "value": 8000,
-      "weapon_type": "BluntTwoWide",
-      "health": 700,
-      "speed": 1.75,
-      "reach": 1.8,
-      "enchantment": 130,
-      "chop_min": 2,
-      "chop_max": 14,
-      "slash_min": 3,
-      "slash_max": 14,
-      "thrust_min": 1,
-      "thrust_max": 10,
-      "flags": "IGNORES_NORMAL_WEAPON_RESISTANCE"
-    }
-  },
-  {
-    "type": "Weapon",
-    "flags": "",
-    "id": "cybCiniaAxe",
+    "id": "AV_CiniaAxe",
     "name": "Cinia's Toothed Axe",
     "script": "",
     "mesh": "Sky\\w\\Sky_Orc_THD_Axe_01.nif",
     "icon": "Sky\\w\\Tx_Orc_THD_Axe_01.dds",
-    "enchanting": "cybCiniaAxe_en",
+    "enchanting": "AV_CiniaAxe_en",
     "data": {
       "weight": 23.0,
       "value": 6000,
@@ -3913,12 +3887,12 @@
   {
     "type": "Weapon",
     "flags": "",
-    "id": "cybDarkSeducerSaber",
+    "id": "AV_DarkSeducerSaber",
     "name": "Saber of Mad Accord",
     "script": "",
     "mesh": "tr\\w\\tr_w_ebony_saber.nif",
     "icon": "tr\\w\\tr_w_ebony_saber.dds",
-    "enchanting": "cybDarkSeducerSaber_en",
+    "enchanting": "AV_DarkSeducerSaber_en",
     "data": {
       "weight": 30.0,
       "value": 16000,
@@ -3939,12 +3913,12 @@
   {
     "type": "Weapon",
     "flags": "",
-    "id": "cybFadatramAxe",
+    "id": "AV_FadatramAxe",
     "name": "Fadatram's War Axe",
     "script": "",
     "mesh": "TR\\w\\TR_w_adamant_waraxe.NIF",
     "icon": "TR\\w\\TR_w_adamant_axe.dds",
-    "enchanting": "cybFadatramAxe_en",
+    "enchanting": "AV_FadatramAxe_en",
     "data": {
       "weight": 33.0,
       "value": 5500,
@@ -3965,12 +3939,38 @@
   {
     "type": "Weapon",
     "flags": "",
-    "id": "cybTerisWarhammer",
+    "id": "AV_LichStaff",
+    "name": "Staff of Spell Nullification",
+    "script": "",
+    "mesh": "TR\\w\\TR_w_adamant_staff.NIF",
+    "icon": "TR\\w\\TR_w_adamant_staff.dds",
+    "enchanting": "AV_LichStaff_en",
+    "data": {
+      "weight": 12.0,
+      "value": 8000,
+      "weapon_type": "BluntTwoWide",
+      "health": 700,
+      "speed": 1.75,
+      "reach": 1.8,
+      "enchantment": 130,
+      "chop_min": 2,
+      "chop_max": 14,
+      "slash_min": 3,
+      "slash_max": 14,
+      "thrust_min": 1,
+      "thrust_max": 10,
+      "flags": "IGNORES_NORMAL_WEAPON_RESISTANCE"
+    }
+  },
+  {
+    "type": "Weapon",
+    "flags": "",
+    "id": "AV_TerisWarhammer",
     "name": "Silver Longhammer of Holy Wrath",
     "script": "",
     "mesh": "tr\\w\\tr_w_silver_longhmr.nif",
     "icon": "tr\\w\\tr_w_silver_longhmr.dds",
-    "enchanting": "cybTerisWarhammer_en",
+    "enchanting": "AV_TerisWarhammer_en",
     "data": {
       "weight": 32.0,
       "value": 4000,
@@ -3991,12 +3991,12 @@
   {
     "type": "Weapon",
     "flags": "",
-    "id": "cybXivilaiMace",
+    "id": "AV_XivilaiMace",
     "name": "Daedric Disintegrator",
     "script": "",
     "mesh": "w\\W_mace_daedric.nif",
     "icon": "w\\Tx_mace_daedric.tga",
-    "enchanting": "cybXivilaiMace_en",
+    "enchanting": "AV_XivilaiMace_en",
     "data": {
       "weight": 45.0,
       "value": 35000,
@@ -4017,12 +4017,12 @@
   {
     "type": "Weapon",
     "flags": "",
-    "id": "cyb_RetheranAxe",
+    "id": "AV__RetheranAxe",
     "name": "Dwemer War Axe of Vengeance",
-    "script": "cybRetheranAxeS",
+    "script": "AV_RetheranAxeS",
     "mesh": "w\\W_Dwemer_waraxe.nif",
     "icon": "w\\Tx_Dwemer_waraxe.tga",
-    "enchanting": "cyb_RetheranAxe_en",
+    "enchanting": "AV__RetheranAxe_en",
     "data": {
       "weight": 24.0,
       "value": 2000,
@@ -4066,8 +4066,8 @@
       "AV_SloadDisease2",
       "AV_SloadDiseaseCounter",
       "AV_SloadDisease2Counter",
-      "cybBonelordShieldAb",
-      "cybBonelordBlink"
+      "AV_BonelordShieldAb",
+      "AV_BonelordBlink"
     ],
     "ai_data": {
       "hello": 0,
@@ -4155,7 +4155,7 @@
       "resist frost_75",
       "resist shock_75",
       "resist poison_75",
-      "cybBonewalkerBerserk"
+      "AV_BonewalkerBerserk"
     ],
     "ai_data": {
       "hello": 0,
@@ -4328,7 +4328,7 @@
       "AV_SloadDiseaseCounter",
       "AV_SloadDisease2",
       "AV_SloadDisease2Counter",
-      "cybSkeleArchInvis"
+      "AV_SkeleArchInvis"
     ],
     "ai_data": {
       "hello": 0,
@@ -4396,7 +4396,7 @@
     "flags": "",
     "id": "AV_DarkSeducerV",
     "name": "Vep'ious'andra",
-    "script": "cybDSFight",
+    "script": "AV_DSFight",
     "mesh": "AshVigil\\xtr_cr_seducer_01.nif",
     "inventory": [
       [
@@ -4405,7 +4405,7 @@
       ],
       [
         1,
-        "cybDarkSeducerSaber"
+        "AV_DarkSeducerSaber"
       ]
     ],
     "spells": [
@@ -4414,10 +4414,10 @@
       "resist frost_50",
       "reflect_20",
       "immune to normal weapons",
-      "cybDSability",
-      "cybDSleech",
-      "cybDSball",
-      "cybDSheal"
+      "AV_DSability",
+      "AV_DSleech",
+      "AV_DSball",
+      "AV_DSheal"
     ],
     "ai_data": {
       "hello": 0,
@@ -4469,7 +4469,7 @@
     "flags": "",
     "id": "AV_DwemerGhost",
     "name": "Dwarven Spectre",
-    "script": "cybDwemerSc",
+    "script": "AV_DwemerSc",
     "mesh": "r\\DwarvenSpecter.NIF",
     "inventory": [
       [
@@ -4483,9 +4483,9 @@
       "reflect_20",
       "resist fire_50",
       "resist magicka_50",
-      "cybSpectreAbsorb",
-      "cybSpectreTouch",
-      "cybSpectreReflect"
+      "AV_SpectreAbsorb",
+      "AV_SpectreTouch",
+      "AV_SpectreReflect"
     ],
     "ai_data": {
       "hello": 0,
@@ -4572,7 +4572,7 @@
       "immune to poison",
       "resist fire_50",
       "weakness frost_25",
-      "cybdwemershield"
+      "AV_dwemershield"
     ],
     "ai_data": {
       "hello": 0,
@@ -4640,7 +4640,7 @@
     "flags": "",
     "id": "AV_FadathramGuardian",
     "name": "Skeleton Guardian",
-    "script": "cybFadathramGuard",
+    "script": "AV_FadathramGuard",
     "mesh": "r\\Skeleton.NIF",
     "inventory": [
       [
@@ -4653,7 +4653,7 @@
       ],
       [
         1,
-        "cybFadatramAxe"
+        "AV_FadatramAxe"
       ],
       [
         1,
@@ -4733,7 +4733,7 @@
       "immune to normal weapons",
       "immune to fire",
       "ghost ability",
-      "cyb_TaluriSpell"
+      "AV__TaluriSpell"
     ],
     "ai_data": {
       "hello": 0,
@@ -4904,7 +4904,7 @@
       "immune to disease",
       "immune to normal weapons",
       "ghost ability",
-      "cyb_TorosiWrath"
+      "AV__TorosiWrath"
     ],
     "ai_data": {
       "hello": 0,
@@ -4956,7 +4956,7 @@
     "flags": "",
     "id": "AV_GoldenSaintD",
     "name": "Dublurep",
-    "script": "cybGSFight",
+    "script": "AV_GSFight",
     "mesh": "r\\Golden Saint.NIF",
     "inventory": [
       [
@@ -4965,7 +4965,7 @@
       ],
       [
         1,
-        "cybGSring_e"
+        "AV_GSring_e"
       ]
     ],
     "spells": [
@@ -4975,8 +4975,8 @@
       "reflect_20",
       "immune to normal weapons",
       "immune to paralysis",
-      "cybGSboost",
-      "cybGSdispel"
+      "AV_GSboost",
+      "AV_GSdispel"
     ],
     "ai_data": {
       "hello": 0,
@@ -5044,12 +5044,12 @@
     "flags": "",
     "id": "AV_LichP",
     "name": "Goron Velas",
-    "script": "cybLichFight",
+    "script": "AV_LichFight",
     "mesh": "r\\Liche.NIF",
     "inventory": [
       [
         1,
-        "CybLichStaff"
+        "AV_LichStaff"
       ],
       [
         1,
@@ -5070,10 +5070,10 @@
       "chills",
       "T_Dis_ChronDiasis",
       "T_Dis_Wizardfever",
-      "cybLichBoostAV",
-      "cybLichCorrosiveAV",
-      "cybLichPoisonAV",
-      "cybLichRestoration"
+      "AV_LichBoostAV",
+      "AV_LichCorrosiveAV",
+      "AV_LichPoisonAV",
+      "AV_LichRestoration"
     ],
     "ai_data": {
       "hello": 0,
@@ -5161,7 +5161,7 @@
       "T_Dis_ChronDiasis",
       "chills",
       "T_Dis_CalironsCurse",
-      "cybGhostBoostAV"
+      "AV_GhostBoostAV"
     ],
     "ai_data": {
       "hello": 0,
@@ -5230,7 +5230,7 @@
     "flags": "",
     "id": "AV_Sload",
     "name": "D'lgotha",
-    "script": "cybSloadFight",
+    "script": "AV_SloadFight",
     "mesh": "pc\\cr\\PC_Sload_01.nif",
     "inventory": [
       [
@@ -5239,15 +5239,15 @@
       ]
     ],
     "spells": [
-      "cybSloadSpell1",
-      "cybSloadSpellPoison",
-      "cybSloadPoison2",
-      "cybSloadSound",
+      "AV_SloadSpell1",
+      "AV_SloadSpellPoison",
+      "AV_SloadPoison2",
+      "AV_SloadSound",
       "regenerate [ability]",
       "immune to poison",
       "immune to normal weapons",
       "immune to paralysis",
-      "cybSloadRestore"
+      "AV_SloadRestore"
     ],
     "ai_data": {
       "hello": 0,
@@ -5315,7 +5315,7 @@
     "flags": "",
     "id": "AV_SloadSkelChamp",
     "name": "D'lgotha's Skeleton Champion",
-    "script": "cybSkeletonFight",
+    "script": "AV_SkeletonFight",
     "mesh": "r\\Skeleton.NIF",
     "inventory": [
       [
@@ -5388,7 +5388,7 @@
     "flags": "",
     "id": "AV_XivilaiBoss",
     "name": "Xivilai Jetero",
-    "script": "cybXIvilaiFight",
+    "script": "AV_XIvilaiFight",
     "mesh": "tr\\cr\\tr_xivilai.nif",
     "inventory": [
       [
@@ -5401,7 +5401,7 @@
       ],
       [
         1,
-        "cybXivilaiMace"
+        "AV_XivilaiMace"
       ]
     ],
     "spells": [
@@ -5412,9 +5412,9 @@
       "immune to poison",
       "immune to paralysis",
       "reflect_20",
-      "cybXivilaiBoostAV",
-      "cybXivilaiDoomAV",
-      "cybXivilaiRestore"
+      "AV_XivilaiBoostAV",
+      "AV_XivilaiDoomAV",
+      "AV_XivilaiRestore"
     ],
     "ai_data": {
       "hello": 0,
@@ -5534,86 +5534,7 @@
   {
     "type": "Enchanting",
     "flags": "",
-    "id": "AV_SloadScroll_en",
-    "effects": [
-      {
-        "magic_effect": "CommandCreature",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 0,
-        "duration": 30,
-        "min_magnitude": 20,
-        "max_magnitude": 20
-      }
-    ],
-    "data": {
-      "enchant_type": "CastOnce",
-      "cost": 1350,
-      "max_charge": 1350,
-      "flags": ""
-    }
-  },
-  {
-    "type": "Enchanting",
-    "flags": "",
-    "id": "AV_mule",
-    "effects": [
-      {
-        "magic_effect": "Feather",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnSelf",
-        "area": 0,
-        "duration": 0,
-        "min_magnitude": 25,
-        "max_magnitude": 25
-      }
-    ],
-    "data": {
-      "enchant_type": "ConstantEffect",
-      "cost": 0,
-      "max_charge": 0,
-      "flags": "0xfffe"
-    }
-  },
-  {
-    "type": "Enchanting",
-    "flags": "",
-    "id": "AV_snare_en",
-    "effects": [
-      {
-        "magic_effect": "Paralyze",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 0,
-        "duration": 5,
-        "min_magnitude": 0,
-        "max_magnitude": 0
-      },
-      {
-        "magic_effect": "SoulTrap",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 0,
-        "duration": 180,
-        "min_magnitude": 0,
-        "max_magnitude": 0
-      }
-    ],
-    "data": {
-      "enchant_type": "CastWhenUsed",
-      "cost": 150,
-      "max_charge": 222,
-      "flags": ""
-    }
-  },
-  {
-    "type": "Enchanting",
-    "flags": "",
-    "id": "cybCiniaAxe_en",
+    "id": "AV_CiniaAxe_en",
     "effects": [
       {
         "magic_effect": "Reflect",
@@ -5646,7 +5567,7 @@
   {
     "type": "Enchanting",
     "flags": "",
-    "id": "cybDarkSeducerSaber_en",
+    "id": "AV_DarkSeducerSaber_en",
     "effects": [
       {
         "magic_effect": "AbsorbAttribute",
@@ -5749,7 +5670,7 @@
   {
     "type": "Enchanting",
     "flags": "",
-    "id": "cybFadathramArmor_en",
+    "id": "AV_FadathramArmor_en",
     "effects": [
       {
         "magic_effect": "BoundHelm",
@@ -5792,7 +5713,7 @@
   {
     "type": "Enchanting",
     "flags": "",
-    "id": "cybFadatramAxe_en",
+    "id": "AV_FadatramAxe_en",
     "effects": [
       {
         "magic_effect": "AbsorbAttribute",
@@ -5825,7 +5746,7 @@
   {
     "type": "Enchanting",
     "flags": "",
-    "id": "cybGSring_enc",
+    "id": "AV_GSring_enc",
     "effects": [
       {
         "magic_effect": "Chameleon",
@@ -5888,7 +5809,7 @@
   {
     "type": "Enchanting",
     "flags": "",
-    "id": "cybLichStaff_en",
+    "id": "AV_LichStaff_en",
     "effects": [
       {
         "magic_effect": "Dispel",
@@ -5931,7 +5852,30 @@
   {
     "type": "Enchanting",
     "flags": "",
-    "id": "cybTerisWarhammer_en",
+    "id": "AV_SloadScroll_en",
+    "effects": [
+      {
+        "magic_effect": "CommandCreature",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 1350,
+      "max_charge": 1350,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "AV_TerisWarhammer_en",
     "effects": [
       {
         "magic_effect": "FireDamage",
@@ -5974,7 +5918,7 @@
   {
     "type": "Enchanting",
     "flags": "",
-    "id": "cybVelasAmulet_en",
+    "id": "AV_VelasAmulet_en",
     "effects": [
       {
         "magic_effect": "Sanctuary",
@@ -6007,7 +5951,7 @@
   {
     "type": "Enchanting",
     "flags": "",
-    "id": "cybXivilaiMace_en",
+    "id": "AV_XivilaiMace_en",
     "effects": [
       {
         "magic_effect": "DisintegrateArmor",
@@ -6050,7 +5994,7 @@
   {
     "type": "Enchanting",
     "flags": "",
-    "id": "cyb_RetheranAxe_en",
+    "id": "AV__RetheranAxe_en",
     "effects": [
       {
         "magic_effect": "DrainFatigue",
@@ -6081,11 +6025,67 @@
     }
   },
   {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "AV_mule",
+    "effects": [
+      {
+        "magic_effect": "Feather",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      }
+    ],
+    "data": {
+      "enchant_type": "ConstantEffect",
+      "cost": 0,
+      "max_charge": 0,
+      "flags": "0xfffe"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "AV_snare_en",
+    "effects": [
+      {
+        "magic_effect": "Paralyze",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 5,
+        "min_magnitude": 0,
+        "max_magnitude": 0
+      },
+      {
+        "magic_effect": "SoulTrap",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 180,
+        "min_magnitude": 0,
+        "max_magnitude": 0
+      }
+    ],
+    "data": {
+      "enchant_type": "CastWhenUsed",
+      "cost": 150,
+      "max_charge": 222,
+      "flags": ""
+    }
+  },
+  {
     "type": "Npc",
     "flags": "",
     "id": "AV_AngryGhost",
     "name": "Angry Ghost",
-    "script": "cybGhostFight",
+    "script": "AV_GhostFight",
     "mesh": "",
     "inventory": [
       [
@@ -6384,13 +6384,13 @@
       ],
       [
         1,
-        "cybCiniaAxe"
+        "AV_CiniaAxe"
       ]
     ],
     "spells": [
-      "cybCiniaAVAb",
-      "cybCiniaBall",
-      "cybCiniaSpellDev"
+      "AV_CiniaAVAb",
+      "AV_CiniaBall",
+      "AV_CiniaSpellDev"
     ],
     "ai_data": {
       "hello": 20,
@@ -6506,7 +6506,7 @@
       ],
       [
         1,
-        "cybFadathramArmor"
+        "AV_FadathramArmor"
       ],
       [
         1,
@@ -6522,7 +6522,7 @@
       ]
     ],
     "spells": [
-      "cybFadathramAB",
+      "AV_FadathramAB",
       "immune to disease",
       "immune to paralysis",
       "resist magicka_50"
@@ -6733,7 +6733,7 @@
     "inventory": [
       [
         1,
-        "cybTerisWarhammer"
+        "AV_TerisWarhammer"
       ],
       [
         1,
@@ -6785,7 +6785,7 @@
       ]
     ],
     "spells": [
-      "cybTerisFortify",
+      "AV_TerisFortify",
       "rapid regenerate"
     ],
     "ai_data": {
@@ -7185,7 +7185,7 @@
     "flags": "",
     "id": "AV_SloadRHH",
     "name": "Velsa Sendu",
-    "script": "cybVelsaFight",
+    "script": "AV_VelsaFight",
     "mesh": "",
     "inventory": [
       [
@@ -7662,12 +7662,12 @@
   {
     "type": "Armor",
     "flags": "",
-    "id": "cybFadathramArmor",
+    "id": "AV_FadathramArmor",
     "name": "Fadathram's Bonemold Cuirass",
     "script": "",
     "mesh": "a\\A_Bonemold_Gah_Julan_CGND.NIF",
     "icon": "a\\TX_Bonemold_Gah_Julan_c.tga",
-    "enchanting": "cybFadathramArmor_en",
+    "enchanting": "AV_FadathramArmor_en",
     "biped_objects": [
       {
         "biped_object_type": "Chest",
@@ -7687,12 +7687,29 @@
   {
     "type": "Clothing",
     "flags": "",
+    "id": "AV_GSring_e",
+    "name": "Ring of Mad Accord",
+    "script": "",
+    "mesh": "c\\C_Ring_exquisite_1.NIF",
+    "icon": "c\\tx_ring_exquisite01.tga",
+    "enchanting": "AV_GSring_enc",
+    "biped_objects": [],
+    "data": {
+      "clothing_type": "Ring",
+      "weight": 0.1,
+      "value": 3000,
+      "enchantment": 1200
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
     "id": "AV_VelasFamilyAmulet",
     "name": "Velas Family Amulet",
     "script": "",
     "mesh": "c\\Amulet_Exquisit_1.NIF",
     "icon": "c\\tx_amulet_exquisite1.tga",
-    "enchanting": "cybVelasAmulet_en",
+    "enchanting": "AV_VelasAmulet_en",
     "biped_objects": [],
     "data": {
       "clothing_type": "Amulet",
@@ -7767,23 +7784,6 @@
       "weight": 0.1,
       "value": 60,
       "enchantment": 0
-    }
-  },
-  {
-    "type": "Clothing",
-    "flags": "",
-    "id": "cybGSring_e",
-    "name": "Ring of Mad Accord",
-    "script": "",
-    "mesh": "c\\C_Ring_exquisite_1.NIF",
-    "icon": "c\\tx_ring_exquisite01.tga",
-    "enchanting": "cybGSring_enc",
-    "biped_objects": [],
-    "data": {
-      "clothing_type": "Ring",
-      "weight": 0.1,
-      "value": 3000,
-      "enchantment": 1200
     }
   },
   {
@@ -7977,7 +7977,7 @@
     "flags": "",
     "id": "AV_savel_journal",
     "name": "Thief's Journal",
-    "script": "cybGhostSpawn",
+    "script": "AV_GhostSpawn",
     "mesh": "m\\Text_Octavo_03.NIF",
     "icon": "m\\Tx_octavo_03.tga",
     "enchanting": "",
@@ -12451,7 +12451,7 @@
         }
       }
     ],
-    "script_text": "Journal \"AV_audit_arano\" 80\nRemoveItem \"cybDarkSeducerSaber\" 1\nPlayer->AddItem \"cybDarkSeducerSaber\" 1\nPlayer->RemoveItem \"AV_obsidian_orb\" 1\n\nChoice \"Continue\" 100"
+    "script_text": "Journal \"AV_audit_arano\" 80\nRemoveItem \"AV_DarkSeducerSaber\" 1\nPlayer->AddItem \"AV_DarkSeducerSaber\" 1\nPlayer->RemoveItem \"AV_obsidian_orb\" 1\n\nChoice \"Continue\" 100"
   },
   {
     "type": "DialogueInfo",
@@ -13875,7 +13875,7 @@
         }
       }
     ],
-    "script_text": "RemoveItem \"cybCiniaAxe\" 1\nPlayer->AddItem \"cybCiniaAxe\" 1\nJournal \"AV_sload_staff\" 110\nPlayer->RemoveItem \"CybLichStaff\" 1\n\"CybLichStaff\"->Disable\nDisable"
+    "script_text": "RemoveItem \"AV_CiniaAxe\" 1\nPlayer->AddItem \"AV_CiniaAxe\" 1\nJournal \"AV_sload_staff\" 110\nPlayer->RemoveItem \"AV_LichStaff\" 1\n\"AV_LichStaff\"->Disable\nDisable"
   },
   {
     "type": "DialogueInfo",
@@ -14107,7 +14107,7 @@
         }
       }
     ],
-    "script_text": "RemoveItem \"cybCiniaAxe\" 1\nPlayer->AddItem \"cybCiniaAxe\" 1\nPlayer->AddItem \"AV_cinia_shard\" 1\nJournal \"AV_sload_staff\" 20\nPlayer->RemoveItem \"CybLichStaff\" 1\n\"CybLichStaff\"->Disable\nDisable"
+    "script_text": "RemoveItem \"AV_CiniaAxe\" 1\nPlayer->AddItem \"AV_CiniaAxe\" 1\nPlayer->AddItem \"AV_cinia_shard\" 1\nJournal \"AV_sload_staff\" 20\nPlayer->RemoveItem \"AV_LichStaff\" 1\n\"AV_LichStaff\"->Disable\nDisable"
   },
   {
     "type": "DialogueInfo",
@@ -32330,14 +32330,14 @@
         "filter_type": "Item",
         "function": "ItemType",
         "comparison": "Greater",
-        "id": "cyb_RetheranAxe",
+        "id": "AV__RetheranAxe",
         "value": {
           "type": "Integer",
           "data": 0
         }
       }
     ],
-    "script_text": "moddisposition 10\nplayer->removeitem \"cyb_RetheranAxe\" 1\njournal \"AV_retheran_apology\" 96"
+    "script_text": "moddisposition 10\nplayer->removeitem \"AV__RetheranAxe\" 1\njournal \"AV_retheran_apology\" 96"
   },
   {
     "type": "DialogueInfo",
@@ -32373,7 +32373,7 @@
         }
       }
     ],
-    "script_text": "journal \"AV_retheran_apology\" 95\n\"edwinna elbert\"->additem \"cyb_RetheranAxe\" 1"
+    "script_text": "journal \"AV_retheran_apology\" 95\n\"edwinna elbert\"->additem \"AV__RetheranAxe\" 1"
   },
   {
     "type": "DialogueInfo",
@@ -32420,7 +32420,7 @@
         }
       }
     ],
-    "script_text": "removeitem \"cyb_RetheranAxe\" 1\nplayer->additem \"cyb_RetheranAxe\" 1"
+    "script_text": "removeitem \"AV__RetheranAxe\" 1\nplayer->additem \"AV__RetheranAxe\" 1"
   },
   {
     "type": "DialogueInfo",
@@ -32467,7 +32467,7 @@
         }
       }
     ],
-    "script_text": "removeitem \"cyb_RetheranAxe\" 1\nplayer->additem \"cyb_RetheranAxe\" 1\nplayer->removeitem \"gold_001\" 1000\nadditem \"gold_001\" 1000"
+    "script_text": "removeitem \"AV__RetheranAxe\" 1\nplayer->additem \"AV__RetheranAxe\" 1\nplayer->removeitem \"gold_001\" 1000\nadditem \"gold_001\" 1000"
   },
   {
     "type": "DialogueInfo",
@@ -32514,7 +32514,7 @@
         }
       }
     ],
-    "script_text": "removeitem \"cyb_RetheranAxe\" 1\nplayer->additem \"cyb_RetheranAxe\" 1\nplayer->removeitem \"gold_001\" 500\nadditem \"gold_001\" 500"
+    "script_text": "removeitem \"AV__RetheranAxe\" 1\nplayer->additem \"AV__RetheranAxe\" 1\nplayer->removeitem \"gold_001\" 500\nadditem \"gold_001\" 500"
   },
   {
     "type": "DialogueInfo",
@@ -32864,7 +32864,7 @@
         "filter_type": "Item",
         "function": "ItemType",
         "comparison": "Equal",
-        "id": "cyb_RetheranAxe",
+        "id": "AV__RetheranAxe",
         "value": {
           "type": "Integer",
           "data": 0
@@ -32933,7 +32933,7 @@
         "filter_type": "Item",
         "function": "ItemType",
         "comparison": "Equal",
-        "id": "cyb_RetheranAxe",
+        "id": "AV__RetheranAxe",
         "value": {
           "type": "Integer",
           "data": 0
@@ -37357,7 +37357,7 @@
         "filter_type": "Item",
         "function": "ItemType",
         "comparison": "Equal",
-        "id": "CybLichStaff",
+        "id": "AV_LichStaff",
         "value": {
           "type": "Integer",
           "data": 0
@@ -37426,7 +37426,7 @@
         "filter_type": "Item",
         "function": "ItemType",
         "comparison": "Equal",
-        "id": "CybLichStaff",
+        "id": "AV_LichStaff",
         "value": {
           "type": "Integer",
           "data": 0
@@ -37495,7 +37495,7 @@
         "filter_type": "Item",
         "function": "ItemType",
         "comparison": "Equal",
-        "id": "CybLichStaff",
+        "id": "AV_LichStaff",
         "value": {
           "type": "Integer",
           "data": 1
@@ -37524,7 +37524,7 @@
         }
       }
     ],
-    "script_text": "Journal AV_sload_staff 100\nPlayer->RemoveItem CybLichStaff 1"
+    "script_text": "Journal AV_sload_staff 100\nPlayer->RemoveItem AV_LichStaff 1"
   },
   {
     "type": "DialogueInfo",
@@ -37575,7 +37575,7 @@
         "filter_type": "Item",
         "function": "ItemType",
         "comparison": "Equal",
-        "id": "CybLichStaff",
+        "id": "AV_LichStaff",
         "value": {
           "type": "Integer",
           "data": 0
@@ -38548,7 +38548,7 @@
         }
       }
     ],
-    "script_text": "player->additem cybFadathramArmor 1\nplaysound \"mysticism hit\"\njournal \"AV_pocket_realm\" 20\ndisable\nGoodbye"
+    "script_text": "player->additem AV_FadathramArmor 1\nplaysound \"mysticism hit\"\njournal \"AV_pocket_realm\" 20\ndisable\nGoodbye"
   },
   {
     "type": "DialogueInfo",

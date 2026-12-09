@@ -60,6 +60,6 @@ return {
     SUMMON_CLATTERBONES_SPELL = "AV_summon_clatterbones_spell",
     CLATTERBONES_MWSCRIPT = "AV_clatterbones_script",
     SLOADSCROLL_ENCHANTMENT = "AV_SloadScroll_en",
-    REFLECT_DAMAGE_SPELL = "cybSpectreReflect",
-    BLINK_SPELL = "cybBonelordBlink"
+    REFLECT_DAMAGE_SPELL = "AV_SpectreReflect",
+    BLINK_SPELL = "AV_BonelordBlink"
 }
