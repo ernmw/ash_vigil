@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../../../Backstage/replacerSchema.json
+log_name: Dulo Tomb
+
+instances:
+  # replace unnamed vampire for named one
+  - conditions:
+      - cell:
+        - "dulo ancestral tomb"
+      - record_id: "aundae vampire 1"
+    actions:
+      - replace:
+          "AV_dulo_vampire": 1
+      - delete: true
+  - conditions:
+      - cell: "dulo ancestral tomb"
+    once: true
+    trigger: cell_enter
+    actions:
+      - run_lua_script:
+          script: scripts/AshVigil/add_topic.lua
+          args: ["Dulo Tomb"]
