@@ -6,7 +6,7 @@
     "file_type": "Esp",
     "author": "House Fargoth",
     "description": "https://github.com/ernmw/ash_vigil",
-    "num_objects": 1027,
+    "num_objects": 1042,
     "masters": [
       [
         "Morrowind.esm",
@@ -7427,6 +7427,77 @@
   {
     "type": "Npc",
     "flags": "",
+    "id": "AV_dulo_vampire",
+    "name": "Senime",
+    "script": "Vampire_Aundae",
+    "mesh": "",
+    "inventory": [
+      [
+        1,
+        "AV_dulo_ring"
+      ],
+      [
+        1,
+        "common_robe_02_t"
+      ],
+      [
+        1,
+        "random gold"
+      ],
+      [
+        1,
+        "l_m_amulets"
+      ]
+    ],
+    "spells": [
+      "paralysis",
+      "burden touch",
+      "fire bite",
+      "lightning bolt"
+    ],
+    "ai_data": {
+      "hello": 30,
+      "fight": 80,
+      "flee": 30,
+      "alarm": 0,
+      "services": "OFFERS_TRAINING | OFFERS_SPELLMAKING"
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 10,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 10,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "race": "Dark Elf",
+    "class": "Mage",
+    "faction": "",
+    "head": "b_v_dark elf_f_head_01",
+    "hair": "b_n_dark elf_f_hair_12",
+    "npc_flags": "FEMALE | RESPAWN | IS_BASE | AUTO_CALCULATE",
+    "blood_type": 0,
+    "data": {
+      "level": 8,
+      "disposition": 50,
+      "reputation": 0,
+      "rank": 0,
+      "gold": 0
+    }
+  },
+  {
+    "type": "Npc",
+    "flags": "",
     "id": "AV_helan_necro",
     "name": "Caethor",
     "script": "AV_HelanNecroScript",
@@ -7716,6 +7787,23 @@
       "weight": 1.0,
       "value": 3000,
       "enchantment": 0
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "AV_dulo_ring",
+    "name": "Dulo Signet Ring",
+    "script": "",
+    "mesh": "c\\C_Ring_expensive_1.NIF",
+    "icon": "c\\tx_ring_expensive01.tga",
+    "enchanting": "",
+    "biped_objects": [],
+    "data": {
+      "clothing_type": "Ring",
+      "weight": 0.1,
+      "value": 50,
+      "enchantment": 200
     }
   },
   {
@@ -11362,6 +11450,85 @@
     "player_faction": "",
     "sound_path": "",
     "text": "I forced the spirit of Farvam Fadathram to serve me instead of D’lgotha. The Clatterbones is now empowered.",
+    "quest_state": "Finished",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "AV_mm_dulo",
+    "dialogue_type": "Journal"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29225211475883084015104098817",
+    "prev_id": "",
+    "next_id": "332109234017569961477313566375",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "332109234017569961477313566375",
+    "prev_id": "29225211475883084015104098817",
+    "next_id": "903897760014166630101699230316",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 90,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "903897760014166630101699230316",
+    "prev_id": "332109234017569961477313566375",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 100,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "",
     "quest_state": "Finished",
     "filters": [],
     "script_text": ""
@@ -38894,5 +39061,287 @@
     "text": "I don’t know their kind well, but I’m sure he enjoys it. He used my ashes to create an undead servant loyal only to him. Some evil necromantic ritual. A mockery of sacred Dunmeri tomb guardians. But whatever else can be said about the Sload, he can’t be called weak. I can’t hurt him. I can’t break free. As much as I hate to admit it, he can do with me as he pleases. My greatest defeat came after my death, then.",
     "filters": [],
     "script_text": "Choice \"I wasn’t even supposed to reach this place. I can free you from the Sload’s influence.\" 1\nChoice \"I can help you. We can become allies against the Sload.\" 2\nChoice \"You shouldn’t serve the Sload. You should serve me.\" 3\nChoice \"You are in pain. I can free you from your misery.\" 4\nChoice \"I think it’s time to banish you for good.\" 5\n\nif ( getjournalindex \"AV_pocket_realm\" < 10 )\njournal \"AV_pocket_realm\" 10\nendif"
+  },
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Dulo Tomb",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "92760216001599082615152742662",
+    "prev_id": "",
+    "next_id": "22077531732117487326059939394",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "AV_KOTDLeader",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "Stop bringing this topic up, %PCRank. I’m trying to get some work done.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_mm_dulo",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22077531732117487326059939394",
+    "prev_id": "92760216001599082615152742662",
+    "next_id": "31875513688422357910756349984",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "AV_KOTDLeader",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "I’m not close with my family. Stick to the assigned work, %PCRank.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "AV_dulo_ring",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10\nJournal \"AV_mm_dulo\" 90"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31875513688422357910756349984",
+    "prev_id": "22077531732117487326059939394",
+    "next_id": "40621298702948812248185181846",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "AV_KOTDLeader",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "Ancestral tombs are not there for your amusement, %PCRank. Stick to the assigned work.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "AV_dulo_ring",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10\nJournal \"AV_mm_dulo\" 90"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "40621298702948812248185181846",
+    "prev_id": "31875513688422357910756349984",
+    "next_id": "58332909004751234100129923714",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "AV_KOTDLeader",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "I’ll overlook your adventurism since you brought this to me. In the future, stick to the assigned work, %PCRank.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "AV_dulo_ring",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "player->RemoveItem \"AV_dulo_ring\" 1\nAddItem \"AV_dulo_ring\" 1\nJournal \"AV_mm_dulo\" 90"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "58332909004751234100129923714",
+    "prev_id": "40621298702948812248185181846",
+    "next_id": "247760995511051357321118110299",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "AV_KOTDLeader",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "What were you doing there? We didn’t have any work planned for that tomb.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "AV_dulo_ring",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"You’re not upset vampires were in your family tomb?\" 1 \"I was exploring.\" 2 \"I found your family’s signet ring on a vampire in there.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "247760995511051357321118110299",
+    "prev_id": "58332909004751234100129923714",
+    "next_id": "363969259810279474062437121050",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "AV_KOTDLeader",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "What were you doing there? We didn’t have any work planned for that tomb.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "AV_dulo_vampire",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "363969259810279474062437121050",
+    "prev_id": "247760995511051357321118110299",
+    "next_id": "210728050010150165912549293223",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "AV_KOTDArch",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "Dulo? Yes, it’s just to the west of the Galom Daeus dwemer ruin. Oh, you weren’t asking for directions? Sorry child, I just assumed. That’s Fyrsilla’s family tomb. I don’t think she ever goes out to visit it, though, with her being so overworked. Hopefully she can find the time someday, I’m sure it would be restorative.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "210728050010150165912549293223",
+    "prev_id": "363969259810279474062437121050",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "AV_KOTDCrusader",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "Had an unexpected run-in with vampires, %PCRank? Take a few cure Cure Disease potions, just to ensure you don’t have any unfortunate fallout. You really should always carry one of these with you.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "AV_mm_dulo",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      }
+    ],
+    "script_text": "Journal \"AV_mm_dulo\" 100\nplayer->AddItem \"p_cure_common_s\" 3"
   }
 ]
