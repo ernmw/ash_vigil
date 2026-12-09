@@ -25,9 +25,6 @@ local function addTopics(data)
     end
 end
 
---- debug
-print("HEYYYYY!!!!!!!!!!!!!!!!!!")
-
 return {
     engineHandlers = {
         onInit = addTopics,

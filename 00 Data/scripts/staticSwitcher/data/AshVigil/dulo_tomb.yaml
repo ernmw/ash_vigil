@@ -17,5 +17,5 @@ instances:
     trigger: cell_enter
     actions:
       - run_lua_script:
-        script: scripts/AshVigil/add_topic.lua
-        args: ["Dulo Tomb"]
+          script: scripts/AshVigil/add_topic.lua
+          args: ["Dulo Tomb"]
