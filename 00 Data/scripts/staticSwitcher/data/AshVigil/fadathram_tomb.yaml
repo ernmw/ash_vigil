@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../../Backstage/replacerSchema.json
+log_name: Fadathram Tomb
+instances:
+  - conditions:
+      - cell: Fadathram Ancestral Tomb
+      - has_journal:
+          quest: av_rob_fadathram
+          min: 10
+    once: true
+    trigger: cell_enter
+    actions:
+      - create:
+          AV_fadathram_dust:
+            transform_type: absolute
+            position:
+              x: 3464.83
+              y: 2128.1
+              z: -51.1743
