@@ -6,7 +6,7 @@
     "file_type": "Esp",
     "author": "House Fargoth",
     "description": "https://github.com/ernmw/ash_vigil",
-    "num_objects": 1042,
+    "num_objects": 1069,
     "masters": [
       [
         "Morrowind.esm",
@@ -380,6 +380,21 @@
   {
     "type": "Script",
     "flags": "",
+    "id": "AV_FadathramGhostSpawn",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 0,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYIQAAAAAAAA==",
+    "text": "Begin AV_FadathramGhostSpawn\n\nshort triggered\n\nif ( triggered == 0 )\n\n    if ( OnActivate )\n\n        if ( GetPCCell \"Fadathram Ancestral Tomb\" == 1 )\n\n            set triggered to 1\n\n            PlaceAtPC \"skeleton champion\" 1, -200, 0\n\n            PlaySound \"illusion cast\"\n\n        endif\n\n        Activate\n\n    endif\n\nendif\n\nEnd AV_FadathramGhostSpawn"
+  },
+  {
+    "type": "Script",
+    "flags": "",
     "id": "AV_FadathramGuard",
     "header": {
       "num_shorts": 0,
@@ -465,7 +480,7 @@
     },
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYIQAAAAAAAA==",
-    "text": "Begin AV_GhostSpawn\n\nshort triggered\n\nif ( triggered == 0 )\n\n    if ( OnActivate )\n\n        if ( GetPCCell \"Savel Ancestral Tomb\" == 1 )\n\n            set triggered to 1\n\n            PlaceAtPC \"AV_AngryGhost\" 1, 200, 0\n\n            PlaySound \"illusion cast\"\n\n        endif\n\n        Activate\n\n    endif\n\nendif\n\nEnd"
+    "text": "Begin AV_GhostSpawn\n\nshort triggered\n\nif ( triggered == 0 )\n\n    if ( OnActivate )\n\n        if ( GetPCCell \"Savel Ancestral Tomb\" == 1 )\n\n            set triggered to 1\n\n            PlaceAtPC \"AV_AngryGhost\" 1, 200, 0\n\n            PlaySound \"illusion cast\"\n\n        endif\n\n        Activate\n\n    endif\n\nendif\n\nEnd AV_GhostSpawn"
   },
   {
     "type": "Script",
@@ -3700,6 +3715,20 @@
     "icon": "m\\Tx_soulgem_Petty.tga",
     "data": {
       "weight": 0.2,
+      "value": 0,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "AV_fadathram_dust",
+    "name": "Ashes of Favram Fadathram",
+    "script": "AV_FadathramGhostSpawn",
+    "mesh": "n\\Ingred_Vampire_Dust_01.nif",
+    "icon": "n\\Tx_vampire_dust_01.tga",
+    "data": {
+      "weight": 1.0,
       "value": 0,
       "flags": ""
     }
@@ -7937,6 +7966,24 @@
   {
     "type": "Book",
     "flags": "",
+    "id": "AV_forged_report",
+    "name": "Ald'ruhn Ash Interments Report",
+    "script": "",
+    "mesh": "m\\Text_Parchment_01.NIF",
+    "icon": "m\\Tx_parchment_01.tga",
+    "enchanting": "",
+    "text": "<DIV ALIGN=\"LEFT\"><FONT COLOR=\"000000\" SIZE=\"3\" FACE=\"Magic Cards\"><BR>\n[This report contains census and delivery details of ash interments in the Ashlands.]<BR>\n<BR>\n",
+    "data": {
+      "weight": 4.0,
+      "value": 200,
+      "book_type": "Book",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
     "id": "AV_interment_register_vol1",
     "name": "Interment Register Vol. 1",
     "script": "",
@@ -11536,6 +11583,158 @@
   {
     "type": "Dialogue",
     "flags": "",
+    "id": "AV_rob_fadathram",
+    "dialogue_type": "Journal"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1262308854175791876986879864",
+    "prev_id": "",
+    "next_id": "31734694739563216050572720562",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Rob Fadathram Tomb",
+    "quest_state": "Name",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31734694739563216050572720562",
+    "prev_id": "1262308854175791876986879864",
+    "next_id": "30285998056592714820052517086",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 10,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "D’lgotha asked me to rob the ashes of Favram Fadathram. They also told me to talk with Velsa about a delivery.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30285998056592714820052517086",
+    "prev_id": "31734694739563216050572720562",
+    "next_id": "150504626410046054114473575271",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Velsa gave me a false report. I’m to deliver it to the Ald’Ruhn Temple.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "150504626410046054114473575271",
+    "prev_id": "30285998056592714820052517086",
+    "next_id": "36186193002343524655095658591",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 25,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "36186193002343524655095658591",
+    "prev_id": "150504626410046054114473575271",
+    "next_id": "26254457979835650731806179961",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "I delivered the report to Tuls Valen.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26254457979835650731806179961",
+    "prev_id": "36186193002343524655095658591",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 100,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "I reported my success to D’lgotha.",
+    "quest_state": "Finished",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "Dialogue",
+    "flags": "",
     "id": "corprus disease",
     "dialogue_type": "Topic"
   },
@@ -12172,6 +12371,36 @@
         }
       }
     ],
+    "script_text": ""
+  },
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Red Mountain",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "37301887759088623035506830228",
+    "prev_id": "4371325022824424232",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_Sload",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Not a place this one would choose to make his home. Far too hot and too far from water for this one’s taste. Other things associated with Red Mountain seem a little bit more intriguing. The blight diseases remain a curiosity, to be sure, and corprus most of all. Every worm knows that plagues have their uses and blight-infested specimens are worthy subjects of study. However, this one also knows that plagues have limits. Against revenants raised by someone of this one’s skill, these blight diseases would prove to be utterly useless. That’s why you should never overestimate the potency of just a single weapon in your arsenal. Plans need contingencies.",
+    "filters": [],
     "script_text": ""
   },
   {
@@ -16068,6 +16297,36 @@
   {
     "type": "Dialogue",
     "flags": "",
+    "id": "Ghostfence",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "371702437914556473667676215756",
+    "prev_id": "16969136521728113098",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_Sload",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "A lavish, presumptuous and ultimately unprofitable project. It is disappointing to see how so many valuable bones and ashes were wasted and so much potential squandered. Instead of raising a barrier, the Dunmer could have raised an army that would display might rarely witnessed in Tamriel. The true craftsmen know that the combined power of all the gathered remains would produce specimens far superior to those which the locals use to protect their tombs, and in far greater numbers as well. Such an army could have been used not just for defence, but for conquest. The Ghostfence was a failure of imagination and showed lack of initiative. A purely defensive undertaking, with no prospects for the future.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "Dialogue",
+    "flags": "",
     "id": "Background",
     "dialogue_type": "Topic"
   },
@@ -18895,7 +19154,7 @@
     "flags": "",
     "id": "419874354612951391419672493402",
     "prev_id": "37962848971929338743632801219",
-    "next_id": "",
+    "next_id": "10568281885595501362735304169",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -18913,6 +19172,100 @@
     "text": "Speak with the master.",
     "filters": [],
     "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10568281885595501362735304169",
+    "prev_id": "419874354612951391419672493402",
+    "next_id": "38483329189245495798995491142",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 1
+    },
+    "speaker_id": "AV_SloadRHH",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "The boss has more work for you. He considers you useful, so you’ll be getting more jobs. Talk to the boss, %PCName.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_sewer_snoop",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "AV_rob_fadathram",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "38483329189245495798995491142",
+    "prev_id": "10568281885595501362735304169",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 1
+    },
+    "speaker_id": "AV_Sload",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "This one needs %PCName to bring the ashes of a Dunmer hero from Fadathram Tomb.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_sewer_snoop",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "AV_rob_fadathram",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "AddTopic \"Fadathram Tomb\""
   },
   {
     "type": "Dialogue",
@@ -21885,7 +22238,7 @@
     "flags": "",
     "id": "36352225244957062486886159221",
     "prev_id": "224264032713778372375473578090",
-    "next_id": "",
+    "next_id": "34858151612830896368133507358",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -21902,6 +22255,42 @@
     "sound_path": "",
     "text": "I treat it all as a power play between the Temple and various Great Houses. From what I’ve heard, they even argued about ebony trade and colonization during the trial. No wonder it had to be stopped, hah. A lot has been happening on Vvardenfell recently. It changed a lot in the last 20 years or so. I guess that the trial is just one of many ways to fight for influence here.",
     "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "34858151612830896368133507358",
+    "prev_id": "36352225244957062486886159221",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tuls valen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "We maintain good relations with House Redoran. Most of them understand the purpose of the Ghostfence and accept the changes to the practice of ancestor worship which the Temple rightfully deemed necessary. But rumours spread from the House of Troubles, %PCName. Redoran families rarely question the doctrine, yet we still receive more inquiries about ancestral remains than ever. Their donations have also become less generous. Perhaps the nobles see this as a convenient political opportunity. It is well known that many Redoran have suffered considerable losses here on Vvardenfell, both in lives and in wealth and influence. This may be their idea of recuperation. We need to make sure it never comes at the expense of the Temple.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_rob_fadathram",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
     "script_text": ""
   },
   {
@@ -37831,7 +38220,7 @@
     "flags": "",
     "id": "42180816696518036770224033584",
     "prev_id": "",
-    "next_id": "",
+    "next_id": "47802257607838158657857009263",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -37857,6 +38246,404 @@
         "value": {
           "type": "Integer",
           "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "47802257607838158657857009263",
+    "prev_id": "42180816696518036770224033584",
+    "next_id": "400210310016888219355893501492",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_SloadRHH",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Yes, I know you’re going there. I’ve intercepted a report intended for the Temple in Ald’ruhn. It contains some details about ash interments. Preliminary census report, expected deliveries. Quite boring, but with some slight alterations it can be used to conceal some of our activities and buy us more time before they become suspicious. Deliver this report to the Ald’ruhn Temple Master. It’s best if a Keeper does it. Report directly to the boss when you’re done with both of your tasks.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "AV_rob_fadathram",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "player->AddItem \"AV_forged_report\" 1\nJournal AV_rob_fadathram 20\nAddTopic \"ash interments\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "400210310016888219355893501492",
+    "prev_id": "47802257607838158657857009263",
+    "next_id": "103697043515628520794643609354",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 1
+    },
+    "speaker_id": "AV_Sload",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "But that is not all that is required of you. Speak to Velsa. She will tell you about the message that you need to deliver to the Ald’ruhn Temple.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_sewer_snoop",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "AV_rob_fadathram",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Choice \"Continue.\" 1\nJournal AV_rob_fadathram 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "103697043515628520794643609354",
+    "prev_id": "400210310016888219355893501492",
+    "next_id": "234642656014200612679248479272",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 1
+    },
+    "speaker_id": "AV_Sload",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "The tomb lies east of the town the locals call Ald’ruhn. Right beneath Red Mountain, near the abominable contraption known as the Ghostfence. This one has learned that the ashes of a man once known as Farvam Fadathram lie in the tomb. Its location is no coincidence. The Dunmer may be superstitious, but they know that by conducting certain rituals, the remains of their dead heroes can become a source of power. This one will make far better use of these ashes than the locals. As this one’s agent, %PCName will bring them here.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_sewer_snoop",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "AV_rob_fadathram",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "AddTopic \"Red Mountain\"\nAddTopic \"Ghostfence\"\nChoice \"Continue.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "234642656014200612679248479272",
+    "prev_id": "103697043515628520794643609354",
+    "next_id": "151862637616312080617838811662",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 1
+    },
+    "speaker_id": "AV_Sload",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "You have brought the ashes and delivered the report. Excellent work, %PCName. Here is your payment. This one will study this new discovery. If you maintain such good performance, this one may have a special gift for you soon.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "AV_fadathram_dust",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "AV_rob_fadathram",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "Journal AV_rob_fadathram 100\nplayer->AddItem \"gold_001\" 600\nplayer->RemoveItem \"AV_fadathram_dust\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "151862637616312080617838811662",
+    "prev_id": "234642656014200612679248479272",
+    "next_id": "28689042807181208324131350151",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 1
+    },
+    "speaker_id": "AV_Sload",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "Mhmhm… So you are a liar. This one warned you about lies and betrayals. If you will not serve in life, then you will serve in death.",
+    "filters": [
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_rob_fadathram",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "AV_rob_fadathram",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      }
+    ],
+    "script_text": "SetFight 100\nStartCombat player\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28689042807181208324131350151",
+    "prev_id": "151862637616312080617838811662",
+    "next_id": "20257644653671370480636325839",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 1
+    },
+    "speaker_id": "AV_Sload",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "This one awaits your return.",
+    "filters": [
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_rob_fadathram",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "AV_rob_fadathram",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20257644653671370480636325839",
+    "prev_id": "28689042807181208324131350151",
+    "next_id": "81153633604723886042733275516",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 1
+    },
+    "speaker_id": "AV_Sload",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "You have brought the ashes. Good. What about the report?",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "AV_fadathram_dust",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_rob_fadathram",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "AV_rob_fadathram",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      }
+    ],
+    "script_text": "player->RemoveItem \"AV_fadathram_dust\"\nJournal \"AV_rob_fadathram\" 25\nChoice \"[Lie.] Already delivered.\" 2\nChoice \"It will be done soon.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "81153633604723886042733275516",
+    "prev_id": "20257644653671370480636325839",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 1
+    },
+    "speaker_id": "AV_Sload",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "This one has given you a task. Complete it and be rewarded.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "AV_rob_fadathram",
+        "value": {
+          "type": "Integer",
+          "data": 100
         }
       }
     ],
@@ -39343,5 +40130,69 @@
       }
     ],
     "script_text": "Journal \"AV_mm_dulo\" 100\nplayer->AddItem \"p_cure_common_s\" 3"
+  },
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "ash interments",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "53273945905369055202983554174",
+    "prev_id": "",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tuls valen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "You brought the report? Thank you. We have been waiting for this. Delays were to be expected, considering the trial disruptions. Unfortunate, but there is still far too much work to be done.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "AV_forged_report",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "AV_rob_fadathram",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "AV_rob_fadathram",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "player->RemoveItem \"AV_forged_report\" 1\nJournal AV_rob_fadathram 30\nmoddisposition 5\nModPCFacRep 2 \"Temple\""
   }
 ]
