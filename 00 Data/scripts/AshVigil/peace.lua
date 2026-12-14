@@ -35,6 +35,9 @@ local sacred_item_types = {
 }
 
 local function disturbInCell(cell)
+    if cell == nil then
+        return
+    end
     for _, other in pairs(cell:getAll(types.NPC)) do
         if not types.Player.objectIsInstance(other) then
             other:sendEvent(MOD_NAME .. "onDisturb")
