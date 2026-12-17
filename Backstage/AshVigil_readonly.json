@@ -6,7 +6,7 @@
     "file_type": "Esp",
     "author": "House Fargoth",
     "description": "https://github.com/ernmw/ash_vigil",
-    "num_objects": 1069,
+    "num_objects": 1075,
     "masters": [
       [
         "Morrowind.esm",
@@ -143,6 +143,10 @@
         "reaction": -2
       },
       {
+        "faction": "AV_KOTD",
+        "reaction": 3
+      },
+      {
         "faction": "Clan Aundae",
         "reaction": -3
       },
@@ -161,10 +165,6 @@
       {
         "faction": "Imperial Cult",
         "reaction": -2
-      },
-      {
-        "faction": "Keepers of the Dead",
-        "reaction": 3
       },
       {
         "faction": "Nerevarine",
@@ -735,7 +735,7 @@
     },
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYIQAAAAAAAA==",
-    "text": "Begin AV_baguard\n\nshort dead\nif ( OnDeath == 1 )\n\tset dead to 1\nendif\n\nif ( dead == 1)\n\t; do nothing\nelseif ( GetJournalIndex \"AV_sewer_snoop\" > 0 )\n\tEnable\nelseif ( GetJournalIndex \"AV_meet_the_boss\" == 100 )\n\tEnable\nelse\n\tDisable\nendif\n\nEnd AV_baguard\n "
+    "text": "Begin AV_baguard\n\nshort nolore\nshort dead\n\nif ( OnDeath == 1 )\n\tset dead to 1\nendif\n\nif ( dead == 1)\n\t; do nothing\nelseif ( GetJournalIndex \"AV_sewer_snoop\" > 0 )\n\tEnable\nelseif ( GetJournalIndex \"AV_meet_the_boss\" == 100 )\n\tEnable\nelse\n\tDisable\nendif\n\nEnd AV_baguard\n "
   },
   {
     "type": "Script",
@@ -795,7 +795,7 @@
     },
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYIQAAAAAAAA==",
-    "text": "Begin AV_kotdcrusader_script\n\nshort doonce\nshort nolore\nset nolore to 1\n\n\nif ( CellChanged == 1 )\n    if ( GetJournalIndex \"AV_mm_andas\" == 10 )\n        Disable\n    endif\nendif\n\nif ( doonce == 0 )\nif ( GetDeadCount \"AV_LichP\" > 0 )\n        set doonce to 1\n        Enable\nendif\nendif\n\nEnd AV_kotdcrusader_script\n"
+    "text": "Begin AV_kotdcrusader_script\n\nshort doonce\nshort nolore\n\nif ( CellChanged == 1 )\n    if ( GetJournalIndex \"AV_mm_andas\" == 10 )\n        Disable\n    endif\nendif\n\nif ( doonce == 0 )\nif ( GetDeadCount \"AV_LichP\" > 0 )\n        set doonce to 1\n        Enable\nendif\nendif\n\nEnd AV_kotdcrusader_script\n"
   },
   {
     "type": "Spell",
@@ -6079,6 +6079,29 @@
   {
     "type": "Enchanting",
     "flags": "",
+    "id": "AV_necroring_en",
+    "effects": [
+      {
+        "magic_effect": "RestoreHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 5,
+        "min_magnitude": 10,
+        "max_magnitude": 15
+      }
+    ],
+    "data": {
+      "enchant_type": "CastWhenUsed",
+      "cost": 20,
+      "max_charge": 100,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
     "id": "AV_snare_en",
     "effects": [
       {
@@ -6822,7 +6845,7 @@
       "fight": 30,
       "flee": 20,
       "alarm": 100,
-      "services": ""
+      "services": "OFFERS_TRAINING"
     },
     "ai_packages": [
       {
@@ -6865,20 +6888,20 @@
         "skills": [
           50,
           5,
-          100,
+          88,
           50,
           85,
           50,
           50,
           50,
           50,
+          69,
           70,
-          70,
           5,
           5,
           5,
           5,
-          70,
+          69,
           5,
           5,
           5,
@@ -6891,7 +6914,7 @@
           25,
           50
         ],
-        "health": 250,
+        "health": 280,
         "magicka": 160,
         "fatigue": 400
       },
@@ -7034,7 +7057,7 @@
     ],
     "spells": [],
     "ai_data": {
-      "hello": 30,
+      "hello": 20,
       "fight": 30,
       "flee": 20,
       "alarm": 100,
@@ -7106,13 +7129,18 @@
         "Gold_001"
       ]
     ],
-    "spells": [],
+    "spells": [
+      "hearth heal",
+      "rapid regenerate",
+      "medusa's gaze",
+      "summon dremora"
+    ],
     "ai_data": {
-      "hello": 30,
+      "hello": 20,
       "fight": 30,
       "flee": 30,
       "alarm": 100,
-      "services": ""
+      "services": "OFFERS_TRAINING"
     },
     "ai_packages": [
       {
@@ -7137,10 +7165,54 @@
     "faction": "AV_KOTD",
     "head": "b_n_dark elf_m_head_13",
     "hair": "b_n_dark elf_m_hair_10",
-    "npc_flags": "IS_BASE | AUTO_CALCULATE",
+    "npc_flags": "IS_BASE",
     "blood_type": 0,
     "data": {
       "level": 15,
+      "stats": {
+        "attributes": [
+          60,
+          80,
+          90,
+          65,
+          60,
+          65,
+          80,
+          40
+        ],
+        "skills": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          40,
+          40,
+          25,
+          25,
+          50,
+          70,
+          5,
+          70,
+          25,
+          50,
+          5,
+          15,
+          15,
+          5,
+          50,
+          5,
+          50,
+          80,
+          30
+        ],
+        "health": 150,
+        "magicka": 160,
+        "fatigue": 280
+      },
       "disposition": 50,
       "reputation": 14,
       "rank": 5,
@@ -7382,13 +7454,17 @@
       [
         1,
         "chitin cuirass"
+      ],
+      [
+        1,
+        "p_restore_health_s"
       ]
     ],
     "spells": [],
     "ai_data": {
       "hello": 30,
       "fight": 30,
-      "flee": 30,
+      "flee": 20,
       "alarm": 0,
       "services": ""
     },
@@ -7402,29 +7478,29 @@
     "npc_flags": "FEMALE | IS_BASE",
     "blood_type": 0,
     "data": {
-      "level": 8,
+      "level": 13,
       "stats": {
         "attributes": [
-          50,
+          65,
           40,
           55,
-          65,
-          50,
-          50,
+          75,
+          75,
+          70,
           40,
           40
         ],
         "skills": [
-          40,
+          50,
           0,
           0,
           0,
           0,
           0,
-          60,
+          65,
           0,
           44,
-          0,
+          25,
           0,
           0,
           0,
@@ -7436,14 +7512,14 @@
           0,
           50,
           30,
-          50,
+          60,
           0,
           0,
           30,
           30,
-          0
+          25
         ],
-        "health": 70,
+        "health": 110,
         "magicka": 80,
         "fatigue": 390
       },
@@ -7571,6 +7647,10 @@
       [
         1,
         "AB_Misc_SoulGemBlack"
+      ],
+      [
+        1,
+        "AV_necroring"
       ]
     ],
     "spells": [
@@ -7850,6 +7930,23 @@
       "weight": 1.0,
       "value": 90,
       "enchantment": 0
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "AV_necroring",
+    "name": "Ring of Healing",
+    "script": "",
+    "mesh": "c\\C_Ring_expensive_1.NIF",
+    "icon": "c\\tx_ring_expensive01.tga",
+    "enchanting": "AV_necroring_en",
+    "biped_objects": [],
+    "data": {
+      "clothing_type": "Ring",
+      "weight": 0.1,
+      "value": 150,
+      "enchantment": 10
     }
   },
   {
@@ -11730,6 +11827,142 @@
     "text": "I reported my success to D’lgotha.",
     "quest_state": "Finished",
     "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Service Refusal",
+    "dialogue_type": "Persuasion"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19531835958089289109675949257",
+    "prev_id": "2890220726556429297",
+    "next_id": "166292725115684596000435929225",
+    "data": {
+      "dialogue_type": "Persuasion",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "AV_KOTD",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "You've been expelled, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";safeguard as generic dialogue should apply, anyway"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "166292725115684596000435929225",
+    "prev_id": "19531835958089289109675949257",
+    "next_id": "13950439064327262768993715114",
+    "data": {
+      "dialogue_type": "Persuasion",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_KOTDCrusader",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "AV_KOTD",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sorry, %PCName. Not yet. I can train you once you reach the rank of %Rank.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "FactionRankDifference",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13950439064327262768993715114",
+    "prev_id": "166292725115684596000435929225",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Persuasion",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "AV_KOTD",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "I only provide training to members of the Keepers of the Dead.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
     "script_text": ""
   },
   {
@@ -17630,7 +17863,7 @@
         }
       }
     ],
-    "script_text": "AddTopic \"Keerin Meille\""
+    "script_text": "AddTopic \"Keerin Meille\"\n\nif ( \"AV_KOTDSavant\"->getdisposition < 30 )\n\"AV_KOTDSavant\"->setdisposition 30\nendif"
   },
   {
     "type": "DialogueInfo",
@@ -21836,7 +22069,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "To put it mildly, yes. The trial involves the Temple and all the Great Houses. Such things happen, but it’s been a while since I’ve seen such heated debate on faith and ancestor worship. Many House nobles accused the Temple of negligence because of the way the ancestral remains were treated. There were some organizational failures that inflamed tensions, I’m afraid. I guess that’s on us, at least in part. The trial is on hiatus now, and that’s for the better. Saint Delyn’s Doctrine and all. With the way things are going, the trial will probably last many years.",
+    "text": "To put it mildly, yes. The trial involves the Temple and all the Great Houses. Such things happen, but it’s been a while since I’ve seen such heated debate on faith and ancestor worship. Many House nobles accused the Temple of negligence because of the way the ancestral remains were treated. There were some organizational failures that inflamed tensions, I’m afraid. I guess that’s on us, at least in part. The trial is on hiatus now, and that’s for the better. Saint Delyn's Doctrine and all. With the way things are going, the trial will probably last many years.",
     "filters": [],
     "script_text": "addtopic \"Delyn's Doctrine\""
   },
@@ -23721,7 +23954,7 @@
     "speaker_cell": "Molag Mar, Temple",
     "player_faction": "",
     "sound_path": "",
-    "text": "Unfortunately, we couldn’t fit the members of the Order here. They’re staying at Saint Veloth’s Hostel.",
+    "text": "Unfortunately, we couldn’t fit the members of the Order here. The Temple in Molag Mar needs to be available for all faithful. Keepers of the Dead are staying at Saint Veloth’s Hostel.",
     "filters": [
       {
         "index": 0,
