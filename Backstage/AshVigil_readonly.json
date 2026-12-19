@@ -6,7 +6,7 @@
     "file_type": "Esp",
     "author": "House Fargoth",
     "description": "https://github.com/ernmw/ash_vigil",
-    "num_objects": 1075,
+    "num_objects": 1116,
     "masters": [
       [
         "Morrowind.esm",
@@ -26,7 +26,7 @@
       ],
       [
         "OAAB_Data.esm",
-        1733277
+        1713532
       ]
     ]
   },
@@ -390,7 +390,7 @@
     },
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYIQAAAAAAAA==",
-    "text": "Begin AV_FadathramGhostSpawn\n\nshort triggered\n\nif ( triggered == 0 )\n\n    if ( OnActivate )\n\n        if ( GetPCCell \"Fadathram Ancestral Tomb\" == 1 )\n\n            set triggered to 1\n\n            PlaceAtPC \"skeleton champion\" 1, -200, 0\n\n            PlaySound \"illusion cast\"\n\n        endif\n\n        Activate\n\n    endif\n\nendif\n\nEnd AV_FadathramGhostSpawn"
+    "text": "Begin AV_FadathramGhostSpawn\n\nshort triggered\n\nif ( triggered == 0 )\n    if ( OnActivate )\n        if ( GetPCCell \"Fadathram Ancestral Tomb\" == 1 )\n            set triggered to 1\n            PlaceAtPC \"AV_FadathramGuardian\" 1,250,1\n            PlaySound \"illusion cast\"\n        endif\n        Activate\n    endif\nendif\n\nEnd AV_FadathramGhostSpawn"
   },
   {
     "type": "Script",
@@ -420,7 +420,7 @@
     },
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYIQAAAAAAAA==",
-    "text": "Begin AV_FadathramScr\n\nshort nolore\nshort FadathramRoll\nfloat PlayerWillpower\nfloat RandomRollF\n\nif ( OnDeath == 1 )\n\tjournal \"AV_pocket_realm\" 30\n\tif ( getdisabled == 0)\n\t\tdisable\n\t\tplaysound \"conjuration hit\"\n\tendif\nendif\n\nif ( FadathramRoll == 1 )\n\tset PlayerWillpower to player->getwillpower\n\tset RandomRollF to ( Random 100 )\n\t\n\tif RandomRollF > PlayerWillpower\n\t\tset FadathramRoll to 2\n\telse\n\t\tset FadathramRoll to 3\n\tendif\nendif\n\nEnd AV_FadathramScr"
+    "text": "Begin AV_FadathramScr\n\nshort nolore\nshort FadathramRoll\nshort doonce\nfloat PlayerWillpower\nfloat RandomRollF\n\nif ( OnDeath == 1 )\n\tjournal \"AV_pocket_realm\" 30\n\tif ( getdisabled == 0)\n\t\tdisable\n\t\tplaysound \"conjuration hit\"\n\tendif\nendif\n\nif ( FadathramRoll == 1 )\n\tset PlayerWillpower to player->getwillpower\n\tset RandomRollF to ( Random 100 )\n\t\n\tif RandomRollF > PlayerWillpower\n\t\tset FadathramRoll to 2\n\telse\n\t\tset FadathramRoll to 3\n\tendif\nendif\n\nif ( doonce == 0)\nif ( gethealthgetratio < 0.4 )\n\tadditem \"sc_purityofbody\" 1\n\tset doonce to 1\nendif\nendif\n\nEnd AV_FadathramScr"
   },
   {
     "type": "Script",
@@ -751,6 +751,36 @@
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYIQAAAAAAAA==",
     "text": "Begin AV_clatterbones_script\n\nshort companion\nshort dead\nshort gotomm\nshort isInvisible\n\nif ( onDeath == 1 )\n\tset dead to 1\nendif\n\nif ( companion == 1 )\n; teleport and resurrect if dead\nif ( dead == 1 )\n\tif ( CellChanged )\n\t\tif ( GetInterior )\n\t\t\tPositionCell 2127, -3878, 3, 0, \"Molag Mar, Underworks\"\n\t\t\tResurrect\n\t\t\tset dead to 0\n\t\t\treturn\n\t\telseif ( GetDistance player > 5000 )\n\t\t\tPositionCell 2127, -3878, 3, 0, \"Molag Mar, Underworks\"\n\t\t\tResurrect\n\t\t\tset dead to 0\n\t\t\treturn\n\t\tendif\n\tendif\nendif\n; teleport if commanded to do so\nif ( gotomm == 1 )\n\tif ( CellChanged )\n\t\tif ( GetInterior )\n\t\t\tPositionCell 2127, -3878, 3, 0, \"Molag Mar, Underworks\"\n\t\t\tset gotomm to 0\n\t\t\treturn\n\t\telseif ( GetDistance player > 5000 )\n\t\t\tPositionCell 2127, -3878, 3, 0, \"Molag Mar, Underworks\"\n\t\t\tset gotomm to 0\n\t\t\treturn\n\t\tendif\n\tendif\nendif\n; don't mess up player's sneaking\nif ( GetPCSneaking == 1 )\n    if ( isInvisible == 0 )\n        AddSpell \"AV_clatterbones_invis\"\n        set isInvisible to 1\n    endif\nelse\n    if ( isInvisible == 1 )\n        RemoveSpell \"AV_clatterbones_invis\"\n        set isInvisible to 0\n    endif\nendif\n\nendif\n\nEnd AV_clatterbones_script"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "AV_daedric_research_Start",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 0,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYIQAAAAAAAA==",
+    "text": "Begin AV_daedric_research_Start\n\nshort doonce\nlong startDay\n\nif ( doonce == 0 )\nif ( GetJournalIndex \"AV_daedric_research\" < 5 )\n    set startDay to dayspassed\n\tset doonce to 1\nendif\nendif\n\nif ( dayspassed >= startDay + 1 )\n    Journal \"AV_daedric_research\" 5\n\tstopscript AV_daedric_research_Start\nendif\n\nEnd AV_daedric_research_Start"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "AV_daedrothsc",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 0,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYIQAAAAAAAA==",
+    "text": "Begin AV_daedrothsc\n\nif ( getjournalindex \"AV_daedric_research\" >= 100 )\n\tdisable\n\treturn\nendif\n\nif ( getjournalindex \"AV_daedric_research\" < 15 )\n\tdisable\nelse\n\tenable\nendif\n\nEnd AV_daedrothsc"
   },
   {
     "type": "Script",
@@ -1449,8 +1479,8 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 0,
-        "min_magnitude": 5,
-        "max_magnitude": 10
+        "min_magnitude": 3,
+        "max_magnitude": 12
       },
       {
         "magic_effect": "RestoreHealth",
@@ -1460,7 +1490,7 @@
         "area": 0,
         "duration": 0,
         "min_magnitude": 1,
-        "max_magnitude": 1
+        "max_magnitude": 2
       }
     ],
     "data": {
@@ -3462,6 +3492,39 @@
   {
     "type": "Spell",
     "flags": "",
+    "id": "AV_daedrothspell",
+    "name": "Poisonous Touch",
+    "effects": [
+      {
+        "magic_effect": "Poison",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 10,
+        "max_magnitude": 10
+      },
+      {
+        "magic_effect": "Poison",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 30,
+        "max_magnitude": 50
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 40,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
     "id": "AV_disintegrate",
     "name": "Disintegrate",
     "effects": [
@@ -3522,6 +3585,39 @@
     "data": {
       "spell_type": "Spell",
       "cost": 50,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "AV_necro bonewalker",
+    "name": "Summon Bonewalker",
+    "effects": [
+      {
+        "magic_effect": "SummonLeastBonewalker",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "Sanctuary",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 20,
+        "min_magnitude": 20,
+        "max_magnitude": 25
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 39,
       "flags": ""
     }
   },
@@ -5487,6 +5583,70 @@
       "attack3": [
         25,
         80
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "AV_daedroth",
+    "name": "Holum-Nirada",
+    "script": "AV_daedrothsc",
+    "mesh": "r\\Daedroth.NIF",
+    "inventory": [
+      [
+        1,
+        "random_daedra_heart"
+      ]
+    ],
+    "spells": [
+      "regenerate [ability]",
+      "immune to normal weapons",
+      "resist paralysis_50",
+      "AV_daedrothspell"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 30,
+      "flee": 0,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [],
+    "travel_destinations": [],
+    "sound": "daedroth",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 20,
+      "strength": 90,
+      "intelligence": 75,
+      "willpower": 80,
+      "agility": 100,
+      "speed": 20,
+      "endurance": 100,
+      "personality": 50,
+      "luck": 50,
+      "health": 350,
+      "magicka": 195,
+      "fatigue": 600,
+      "soul": 275,
+      "combat": 85,
+      "magic": 90,
+      "stealth": 50,
+      "attack1": [
+        36,
+        56
+      ],
+      "attack2": [
+        36,
+        56
+      ],
+      "attack3": [
+        36,
+        56
       ],
       "gold": 0
     }
@@ -7633,7 +7793,7 @@
         "p_restore_health_q"
       ],
       [
-        2,
+        1,
         "p_restore_magicka_q"
       ],
       [
@@ -7658,7 +7818,7 @@
       "Dispel",
       "AV_DispelNecro",
       "AV_necro skeleton",
-      "summon least bonewalker"
+      "AV_necro bonewalker"
     ],
     "ai_data": {
       "hello": 0,
@@ -11832,6 +11992,231 @@
   {
     "type": "Dialogue",
     "flags": "",
+    "id": "AV_daedric_research",
+    "dialogue_type": "Journal"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12185755682879455245107410331",
+    "prev_id": "",
+    "next_id": "22155309395597234546300573638",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Daedric Research Assistance",
+    "quest_state": "Name",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22155309395597234546300573638",
+    "prev_id": "12185755682879455245107410331",
+    "next_id": "198543090412527768864941725942",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 1,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Quest Start",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "198543090412527768864941725942",
+    "prev_id": "22155309395597234546300573638",
+    "next_id": "12997798816804909468326595252",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 5,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cooldown End, Legit Start",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12997798816804909468326595252",
+    "prev_id": "198543090412527768864941725942",
+    "next_id": "25386842394958093481889742249",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 10,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Delegated to Ondar.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25386842394958093481889742249",
+    "prev_id": "12997798816804909468326595252",
+    "next_id": "17151521087516383961488170236",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 15,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Daedroth Activation",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17151521087516383961488170236",
+    "prev_id": "25386842394958093481889742249",
+    "next_id": "21152875941429083206573714826",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 95,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Truth learned.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21152875941429083206573714826",
+    "prev_id": "17151521087516383961488170236",
+    "next_id": "170685122016752851687381839195",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 100,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Quest Finished",
+    "quest_state": "Finished",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "170685122016752851687381839195",
+    "prev_id": "21152875941429083206573714826",
+    "next_id": "120817431216781493975309789704",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 110,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Failure",
+    "quest_state": "Finished",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "120817431216781493975309789704",
+    "prev_id": "170685122016752851687381839195",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 96,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ready for report to the diva.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "Dialogue",
+    "flags": "",
     "id": "Service Refusal",
     "dialogue_type": "Persuasion"
   },
@@ -15745,7 +16130,7 @@
     "flags": "",
     "id": "560952474016285181466346512512",
     "prev_id": "56129797002195040935051620841",
-    "next_id": "",
+    "next_id": "135367472016496552925002030387",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -15775,6 +16160,53 @@
       }
     ],
     "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "135367472016496552925002030387",
+    "prev_id": "560952474016285181466346512512",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_daedroth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "Another servant of the mortal gods? Courtesy and ancient pacts demand that we exchange greetings. %Name greets you then, mortal. Expect no more than that. Not while we remain trapped here by the machinations of the Temple's trickster.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 95
+        }
+      }
+    ],
+    "script_text": "addtopic \"Temple's trickster\""
   },
   {
     "type": "Dialogue",
@@ -17480,6 +17912,407 @@
   {
     "type": "Dialogue",
     "flags": "",
+    "id": "go free",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "384069367011881523019689924417",
+    "prev_id": "5161469619064654",
+    "next_id": "66334571806604391059986318285",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_daedroth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "Xivilai Jetero will lead the first strike and it will come at the heart of a local tomb once considered beyond our reach. Your pathetic tomb guardians will be overwhelmed. The other strikes will follow when you least expect it. Weeks, months, years - mortal time does not matter to us. All this is just a prelude to the avalanche of destruction which will be your future. Prepare to meet your doom, mortal.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 95
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 200
+        }
+      }
+    ],
+    "script_text": "setfight 100\nstartcombat player\njournal \"AV_daedric_research\" 95\nGoodbye\n\n; Sload dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "66334571806604391059986318285",
+    "prev_id": "384069367011881523019689924417",
+    "next_id": "205501518810465473244936180",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_daedroth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "It is your actions which helped us, fool. Vep'ious'andra serves our master. Her allure makes it easy to bend weak-willed mortals like you to do my master’s bidding. The first strike will come at the heart of a local tomb once considered beyond our reach. We will overcome all opposition, including these pathetic undead servants controlled by the Sload. His rituals will prove futile. The other strikes will follow when you least expect it. Weeks, months, years - mortal time does not matter to us. All this is just a prelude to the avalanche of destruction which will be your future. Prepare to meet your doom, mortal.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 95
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 201
+        }
+      }
+    ],
+    "script_text": "setfight 100\nstartcombat player\njournal \"AV_daedric_research\" 95\nGoodbye\n\n; DS deal made"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "205501518810465473244936180",
+    "prev_id": "66334571806604391059986318285",
+    "next_id": "14158871101892773738205510311",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_daedroth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "The first strike was to fall upon a local tomb of ritual significance, but the Sload and his undead servants delayed us. You should know that this will only delay the inevitable. His rituals will prove futile. We will strike when you least expect it. Weeks, months, years - mortal time does not matter to us. All this is just a prelude to the avalanche of destruction which will be your future. Prepare to meet your doom, mortal. ",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 95
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 202
+        }
+      }
+    ],
+    "script_text": "setfight 100\nstartcombat player\njournal \"AV_daedric_research\" 95\nGoodbye\n\n; KOTD has the orb"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14158871101892773738205510311",
+    "prev_id": "205501518810465473244936180",
+    "next_id": "354800247415280065735477846296",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_daedroth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "Then the pact is made. We serve Lord Mehrunes Dagon, mortal. The artifact you found empowers a gateway between Oblivion and this plane. One among many. Your Waiting Doors will become such gateways, and there is nothing you can do to stop us.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 95
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 103
+        }
+      }
+    ],
+    "script_text": "if (getdeadcount \"AV_Sload\" > 0 )\nChoice \"Continue\" 200\nelseif ( \"AV_stone_location\" == 2 )\nChoice \"Continue\" 201\nelseif ( \"AV_stone_location\" == 1 )\nChoice \"Continue\" 202\nendif"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "354800247415280065735477846296",
+    "prev_id": "14158871101892773738205510311",
+    "next_id": "213985602313669975701091278472",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_daedroth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "Then you will be kept in your ignorance, mortal.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 95
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 101
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "213985602313669975701091278472",
+    "prev_id": "354800247415280065735477846296",
+    "next_id": "306213992310984354751601238409",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_daedroth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "But you will. This will be a part of our pact. We do not trust the trickster. We will not be fooled again. We will form a simple pact with you, mortal. We shal reveal the knowledge you seek, and in return, you must issue the challenge that will release us from the trickster's binding. Once challenged, we will be free to defend ourselves. All you must do is banish us. It is still a gamble on our part. Our master would not forgive us if a mere mortal slew us without a proper fight. We will hurt you, but we trust you are strong enough to prevail.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 95
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Choice \"[Accept.]\" 103\nChoice \"[Refuse.]\" 101"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "306213992310984354751601238409",
+    "prev_id": "213985602313669975701091278472",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_daedroth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "You mortals all live with your delusions of freedom while serving at the whims of weak masters. We serve a master who is above all others. We demand to be released from the trickster’s trap. We cannot force the trickster to do our bidding, nor can we harm him. But you are not bound by the pact. You can issue a challenge. We know what you did in the tomb. You are deemed strong enough. You can banish us. We will return to Oblivion, free from the trickster’s influence and ready to enter our master’s service again.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 95
+        }
+      }
+    ],
+    "script_text": "Choice \"If I banish you now, I won’t learn what I need to know.\" 100\nChoice \"I won’t make deals with a daedroth.\" 101"
+  },
+  {
+    "type": "Dialogue",
+    "flags": "",
     "id": "duties",
     "dialogue_type": "Topic"
   },
@@ -18359,7 +19192,7 @@
     "flags": "",
     "id": "382474703614209496577415157191",
     "prev_id": "5911408290107197882501776595",
-    "next_id": "242591305517732936088982169316",
+    "next_id": "14366262588409972122320566419",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -18415,8 +19248,124 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "242591305517732936088982169316",
+    "id": "14366262588409972122320566419",
     "prev_id": "382474703614209496577415157191",
+    "next_id": "163374878611742207570681949044",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "AV_KOTDLeader",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "I need to discuss some things with Ondar first. You can return tomorrow. There should be more work for you then.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_audit_arano",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_audit_beran",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "163374878611742207570681949044",
+    "prev_id": "14366262588409972122320566419",
+    "next_id": "242591305517732936088982169316",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "AV_KOTDLeader",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "Yes, there is more work to be done. I want you to provide Ondar with research assistance.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_audit_arano",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_audit_beran",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "addtopic \"research assistance\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "242591305517732936088982169316",
+    "prev_id": "163374878611742207570681949044",
     "next_id": "12219193433432516938147074711",
     "data": {
       "dialogue_type": "Topic",
@@ -20306,7 +21255,7 @@
         }
       }
     ],
-    "script_text": "Journal \"AV_daedric_detective\" 100\nPlayer->RemoveItem \"AV_obsidian_orb\" 1\nModDisposition 10\nModPCFacRep 10 \"AV_KOTD\"\nplayer->AddItem \"Gold_001\" 1000\nSet AV_stone_location 1"
+    "script_text": "Journal \"AV_daedric_detective\" 100\nPlayer->RemoveItem \"AV_obsidian_orb\" 1\nModDisposition 10\nModPCFacRep 10 \"AV_KOTD\"\nplayer->AddItem \"Gold_001\" 1000\nSet AV_stone_location to 1\n\nstartscript \"AV_daedric_research_Start\""
   },
   {
     "type": "DialogueInfo",
@@ -20444,7 +21393,7 @@
     "speaker_cell": "",
     "player_faction": "AV_KOTD",
     "sound_path": "",
-    "text": "The increased daedric presence and this journal put me at unease. Thank you for bringing this to my attention. I want you to track down this \"stone\" mentioned in the journal, and bring it back to me. I have a suspicion that it's deeply involved in these tomb defilements.",
+    "text": "The increased Daedric presence and this journal put me at unease. Thank you for bringing this to my attention. I want you to track down this \"stone\" mentioned in the journal, and bring it back to me. I have a suspicion that it's deeply involved in these tomb defilements.",
     "filters": [
       {
         "index": 3,
@@ -20560,7 +21509,7 @@
     "speaker_cell": "",
     "player_faction": "AV_KOTD",
     "sound_path": "",
-    "text": "This journal is disturbing. A sload in Vvardenfell that is taking interest in the ancestral tombs here needs to be dealt with. Finish clearing the tomb, and report back to me.",
+    "text": "This journal is disturbing. A Sload in Vvardenfell that is taking interest in the ancestral tombs here needs to be dealt with. Finish clearing the tomb, and report back to me.",
     "filters": [
       {
         "index": 3,
@@ -21390,7 +22339,7 @@
     "speaker_class": "",
     "speaker_faction": "",
     "speaker_cell": "",
-    "player_faction": "",
+    "player_faction": "AV_KOTD",
     "sound_path": "",
     "text": "I'll send the orb to Necrom for further study, after Ondar is done with it.",
     "filters": [
@@ -21426,7 +22375,7 @@
     "speaker_class": "",
     "speaker_faction": "",
     "speaker_cell": "",
-    "player_faction": "",
+    "player_faction": "AV_KOTD",
     "sound_path": "",
     "text": "I was starting to rely on your abilities, %PCRank. It's unfortunate you were unable to retrieve the artifact.",
     "filters": [
@@ -21473,7 +22422,7 @@
     "speaker_class": "",
     "speaker_faction": "",
     "speaker_cell": "",
-    "player_faction": "",
+    "player_faction": "AV_KOTD",
     "sound_path": "",
     "text": "I don't know what this orb is, but it seems to be at the center of the tomb defilement near Tel Branora. Find it.",
     "filters": [
@@ -21547,7 +22496,7 @@
         }
       }
     ],
-    "script_text": "Journal \"AV_sload_orb\" 100\nJournal \"AV_daedric_detective\" 90\nPlayer->RemoveItem \"AV_obsidian_orb\" 1\nSet AV_stone_location 3\nPlayer->AddItem \"AB_Misc_SoulGemBlack\" 1\nPlayer->AddItem \"AV_snare_sash\" 1"
+    "script_text": "Journal \"AV_sload_orb\" 100\nJournal \"AV_daedric_detective\" 90\nPlayer->RemoveItem \"AV_obsidian_orb\" 1\nSet AV_stone_location to 3\nPlayer->AddItem \"AB_Misc_SoulGemBlack\" 1\nPlayer->AddItem \"AV_snare_sash\" 1"
   },
   {
     "type": "DialogueInfo",
@@ -21674,7 +22623,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "This one is pleased you were able to identify the artifact. Now bring it this one, and be rewarded.",
+    "text": "This one is pleased you were able to identify the artifact. Now bring it to this one, and be rewarded.",
     "filters": [
       {
         "index": 0,
@@ -21742,7 +22691,7 @@
     "flags": "",
     "id": "36301954052267309888096870930",
     "prev_id": "314222137114642928837002222190",
-    "next_id": "",
+    "next_id": "147904255315206741840664561557",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -21772,6 +22721,53 @@
       }
     ],
     "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "147904255315206741840664561557",
+    "prev_id": "36301954052267309888096870930",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_daedroth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "Ah. We know who you are, mortal. You were in the tomb. You caught a glimpse of my Lord’s grand designs. If you live long enough to experience them in their full glory, that will be the last moment of your life. You wish to learn more? We could share that knowledge with you and delight in your impotence, for you would be powerless to stop the events already in motion. But since it is something you desire, we will not share that knowledge. Not unless we go free.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 95
+        }
+      }
+    ],
+    "script_text": "addtopic \"go free\""
   },
   {
     "type": "Dialogue",
@@ -28384,7 +29380,7 @@
     "speaker_cell": "",
     "player_faction": "AV_KOTD",
     "sound_path": "",
-    "text": "The preliminary audit is simple. Just conduct a cursory walk through all parts of the tomb. Note any hazards that are present, or if the tomb has been robbed or desecrated. Purge the tomb of any mad undead or daedra that might be present.",
+    "text": "The preliminary audit is simple. Just conduct a cursory walk through all parts of the tomb. Note any hazards that are present, or if the tomb has been robbed or desecrated. Purge the tomb of any Daedra or corrupted tomb guardians that might be present.",
     "filters": [
       {
         "index": 2,
@@ -40427,5 +41423,524 @@
       }
     ],
     "script_text": "player->RemoveItem \"AV_forged_report\" 1\nJournal AV_rob_fadathram 30\nmoddisposition 5\nModPCFacRep 2 \"Temple\""
+  },
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "research assistance",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16505712352655283096157116496",
+    "prev_id": "",
+    "next_id": "3663568211230272010888569794",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_KOTDLeader",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "It's better if you never mention this. You've been expelled.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3663568211230272010888569794",
+    "prev_id": "16505712352655283096157116496",
+    "next_id": "369710036812862964813210003600",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "AV_KOTDLeader",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "Already done.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "369710036812862964813210003600",
+    "prev_id": "3663568211230272010888569794",
+    "next_id": "10411716543972049443589997173",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "AV_KOTDLeader",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "You did well. We now have a lot of preparations to make. Tell me when you’re ready for more work, %PCRank.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 96
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "journal \"AV_daedric_research\" 100\nplayer->additem \"gold_001\" 500"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10411716543972049443589997173",
+    "prev_id": "369710036812862964813210003600",
+    "next_id": "19260163704529535742106259127",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "AV_KOTDLeader",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "The obsidian orb you found is clearly of Daedric origin. We believe it was used to corrupt the old Waiting Doors. We need to investigate this matter further. Ondar will tell you the details. I want you to know that whatever he asks you to do is done on my orders and with my authorization. Now go and speak with him, %PCRank.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "AV_stone_location",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "journal \"AV_daedric_research\" 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19260163704529535742106259127",
+    "prev_id": "10411716543972049443589997173",
+    "next_id": "20750174616664885841906495839",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "AV_KOTDLeader",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "We believe that the Daedric servants were trying to corrupt the old Waiting Doors. We need to investigate this matter further. Ondar will tell you the details. I want you to know that whatever he asks you to do is done on my orders and with my authorization. Now go and speak with him, %PCRank.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "AV_stone_location",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "journal \"AV_daedric_research\" 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20750174616664885841906495839",
+    "prev_id": "19260163704529535742106259127",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "AV_KOTDSavant",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "Corruption in Beran and Aran ancestral tombs was severe, but this may not be the end of it. I believe that these Daedric servants were performing a ritual that tainted the Waiting Doors in the tombs. The shrines should be dormant, but apparently, that was either not the case here or some unknown magic was used to corrupt them. This is very disturbing. If other places have been affected, who knows what will happen? We need to learn more about the nature and the extent of the corruption. Time is of the essence, but our options are limited. This calls for drastic measures, which is why I conducted a ritual to summon a Daedric servant myself.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 96
+        }
+      }
+    ],
+    "script_text": "addtopic \"Waiting Doors\"\naddtopic \"summon a Daedric servant\""
+  },
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Waiting Doors",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25090782205473899076542082238",
+    "prev_id": "",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "AV_KOTDSavant",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "It’s a very old Dunmeri tradition. Sacred shrines in ancestral tombs where we demonstrate our devotion to the ancestors and receive their blessings and guidance. Few Waiting Doors are maintained these days, as we venerate our ancestors in the Temples instead. However, depending on the progress of tomb restoration efforts and the outcome of the trial, I expect that more families may return to that tradition. If that happens, we must ensure it’s safe. But even if it doesn’t, the corruption still cannot be allowed to spread.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "summon a Daedric servant",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3112596081672819228204708808",
+    "prev_id": "",
+    "next_id": "391925040718156338746646158025",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "AV_KOTDSavant",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "I can consider your methods unconventional, but what matters now are the results. The things daedroth told you confirm some of my suspicions. I think that the Hlaalu Ancestral Tomb may become a source of corruption and we will need to act accordingly. Thank you for your assistance, %PCName. Please make your report to Firsylla.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 95
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "if (getjournalindex \"AV_daedric_research\" < 96 )\njournal \"AV_daedric_research\" 96\nendif"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "391925040718156338746646158025",
+    "prev_id": "3112596081672819228204708808",
+    "next_id": "35600052184688331725372395504",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "AV_KOTDSavant",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "What? You killed the daedroth without learning anything? You’ve just released it from my trap, fool! Firsylla will be furious. You don’t belong in our Order.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 95
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "AV_daedroth",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "if (getjournalindex \"AV_daedric_research\" < 110 )\njournal \"AV_daedric_research\" 110\nendif\n\nmoddisposition -30\nPCExpell \"AV_KOTD\"\n\"AV_KOTDLeader\"->setdisposition 0\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "35600052184688331725372395504",
+    "prev_id": "391925040718156338746646158025",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "AV_KOTDSavant",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "Listen carefully, %PCName. There is no other way to learn what we need than directly from the source. This is no ordinary summoning. The ritual has bound a daedroth to the Molag Mar Temple. It won’t leave this place until I allow it. I’ve already interrogated the creature. Daedroths are Molag Bal’s minions, but this one is apparently a rebel. It serves a different master now. The creature knows it’s trapped here, but that doesn’t mean it’ll tell us the truth. Daedra can be fickle, but also patient when they need to. Those who serve the House of Troubles are particularly dangerous. Go to the Molag Mar Temple and learn what you can from the daedroth. I want to know what the creature tells someone who was directly involved in the audit of Beran and Aran ancestral tombs. When you are done, return to me.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "if (getjournalindex \"AV_daedric_research\" < 15 )\njournal \"AV_daedric_research\" 15\nendif"
+  },
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Temple's trickster",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "376734290014006494544716022279",
+    "prev_id": "",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_daedroth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "The one who bound us to this place is clever. He lured us here with a promise of a pact, yet trapped us through cunning use of wordcraft. We recognize a trickster when we see one, for we had to be cunning to escape the servitude of our former master, Lord Molag Bal. We applaud the trickster’s skill, but curse him for succeeding.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "AV_daedric_research",
+        "value": {
+          "type": "Integer",
+          "data": 95
+        }
+      }
+    ],
+    "script_text": ""
   }
 ]
