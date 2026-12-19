@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../../../Backstage/replacerSchema.json
+log_name: Daedric Research
+instances:
+  - conditions:
+      - cell: Molag Mar, Temple
+    once: true
+    trigger: cell_enter
+    actions:
+      - create:
+          AV_daedroth:
+            transform_type: absolute
+            position:
+              x: -26
+              y: 323
+              z: 1
