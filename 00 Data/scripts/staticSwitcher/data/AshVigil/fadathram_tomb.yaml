@@ -10,9 +10,9 @@ instances:
     trigger: cell_enter
     actions:
       - create:
-          AV_fadathram_dust:
+          AV_fadathram_urn:
             transform_type: absolute
             position:
-              x: 3464.83
-              y: 2128.1
-              z: -51.1743
+              x: 2977
+              y: 1986
+              z: -151

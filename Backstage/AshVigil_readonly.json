@@ -6,7 +6,7 @@
     "file_type": "Esp",
     "author": "House Fargoth",
     "description": "https://github.com/ernmw/ash_vigil",
-    "num_objects": 1116,
+    "num_objects": 1118,
     "masters": [
       [
         "Morrowind.esm",
@@ -26,7 +26,7 @@
       ],
       [
         "OAAB_Data.esm",
-        1713532
+        1733277
       ]
     ]
   },
@@ -390,7 +390,7 @@
     },
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYIQAAAAAAAA==",
-    "text": "Begin AV_FadathramGhostSpawn\n\nshort triggered\n\nif ( triggered == 0 )\n    if ( OnActivate )\n        if ( GetPCCell \"Fadathram Ancestral Tomb\" == 1 )\n            set triggered to 1\n            PlaceAtPC \"AV_FadathramGuardian\" 1,250,1\n            PlaySound \"illusion cast\"\n        endif\n        Activate\n    endif\nendif\n\nEnd AV_FadathramGhostSpawn"
+    "text": "Begin AV_FadathramGhostSpawn\n\nshort triggered\n\nif ( triggered == 0 )\n    if ( OnActivate )\n        if ( GetPCCell \"Fadathram Ancestral Tomb\" == 1 )\n            set triggered to 1\n\t\t\tplayer->AddItem AV_fadathram_dust 1\n            PlaceAtPC \"AV_FadathramGuardian\" 1,250,1\n            PlaySound \"illusion cast\"\n        endif\n        Activate\n    endif\nendif\n\nEnd AV_FadathramGhostSpawn"
   },
   {
     "type": "Script",
@@ -3820,7 +3820,7 @@
     "flags": "",
     "id": "AV_fadathram_dust",
     "name": "Ashes of Favram Fadathram",
-    "script": "AV_FadathramGhostSpawn",
+    "script": "",
     "mesh": "n\\Ingred_Vampire_Dust_01.nif",
     "icon": "n\\Tx_vampire_dust_01.tga",
     "data": {
@@ -8175,6 +8175,14 @@
     "name": "Disturbed Mucksponge",
     "script": "AV_disturbed_mucksponge_script",
     "mesh": "f\\Flora_muckspunge_03.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "AV_fadathram_urn",
+    "name": "Remains of Favram Fadathram",
+    "script": "AV_FadathramGhostSpawn",
+    "mesh": "o\\Contain_urn_03.NIF"
   },
   {
     "type": "Activator",
