@@ -2,8 +2,18 @@
 log_name: Keerin Meille (AV_KOTDLPP)
 instances:
   - conditions:
+      - cell: "Molag Mar, The Pilgrim's Rest"
       - has_journal:
           quest: AV_meet_the_boss
+          max: 100
+          min: 100
+      - record_id: "AV_KOTDLPP"
+    actions:
+      - disable: true
+  - conditions:
+      - cell: "Molag Mar, The Pilgrim's Rest"
+      - has_journal:
+          quest: AV_risk_mitigation
           min: 100
       - record_id: "AV_KOTDLPP"
     actions:
@@ -20,3 +30,31 @@ instances:
               x: -504.313
               y: -439.532
               z: 1
+  - conditions:
+      - cell: "Molag Mar, The Pilgrim's Rest"
+    once: true
+    trigger: cell_enter
+    actions:
+      - create:
+          AV_KOTDLPP:
+            transform_type: absolute
+            position:
+              x: -504.313
+              y: -439.532
+              z: 1
+  - conditions:
+      - cell: "Narsis, The Purple Lantern"
+      - has_journal:
+          quest: AV_risk_mitigation
+          min: 120
+          max: 120
+    once: true
+    trigger: cell_enter
+    actions:
+      - create:
+          AV_KOTDLPP:
+            transform_type: absolute
+            position:
+              x: 4180
+              y: 3951
+              z: 13063

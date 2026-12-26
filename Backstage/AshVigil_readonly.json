@@ -6,7 +6,7 @@
     "file_type": "Esp",
     "author": "House Fargoth",
     "description": "https://github.com/ernmw/ash_vigil",
-    "num_objects": 1118,
+    "num_objects": 1144,
     "masters": [
       [
         "Morrowind.esm",
@@ -22,7 +22,7 @@
       ],
       [
         "OAAB_Data.esm",
-        1713532
+        1733277
       ],
       [
         "Tamriel_Data.esm",
@@ -7908,7 +7908,7 @@
     "type": "Npc",
     "flags": "",
     "id": "AV_shapvaat",
-    "name": "",
+    "name": "Shap-vaat",
     "script": "nolore",
     "mesh": "base_animkna.nif",
     "inventory": [
@@ -7987,7 +7987,7 @@
     "race": "Argonian",
     "class": "Alchemist",
     "faction": "",
-    "head": "tr_argonian_m_h08",
+    "head": "tr/b/tr_argonian_m_h08",
     "hair": "b_n_argonian_m_hair06",
     "npc_flags": "AUTO_CALCULATE",
     "blood_type": 0,
@@ -8388,6 +8388,42 @@
       "book_type": "Book",
       "skill": "None",
       "enchantment": 0
+    }
+  },
+  {
+    "type": "Alchemy",
+    "flags": "",
+    "id": "AV_poisoned_wine",
+    "name": "Poisoned Wine",
+    "script": "",
+    "mesh": "hr\\m\\hr_misc_wine_01.nif",
+    "icon": "hr\\m\\hr_misc_heartplumwine.dds",
+    "effects": [
+      {
+        "magic_effect": "Paralyze",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 50,
+        "min_magnitude": 0,
+        "max_magnitude": 0
+      },
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 50,
+        "min_magnitude": 50,
+        "max_magnitude": 100
+      }
+    ],
+    "data": {
+      "weight": 1.0,
+      "value": 60,
+      "flags": ""
     }
   },
   {
@@ -12225,6 +12261,183 @@
   {
     "type": "Dialogue",
     "flags": "",
+    "id": "AV_risk_mitigation",
+    "dialogue_type": "Journal"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "377570755913469826881612621893",
+    "prev_id": "",
+    "next_id": "76244492609488845438507518622",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Risk Mitigation",
+    "quest_state": "Name",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "76244492609488845438507518622",
+    "prev_id": "377570755913469826881612621893",
+    "next_id": "17305526747773309594092189156",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 10,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "D’lgotha has asked me to kill Keerin Meille.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17305526747773309594092189156",
+    "prev_id": "76244492609488845438507518622",
+    "next_id": "838975967011029520417253614748",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Shap-Vaat has given me poisoned wine.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "838975967011029520417253614748",
+    "prev_id": "17305526747773309594092189156",
+    "next_id": "214701522515230197586459385865",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "I poisoned Keerin Meille.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "214701522515230197586459385865",
+    "prev_id": "838975967011029520417253614748",
+    "next_id": "260236665317525250300010831109",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "I allowed Keerin to flee.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "260236665317525250300010831109",
+    "prev_id": "214701522515230197586459385865",
+    "next_id": "176442378210680866744910933729",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 100,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "I reported Keerin’s death to D’lgotha.",
+    "quest_state": "Finished",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "176442378210680866744910933729",
+    "prev_id": "260236665317525250300010831109",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 120,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "I told D’lgotha that Keerin won’t cause any more trouble.",
+    "quest_state": "Finished",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "Dialogue",
+    "flags": "",
     "id": "Service Refusal",
     "dialogue_type": "Persuasion"
   },
@@ -15950,7 +16163,7 @@
     "flags": "",
     "id": "425934351217462441386951079136",
     "prev_id": "199489692416031408003056292237",
-    "next_id": "89745099206472630720937085280",
+    "next_id": "360821629012706407133763195763",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -16006,8 +16219,337 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "89745099206472630720937085280",
+    "id": "360821629012706407133763195763",
     "prev_id": "425934351217462441386951079136",
+    "next_id": "29734018723298927181923504180",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_KOTDLPP",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "I’d love to. I have to be honest, I’ve been worried about getting involved in all this. I feel like I’m out of my depth most of the time. I don’t know how you stay so focused and determined, %PCName. You’re a good friend. Cheers!",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "AV_risk_mitigation",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "player->RemoveItem \"AV_poisoned_wine\" 1\nAddItem \"AV_poisoned_wine\" 1\nEquip \"AV_poisoned_wine\"\nJournal \"AV_risk_mitigation\" 50\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29734018723298927181923504180",
+    "prev_id": "360821629012706407133763195763",
+    "next_id": "33926315427426597609226083377",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_KOTDLPP",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No, it’s not nothing. I don’t know how you stay so focused and determined, %PCName. I feel so impotent here in Molag Mar. I thought I could build a better life for myself and Jilammu, but so far all I’ve managed to do is get involved with very scary people.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "AV_risk_mitigation",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Choice \"It's not so bad. Have a drink. [Give him the poisoned wine.]\" 4 \"The boss wants you dead, Keerin.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "33926315427426597609226083377",
+    "prev_id": "29734018723298927181923504180",
+    "next_id": "20703617871864280912395062909",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_KOTDLPP",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "What?! Oh gods. What am I going to do? I have to leave. But Jilammu! I can’t just disappear on her, at least not without telling her why. Would- would you tell her? Tell her to meet me back in Narsis when her work here is all done. And to hurry! I don’t want the boss to use her to get to me. No, no. It’s too dangerous for her. I put everything at risk, and now there’s no clean escape. Wait, are you- are you here to kill me, %PCName?",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "AV_risk_mitigation",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Choice \"Yes. I'm going to kill you now.\" 5 \"Go to Narsis. I'll keep an eye on Jilammu for you.\" 6"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20703617871864280912395062909",
+    "prev_id": "33926315427426597609226083377",
+    "next_id": "394445734010201086588676871226",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_KOTDLPP",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "That’s very kind of you. Between the wastes of Molag Amur and the way these natives treat outlanders, I’ve never felt more alone. You’ve been a good friend, %PCName. I’m glad you joined up with the Keepers.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "AV_risk_mitigation",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "player->RemoveItem \"AV_poisoned_wine\" 1\nAddItem \"AV_poisoned_wine\" 1\nEquip \"AV_poisoned_wine\"\nJournal \"AV_risk_mitigation\" 50\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "394445734010201086588676871226",
+    "prev_id": "20703617871864280912395062909",
+    "next_id": "67596711004428862823401667097",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_KOTDLPP",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "You can’t be serious! I won’t go down without a fight!",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "AV_risk_mitigation",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "ModDisposition -100\nSetFight 100\nStartCombat player\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "67596711004428862823401667097",
+    "prev_id": "394445734010201086588676871226",
+    "next_id": "32117056922746076259612221764",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_KOTDLPP",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "I owe you one, %PCName. A big one. Anything you need, I’ll be there for you. Thank you for protecting Jilammu. I hope she will forgive me.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "AV_risk_mitigation",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "ModDisposition 30\nJournal \"AV_risk_mitigation\" 70\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32117056922746076259612221764",
+    "prev_id": "67596711004428862823401667097",
+    "next_id": "89745099206472630720937085280",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_KOTDLPP",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah, %PCName! For what do I owe this pleasure? I’m glad you were able to resolve that issue in Beran Tomb so favorably. The boss was very… impatient? Worried? It’s hard to tell with that one.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "AV_poisoned_wine",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "AV_risk_mitigation",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Choice \"Let’s celebrate my success with a drink. [Give him the poisoned wine.]\" 1 \"It was nothing.\" 2 \"The boss wants you dead, Keerin.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "89745099206472630720937085280",
+    "prev_id": "32117056922746076259612221764",
     "next_id": "932296966012221351035483005532",
     "data": {
       "dialogue_type": "Greeting",
@@ -16691,6 +17233,42 @@
     "flags": "",
     "id": "138740363915282912989843390328",
     "prev_id": "371526708510049667642193413866",
+    "next_id": "3769361965840619148560338850",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_KOTDLPP",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Narsis, The Purple Lantern",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Is that you, %PCName? It is! Welcome to Narsis, friend! Anything you need, I'm there for you.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "AV_risk_mitigation",
+        "value": {
+          "type": "Integer",
+          "data": 120
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3769361965840619148560338850",
+    "prev_id": "138740363915282912989843390328",
     "next_id": "211163172014069366363629221437",
     "data": {
       "dialogue_type": "Greeting",
@@ -16737,7 +17315,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "211163172014069366363629221437",
-    "prev_id": "138740363915282912989843390328",
+    "prev_id": "3769361965840619148560338850",
     "next_id": "42221794539645380474255926737",
     "data": {
       "dialogue_type": "Greeting",
@@ -20164,6 +20742,64 @@
     "flags": "",
     "id": "166493987713325475593554667039",
     "prev_id": "29063269419791312630356604763",
+    "next_id": "2277307686500165738481652063",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_Sload",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "An inconvenience must be dealt with.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_bloodworm",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "AV_risk_mitigation",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_sload_orb",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "AddTopic \"an inconvenience\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2277307686500165738481652063",
+    "prev_id": "166493987713325475593554667039",
     "next_id": "58310516103389604924898081769",
     "data": {
       "dialogue_type": "Topic",
@@ -20187,7 +20823,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "58310516103389604924898081769",
-    "prev_id": "166493987713325475593554667039",
+    "prev_id": "2277307686500165738481652063",
     "next_id": "72367116001801954939693483418",
     "data": {
       "dialogue_type": "Topic",
@@ -30072,7 +30708,7 @@
     "flags": "",
     "id": "937864445014349348801096282127",
     "prev_id": "270441179216929088429031526788",
-    "next_id": "419922079618020880847835988987",
+    "next_id": "46661750802421368868313719683",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -30094,8 +30730,44 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "419922079618020880847835988987",
+    "id": "46661750802421368868313719683",
     "prev_id": "937864445014349348801096282127",
+    "next_id": "419922079618020880847835988987",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "AV_KOTDArchAssist",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "AV_KOTD",
+    "sound_path": "",
+    "text": "I still can’t believe it. Why would he run off to Narsis like that?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "AV_risk_mitigation",
+        "value": {
+          "type": "Integer",
+          "data": 120
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "419922079618020880847835988987",
+    "prev_id": "46661750802421368868313719683",
     "next_id": "37506048871130270032117673108",
     "data": {
       "dialogue_type": "Topic",
@@ -37222,6 +37894,64 @@
     "flags": "",
     "id": "268675415310694921269002298765",
     "prev_id": "",
+    "next_id": "231288891616194913689858478274",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_Sload",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "There is one more thing, %PCName. An inconvenience must be dealt with first.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_bloodworm",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_sload_orb",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "AV_risk_mitigation",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "AddTopic \"an inconvenience\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "231288891616194913689858478274",
+    "prev_id": "268675415310694921269002298765",
     "next_id": "12401971815407311238616664801",
     "data": {
       "dialogue_type": "Topic",
@@ -37268,7 +37998,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "12401971815407311238616664801",
-    "prev_id": "268675415310694921269002298765",
+    "prev_id": "231288891616194913689858478274",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -41946,6 +42676,214 @@
         "value": {
           "type": "Integer",
           "data": 95
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "an inconvenience",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "336270054015069591619881509702",
+    "prev_id": "",
+    "next_id": "392287014715013097879149678960",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_Sload",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Good. Now that the risk has been mitigated, this one may concentrate on the bigger plan.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "AV_KOTDLPP",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "AV_risk_mitigation",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal \"AV_risk_mitigation\" 100\nplayer->AddItem \"Gold_001\" 200"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "392287014715013097879149678960",
+    "prev_id": "336270054015069591619881509702",
+    "next_id": "116612997312241946890117196415",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_Sload",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "It would have been much simpler if you just killed Keerin. No matter. He is gone now and no longer a threat. Secrecy at this stage is important. If rumors spread yet again, this one will find you personally responsible, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "AV_risk_mitigation",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": "Journal \"AV_risk_mitigation\" 120\n\"AV_KOTDLPP\"->Disable"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "116612997312241946890117196415",
+    "prev_id": "392287014715013097879149678960",
+    "next_id": "1358301291105986983091235250",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_Sload",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Keerin Meille, this one’s agent, has drawn the attention of the locals to this lair. He slows his mind and loosens his lips with wine, and his lack of care has spread rumours of this one’s presence here. Kill him. Shap-Vaat will aid you.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "AV_risk_mitigation",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal \"AV_risk_mitigation\" 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1358301291105986983091235250",
+    "prev_id": "116612997312241946890117196415",
+    "next_id": "42315121882106631140345065243",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_shapvaat",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "This is poisoned wine. Have the Breton drink it, and he will die.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "AV_risk_mitigation",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal \"AV_risk_mitigation\" 20\nplayer->AddItem \"AV_poisoned_wine\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "42315121882106631140345065243",
+    "prev_id": "1358301291105986983091235250",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "AV_shapvaat",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Hiss!] Do not delay, the master commands.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "AV_risk_mitigation",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "AV_risk_mitigation",
+        "value": {
+          "type": "Integer",
+          "data": 100
         }
       }
     ],
