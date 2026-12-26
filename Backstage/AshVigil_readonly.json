@@ -21,12 +21,12 @@
         9631798
       ],
       [
-        "Tamriel_Data.esm",
-        17199325
+        "OAAB_Data.esm",
+        1713532
       ],
       [
-        "OAAB_Data.esm",
-        1733277
+        "Tamriel_Data.esm",
+        17199325
       ]
     ]
   },
@@ -525,7 +525,7 @@
     },
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYIQAAAAAAAA==",
-    "text": "Begin AV_LichFight\n\nshort doonce\nfloat cooldown\nshort summondetected\n\nif ( OnDeath == 1 )\n\tJournal \"AV_mm_andas\" 30\nendif\n\nif ( doonce == 0 )\n\tif ( getdistance, player < 400 )\n\t\tif ( GetDetected, Player == 1 )\n\t\t\tif ( player->getinvisible == 0 )\n\t\t\t\taddspell \"T_Com_Cnj_SummonSkeletonChamp\"\n\t\t\t\tplaceatpc \"AV_LichPGhost\" 1,128,1\n\t\t\t\tset doonce to 1\n\t\t\tendif\n\t\tendif\n\tendif\nendif\n\nif ( getdistance, player <= 250 )\n\tif ( getspell \"AV_LichShieldAV\" == 0 )\n\t\taddspell \"AV_LichShieldAV\"\n\tendif\nendif\n\nif ( cooldown > 0 )\n    set cooldown to ( cooldown - GetSecondsPassed )\nendif\n\nset summondetected to 0\n\nif ( player->GetEffect, sEffectSummonDaedroth == 1 )\n    set summondetected to 1\nelseif ( player->GetEffect, sEffectSummonDremora == 1 )\n    set summondetected to 1\nelseif ( player->GetEffect, sEffectSummonFlameAtronach == 1 )\n    set summondetected to 1\nelseif ( player->GetEffect, sEffectSummonGoldensaint == 1 )\n    set summondetected to 1\nelseif ( player->GetEffect, sEffectSummonHunger == 1 )\n    set summondetected to 1\nelseif ( player->GetEffect, sEffectSummonStormAtronach == 1 )\n    set summondetected to 1\nelseif ( player->GetEffect, sEffectSummonWingedTwilight == 1 )\n    set summondetected to 1\nendif\n\nif ( summondetected == 1 )\n    if ( GetDetected, Player == 1 )\n        if ( Player->GetInvisible == 0 )\n            if ( cooldown <= 0 )\n                cast \"AV_LichDispel\" player\n                set cooldown to 20\n            endif\n        endif\n    endif\nendif\n\n\nEnd AV_LichFight"
+    "text": "Begin AV_LichFight\n\nshort doonce\nfloat cooldown\nshort summondetected\n\nif ( OnDeath == 1 )\n\tJournal \"AV_mm_andas\" 30\nendif\n\nif ( GetEffect, \"sEffectCommandCreatures\" > 0 )\n\tRemoveEffects, 118\n\tMessageBox, \"This creature cannot be controlled.\"\nendif\n\nif ( doonce == 0 )\n\tif ( getdistance, player < 400 )\n\t\tif ( GetDetected, Player == 1 )\n\t\t\tif ( player->getinvisible == 0 )\n\t\t\t\taddspell \"T_Com_Cnj_SummonSkeletonChamp\"\n\t\t\t\tplaceatpc \"AV_LichPGhost\" 1,128,1\n\t\t\t\tset doonce to 1\n\t\t\tendif\n\t\tendif\n\tendif\nendif\n\nif ( getdistance, player <= 250 )\n\tif ( getspell \"AV_LichShieldAV\" == 0 )\n\t\taddspell \"AV_LichShieldAV\"\n\tendif\nendif\n\nif ( cooldown > 0 )\n    set cooldown to ( cooldown - GetSecondsPassed )\nendif\n\nset summondetected to 0\n\nif ( player->GetEffect, sEffectSummonDaedroth == 1 )\n    set summondetected to 1\nelseif ( player->GetEffect, sEffectSummonDremora == 1 )\n    set summondetected to 1\nelseif ( player->GetEffect, sEffectSummonFlameAtronach == 1 )\n    set summondetected to 1\nelseif ( player->GetEffect, sEffectSummonGoldensaint == 1 )\n    set summondetected to 1\nelseif ( player->GetEffect, sEffectSummonHunger == 1 )\n    set summondetected to 1\nelseif ( player->GetEffect, sEffectSummonStormAtronach == 1 )\n    set summondetected to 1\nelseif ( player->GetEffect, sEffectSummonWingedTwilight == 1 )\n    set summondetected to 1\nendif\n\nif ( summondetected == 1 )\n    if ( GetDetected, Player == 1 )\n        if ( Player->GetInvisible == 0 )\n            if ( cooldown <= 0 )\n                cast \"AV_LichDispel\" player\n                set cooldown to 20\n            endif\n        endif\n    endif\nendif\n\n\nEnd AV_LichFight"
   },
   {
     "type": "Script",
@@ -585,7 +585,7 @@
     },
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYIQAAAAAAAA==",
-    "text": "Begin AV_SloadFight\n\nshort doonce\nshort SloadARb\nshort SloadEscape\nshort OnPCHitMe\nfloat StasisTimer\nfloat SloadEscapeTim\nshort SloadNgasta\nshort SloadFlask\n\nif ( SloadARb == 0 )\n\tsetarmorbonus 75\n\tset SloadARb to 1\nendif\n\nif ( AV_SloadFightLair == 0 )\n\tif ( OnPCHitMe == 1 )\n\t\tset AV_SloadFightLair to 1\n\t\tset OnPCHitMe to 0\n\tendif\nelse\n\tstartcombat player\nendif\n\nif ( doonce == 0 )\n\tif ( GetHealthGetRatio < 0.75 )\n\t\tcast \"AV_SloadStasis\" \"AV_Sload\"\n\t\tset doonce to 1\n\tendif\nendif\n\nif ( doonce == 1 )\n\tif ( GetSpellEffects \"AV_SloadStasis\" == 1 )\n\t\tsetparalysis 1\n\t\tset StasisTimer to 15\n\t\tset doonce to 2\n\tendif\nendif\n\nif ( doonce == 2 )\n    set StasisTimer to ( StasisTimer - GetSecondsPassed )\n\n    if ( StasisTimer <= 0 )\n        setparalysis 0\n        set doonce to 3\n    endif\n\n\tif ( GetSpellEffects \"AV_SloadStasis\" == 0 )\n\t\tset StasisTimer to 0\n\t\tsetparalysis 0\n        set doonce to 3\n\tendif\n\n\tif ( getspell \"AV_SloadStasisSum\" == 0 )\n\t\taddspell \"AV_SloadStasisSum\"\n\tendif\n\nendif\n\nif ( doonce == 3 )\n    if ( SloadEscape == 0 )\n        if ( GetHealthGetRatio <= 0.25 )\n            cast \"AV_SloadTeleport\" \"AV_Sload\"\n\n            if ( GetSpellEffects \"AV_SloadTeleport\" == 1 )\n                set SloadEscape to 1\n                set SloadEscapeTim to 1\n            endif\n        endif\n    endif\n\n    if ( SloadEscape == 1 )\n        set SloadEscapeTim to ( SloadEscapeTim - GetSecondsPassed )\n\n        if ( SloadEscapeTim <= 0 )\n            set SloadEscape to 2\n            disable\n        endif\n    endif\nendif\n\nif ( SloadNgasta == 0 )\n\n\tif ( player->getitemcount \"bk_NGastaKvataKvakis_c\" > 0)\n\t\taddtopic \"N'Gasta! Kvata! Kvakis!\"\n\t\tset SloadNgasta to 1\n\tendif\n\t\n\tif ( player->getitemcount \"bk_NGastaKvataKvakis_o\" > 0)\n\t\taddtopic \"N'Gasta! Kvata! Kvakis!\"\n\t\tset SloadNgasta to 1\n\tendif\n\nendif\n\nif ( SloadFlask == 0 )\n\n\tif ( player->getitemcount \"T_Dae_UNI_FlaskLillandril\" > 0 )\n\t\taddtopic \"Flask of Lillandril\"\n\t\tset SloadFlask to 1\n\tendif\n\nendif\n\nEnd AV_SloadFight"
+    "text": "Begin AV_SloadFight\n\nshort doonce\nshort SloadARb\nshort SloadEscape\nshort OnPCHitMe\nfloat StasisTimer\nfloat SloadEscapeTim\nshort SloadNgasta\nshort SloadFlask\n\nif ( SloadARb == 0 )\n\tsetarmorbonus 75\n\tset SloadARb to 1\nendif\n\nif ( AV_SloadFightLair == 0 )\n\tif ( OnPCHitMe == 1 )\n\t\tset AV_SloadFightLair to 1\n\t\tset OnPCHitMe to 0\n\tendif\nelse\n\tstartcombat player\nendif\n\nif ( GetEffect, \"sEffectCommandCreatures\" > 0 )\n\tRemoveEffects, 118\n\tMessageBox, \"This creature cannot be controlled.\"\nendif\n\nif ( doonce == 0 )\n\tif ( GetHealthGetRatio < 0.75 )\n\t\tcast \"AV_SloadStasis\" \"AV_Sload\"\n\t\tset doonce to 1\n\tendif\nendif\n\nif ( doonce == 1 )\n\tif ( GetSpellEffects \"AV_SloadStasis\" == 1 )\n\t\tsetparalysis 1\n\t\tset StasisTimer to 15\n\t\tset doonce to 2\n\tendif\nendif\n\nif ( doonce == 2 )\n    set StasisTimer to ( StasisTimer - GetSecondsPassed )\n\n    if ( StasisTimer <= 0 )\n        setparalysis 0\n        set doonce to 3\n    endif\n\n\tif ( GetSpellEffects \"AV_SloadStasis\" == 0 )\n\t\tset StasisTimer to 0\n\t\tsetparalysis 0\n        set doonce to 3\n\tendif\n\n\tif ( getspell \"AV_SloadStasisSum\" == 0 )\n\t\taddspell \"AV_SloadStasisSum\"\n\tendif\n\nendif\n\nif ( doonce == 3 )\n    if ( SloadEscape == 0 )\n        if ( GetHealthGetRatio <= 0.25 )\n            cast \"AV_SloadTeleport\" \"AV_Sload\"\n\n            if ( GetSpellEffects \"AV_SloadTeleport\" == 1 )\n                set SloadEscape to 1\n                set SloadEscapeTim to 1\n            endif\n        endif\n    endif\n\n    if ( SloadEscape == 1 )\n        set SloadEscapeTim to ( SloadEscapeTim - GetSecondsPassed )\n\n        if ( SloadEscapeTim <= 0 )\n            set SloadEscape to 2\n            disable\n        endif\n    endif\nendif\n\nif ( SloadNgasta == 0 )\n\n\tif ( player->getitemcount \"bk_NGastaKvataKvakis_c\" > 0)\n\t\taddtopic \"N'Gasta! Kvata! Kvakis!\"\n\t\tset SloadNgasta to 1\n\tendif\n\t\n\tif ( player->getitemcount \"bk_NGastaKvataKvakis_o\" > 0)\n\t\taddtopic \"N'Gasta! Kvata! Kvakis!\"\n\t\tset SloadNgasta to 1\n\tendif\n\nendif\n\nif ( SloadFlask == 0 )\n\n\tif ( player->getitemcount \"T_Dae_UNI_FlaskLillandril\" > 0 )\n\t\taddtopic \"Flask of Lillandril\"\n\t\tset SloadFlask to 1\n\tendif\n\nendif\n\nEnd AV_SloadFight"
   },
   {
     "type": "Script",
@@ -2552,8 +2552,8 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 0,
-        "max_magnitude": 0
+        "min_magnitude": 1,
+        "max_magnitude": 1
       },
       {
         "magic_effect": "SummonSkeleton",
@@ -2562,8 +2562,8 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 0,
-        "max_magnitude": 0
+        "min_magnitude": 1,
+        "max_magnitude": 1
       },
       {
         "magic_effect": "Chameleon",
@@ -12048,7 +12048,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Quest Start",
+    "text": "",
     "filters": [],
     "script_text": ""
   },
@@ -12072,7 +12072,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Cooldown End, Legit Start",
+    "text": "",
     "filters": [],
     "script_text": ""
   },
@@ -12096,7 +12096,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Delegated to Ondar.",
+    "text": "Firsylla asked me to provide Ondar Selas with research assistance concerning corruption of the Waiting Doors.",
     "filters": [],
     "script_text": ""
   },
@@ -12120,7 +12120,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Daedroth Activation",
+    "text": "Ondar Selas conducted a ritual which summoned a Daedric servant and bound it to Molag Mar Temple. He asked me to interrogate the daedroth and learn what I can about the corruption of the Waiting Doors.",
     "filters": [],
     "script_text": ""
   },
@@ -12144,7 +12144,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Truth learned.",
+    "text": "I learned all I could from the daedroth bound to Molag Mar Temple.",
     "filters": [],
     "script_text": ""
   },
@@ -12168,7 +12168,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Quest Finished",
+    "text": "I made my report to Firsylla.",
     "quest_state": "Finished",
     "filters": [],
     "script_text": ""
@@ -12193,7 +12193,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Failure",
+    "text": "I failed to learn the truth from the daedroth bound to Molag Mar Temple.",
     "quest_state": "Finished",
     "filters": [],
     "script_text": ""
@@ -12218,7 +12218,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Ready for report to the diva.",
+    "text": "I spoke with Ondar about what the daedroth told me. He suspects that the Hlaalu Ancestral Tomb may become a source of corruption in the future. He told me to report to Firsylla.",
     "filters": [],
     "script_text": ""
   },
@@ -18001,7 +18001,7 @@
     "speaker_cell": "",
     "player_faction": "AV_KOTD",
     "sound_path": "",
-    "text": "It is your actions which helped us, fool. Vep'ious'andra serves our master. Her allure makes it easy to bend weak-willed mortals like you to do my master’s bidding. The first strike will come at the heart of a local tomb once considered beyond our reach. We will overcome all opposition, including these pathetic undead servants controlled by the Sload. His rituals will prove futile. The other strikes will follow when you least expect it. Weeks, months, years - mortal time does not matter to us. All this is just a prelude to the avalanche of destruction which will be your future. Prepare to meet your doom, mortal.",
+    "text": "It is your actions which helped us, fool. Vep'ious'andra serves our master. Her allure makes it easy to bend weak-willed mortals like you to do our master’s bidding. The first strike will come at the heart of a local tomb once considered beyond our reach. We will overcome all opposition, including these pathetic undead servants controlled by the Sload. His rituals will prove futile. The other strikes will follow when you least expect it. Weeks, months, years - mortal time does not matter to us. All this is just a prelude to the avalanche of destruction which will be your future. Prepare to meet your doom, mortal.",
     "filters": [
       {
         "index": 2,
@@ -18233,7 +18233,7 @@
     "speaker_cell": "",
     "player_faction": "AV_KOTD",
     "sound_path": "",
-    "text": "But you will. This will be a part of our pact. We do not trust the trickster. We will not be fooled again. We will form a simple pact with you, mortal. We shal reveal the knowledge you seek, and in return, you must issue the challenge that will release us from the trickster's binding. Once challenged, we will be free to defend ourselves. All you must do is banish us. It is still a gamble on our part. Our master would not forgive us if a mere mortal slew us without a proper fight. We will hurt you, but we trust you are strong enough to prevail.",
+    "text": "But you will. This will be a part of our pact. We do not trust the trickster. We will not be fooled again. We will form a simple pact with you, mortal. We shall reveal the knowledge you seek, and in return, you must issue the challenge that will release us from the trickster's binding. Once challenged, we will be free to defend ourselves. All you must do is banish us. It is still a gamble on our part. Our master would not forgive us if a mere mortal slew us without a proper fight. We will hurt you, but we trust you are strong enough to prevail.",
     "filters": [
       {
         "index": 2,
