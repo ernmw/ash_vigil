@@ -6,7 +6,7 @@
     "file_type": "Esp",
     "author": "House Fargoth",
     "description": "https://github.com/ernmw/ash_vigil",
-    "num_objects": 1144,
+    "num_objects": 1147,
     "masters": [
       [
         "Morrowind.esm",
@@ -5718,6 +5718,29 @@
         21
       ],
       "gold": 0
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "AV_akaviri_candlestick",
+    "name": "Akaviri Candlestick",
+    "script": "",
+    "mesh": "tr\\l\\tr_l_purpg_candlewhite.nif",
+    "icon": "tr\\l\\tr_l_purpg_candlewhite.dds",
+    "sound": "",
+    "data": {
+      "weight": 1.45,
+      "value": 200,
+      "time": 120,
+      "radius": 77,
+      "color": [
+        245,
+        140,
+        40,
+        0
+      ],
+      "flags": "DYNAMIC | CAN_CARRY | FIRE | FLICKER_SLOW"
     }
   },
   {
@@ -16716,7 +16739,7 @@
     "flags": "",
     "id": "135367472016496552925002030387",
     "prev_id": "560952474016285181466346512512",
-    "next_id": "",
+    "next_id": "34669499887706489750607330877",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -16757,6 +16780,53 @@
       }
     ],
     "script_text": "addtopic \"Temple's trickster\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "34669499887706489750607330877",
+    "prev_id": "135367472016496552925002030387",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fadase selvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Welcome, welcome! Can I interest you in anything? How about this Akaviri candlestick? It’s very rare. A collectible, even.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "AV_daedric_detective",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "AV_akaviri_candlestick",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "if ( GetItemCount, \"AV_akaviri_candlestick\" == 0 )\n    AddItem, \"AV_akaviri_candlestick\", 1\nendif"
   },
   {
     "type": "Dialogue",
@@ -22367,10 +22437,10 @@
     "flags": "",
     "id": "4085090864643207862087895122",
     "prev_id": "",
-    "next_id": "22441170257480731464155010776",
+    "next_id": "40107429197994054641054080769",
     "data": {
       "dialogue_type": "Topic",
-      "disposition": 80,
+      "disposition": 100,
       "speaker_rank": -1,
       "speaker_sex": "Any",
       "player_rank": -1
@@ -22412,9 +22482,9 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "22441170257480731464155010776",
+    "id": "40107429197994054641054080769",
     "prev_id": "4085090864643207862087895122",
-    "next_id": "628679182013273127808107074834",
+    "next_id": "22441170257480731464155010776",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -22429,8 +22499,19 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "I don’t make a habit out of sharing information about my customers’ purchases with strangers.",
+    "text": "I bought the trinket from Giron. I thought it would make a nice paperweight if it didn’t sell, but Barnand took it off my hands the very next day. Made a tidy little profit.",
     "filters": [
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "AV_akaviri_candlestick",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
       {
         "index": 1,
         "filter_type": "Journal",
@@ -22447,6 +22528,42 @@
         "filter_type": "Journal",
         "function": "JournalType",
         "comparison": "GreaterEqual",
+        "id": "AV_daedric_detective",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "Journal \"AV_daedric_detective\" 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22441170257480731464155010776",
+    "prev_id": "40107429197994054641054080769",
+    "next_id": "628679182013273127808107074834",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fadase selvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "I don’t make a habit out of sharing information about my customers’ purchases. Although, I may make an exception if you purchase this lovely Akaviri candlestick.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
         "id": "AV_daedric_detective",
         "value": {
           "type": "Integer",
