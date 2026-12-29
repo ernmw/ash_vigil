@@ -6,7 +6,7 @@
     "file_type": "Esp",
     "author": "House Fargoth",
     "description": "https://github.com/ernmw/ash_vigil",
-    "num_objects": 1147,
+    "num_objects": 1149,
     "masters": [
       [
         "Morrowind.esm",
@@ -9175,7 +9175,7 @@
     "flags": "",
     "id": "139725257210951613905750686399",
     "prev_id": "116878752915293170219345303689",
-    "next_id": "10417530154207704503686569378",
+    "next_id": "108014386112515323486544853894",
     "data": {
       "dialogue_type": "Journal",
       "disposition": 40,
@@ -9197,8 +9197,32 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "10417530154207704503686569378",
+    "id": "108014386112515323486544853894",
     "prev_id": "139725257210951613905750686399",
+    "next_id": "10417530154207704503686569378",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 49,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Barnand will give me the orb for Arkay the Enemy.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10417530154207704503686569378",
+    "prev_id": "108014386112515323486544853894",
     "next_id": "347226473410042067615172606741",
     "data": {
       "dialogue_type": "Journal",
@@ -22578,10 +22602,10 @@
     "flags": "",
     "id": "628679182013273127808107074834",
     "prev_id": "22441170257480731464155010776",
-    "next_id": "36782489206595998596395755158",
+    "next_id": "287428067217381392607596854496",
     "data": {
       "dialogue_type": "Topic",
-      "disposition": 95,
+      "disposition": 0,
       "speaker_rank": -1,
       "speaker_sex": "Any",
       "player_rank": -1
@@ -22593,7 +22617,54 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "The orb has some sort of Daedric enchantment on it. My skill in identifying it further is lacking, so I had hoped to send it off to the Mages Guild in Vivec when I concluded my business here. I didn’t want it under my bedroll or Therana’s minions to find it, so I hid it inside a mucksponge outside the tower.",
+    "text": "You found it! Thank you. The orb has some sort of Daedric enchantment on it. My skill in identifying it further is lacking, so I had hoped to send it off to the Mages Guild in Vivec when I concluded my business here. I didn’t want it under my bedroll or Therana’s minions to find it, so I hid it inside a mucksponge outside the tower.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_ArkayTheEnemy",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "AV_daedric_detective",
+        "value": {
+          "type": "Integer",
+          "data": 49
+        }
+      }
+    ],
+    "script_text": "Journal \"AV_daedric_detective\" 50\nplayer->RemoveItem \"bk_ArkayTheEnemy\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "287428067217381392607596854496",
+    "prev_id": "628679182013273127808107074834",
+    "next_id": "36782489206595998596395755158",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "barnand erelie",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Look, I know you mean well, but that orb will propel my career in the Mages Guild. I can’t just part with it for nothing. I’ll trade it to you for a copy of Arkay the Enemy. It’s a very rare book, but I heard that a copy was floating around Tel Aruhn. I’m not welcome over there any longer, so I’d appreciate it if you could go collect the book for me.",
     "filters": [
       {
         "index": 0,
@@ -22607,13 +22678,13 @@
         }
       }
     ],
-    "script_text": "Journal \"AV_daedric_detective\" 50"
+    "script_text": "Journal \"AV_daedric_detective\" 49"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "36782489206595998596395755158",
-    "prev_id": "628679182013273127808107074834",
+    "prev_id": "287428067217381392607596854496",
     "next_id": "239451220017601052569324969220",
     "data": {
       "dialogue_type": "Topic",
