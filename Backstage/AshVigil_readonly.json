@@ -6,7 +6,7 @@
     "file_type": "Esp",
     "author": "House Fargoth",
     "description": "https://github.com/ernmw/ash_vigil",
-    "num_objects": 1149,
+    "num_objects": 1161,
     "masters": [
       [
         "Morrowind.esm",
@@ -22,7 +22,7 @@
       ],
       [
         "OAAB_Data.esm",
-        1733277
+        1713532
       ],
       [
         "Tamriel_Data.esm",
@@ -600,7 +600,7 @@
     },
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYoQEAMAAAAF8RBgEBCSBYHxAgPT0gMCQBCQEGAQEJIFhJESA9PSAwHREJYnJvd24gcm90CQEBAQ==",
-    "text": "Begin AV_SoulRot\n\nDontSaveObject\n\nif ( CellChanged == 0 )\n\treturn\nendif\n\nif ( GetCommonDisease == 0 )\n\tAddSpell \"AV_SloadDisease\"\n\tAddSpell \"AV_SloadDisease2\"\nendif\n\nEnd"
+    "text": "Begin AV_SoulRot\n\nDontSaveObject\n\n; aggression handling for tomb fights - template for now\n; creature fight values will be changed based on the path chosen\n\n\nif ( getdistance \"AV_OrdFin1\" < 700 )\n\tstartcombat \"AV_OrdFin1\"\nendif\n\nif ( getdistance \"AV_OrdFin2\" < 700 )\n\tstartcombat \"AV_OrdFin2\"\nendif\n\nif ( getdistance \"AV_OrdFin3\" < 700 )\n\tstartcombat \"AV_OrdFin3\"\nendif\n\nif ( getdistance \"AV_ArmigerFIn1\" < 700 )\n\tstartcombat \"AV_ArmigerFIn1\"\nendif\n\nif ( getdistance \"AV_ArmigerFin2\" < 700 )\n\tstartcombat \"AV_ArmigerFin2\"\nendif\n\nif ( getdistance \"AV_ArmigerFin3\" < 700 )\n\tstartcombat \"AV_ArmigerFin3\"\nendif\n\nif ( getdistance \"AV_ArmigerFinTer1\" < 700 )\n\tstartcombat \"AV_ArmigerFinTer1\"\nendif\n\nif ( getdistance \"AV_ArmigerFinTer2\" < 700 )\n\tstartcombat \"AV_ArmigerFinTer2\"\nendif\n\n; disease\n\nif ( CellChanged == 0 )\n\treturn\nendif\n\nif ( GetCommonDisease == 0 )\n\tAddSpell \"AV_SloadDisease\"\n\tAddSpell \"AV_SloadDisease2\"\nendif\n\nEnd"
   },
   {
     "type": "Script",
@@ -615,7 +615,7 @@
     },
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYoQEAMAAAAF8RBgEBCSBYHxAgPT0gMCQBCQEGAQEJIFhJESA9PSAwHREJYnJvd24gcm90CQEBAQ==",
-    "text": "Begin AV_SoulRotArch\n\nDontSaveObject\n\nif ( getinvisible == 1 )\n\tif ( getspell \"AV_SkeleArchInvisStrike\" == 0 )\n\t\taddspell \"AV_SkeleArchInvisStrike\"\n\tendif\nelse\n\tif ( getspell \"AV_SkeleArchInvisStrike\" == 1 )\n\t\tremovespell \"AV_SkeleArchInvisStrike\"\n\tendif\nendif\n\nif ( CellChanged == 0 )\n\treturn\nendif\n\nif ( GetCommonDisease == 0 )\n\tAddSpell \"AV_SloadDisease\"\n\tAddSpell \"AV_SloadDisease2\"\nendif\n\nEnd"
+    "text": "Begin AV_SoulRotArch\n\nDontSaveObject\n\nif ( getinvisible == 1 )\n\tif ( getspell \"AV_SkeleArchInvisStrike\" == 0 )\n\t\taddspell \"AV_SkeleArchInvisStrike\"\n\tendif\nelse\n\tif ( getspell \"AV_SkeleArchInvisStrike\" == 1 )\n\t\tremovespell \"AV_SkeleArchInvisStrike\"\n\tendif\nendif\n\n; aggression handling for tomb fights - template for now\n\nif ( getdistance \"AV_OrdFin1\" < 700 )\n\tstartcombat \"AV_OrdFin1\"\nendif\n\nif ( getdistance \"AV_OrdFin2\" < 700 )\n\tstartcombat \"AV_OrdFin2\"\nendif\n\nif ( getdistance \"AV_OrdFin3\" < 700 )\n\tstartcombat \"AV_OrdFin3\"\nendif\n\nif ( getdistance \"AV_ArmigerFIn1\" < 700 )\n\tstartcombat \"AV_ArmigerFIn1\"\nendif\n\nif ( getdistance \"AV_ArmigerFin2\" < 700 )\n\tstartcombat \"AV_ArmigerFin2\"\nendif\n\nif ( getdistance \"AV_ArmigerFin3\" < 700 )\n\tstartcombat \"AV_ArmigerFin3\"\nendif\n\nif ( getdistance \"AV_ArmigerFinTer1\" < 700 )\n\tstartcombat \"AV_ArmigerFinTer1\"\nendif\n\nif ( getdistance \"AV_ArmigerFinTer2\" < 700 )\n\tstartcombat \"AV_ArmigerFinTer2\"\nendif\n\n; disease\n\nif ( CellChanged == 0 )\n\treturn\nendif\n\nif ( GetCommonDisease == 0 )\n\tAddSpell \"AV_SloadDisease\"\n\tAddSpell \"AV_SloadDisease2\"\nendif\n\nEnd"
   },
   {
     "type": "Script",
@@ -630,7 +630,7 @@
     },
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYoQEAMAAAAF8RBgEBCSBYHxAgPT0gMCQBCQEGAQEJIFhJESA9PSAwHREJYnJvd24gcm90CQEBAQ==",
-    "text": "Begin AV_SoulRotChamp\n\nshort doonce\n\nDontSaveObject\n\nif ( doonce == 0 )\n\tsetarmorbonus 75 \n\tset doonce to 1\nendif\n\nif ( CellChanged == 0 )\n\treturn\nendif\n\nif ( GetCommonDisease == 0 )\n\tAddSpell \"AV_SloadDisease\"\n\tAddSpell \"AV_SloadDisease2\"\nendif\n\nEnd"
+    "text": "Begin AV_SoulRotChamp\n\nshort doonce\n\nDontSaveObject\n\nif ( doonce == 0 )\n\tsetarmorbonus 75 \n\tset doonce to 1\nendif\n\n; aggression handling for tomb fights - template for now\n\nif ( getdistance \"AV_OrdFin1\" < 700 )\n\tstartcombat \"AV_OrdFin1\"\nendif\n\nif ( getdistance \"AV_OrdFin2\" < 700 )\n\tstartcombat \"AV_OrdFin2\"\nendif\n\nif ( getdistance \"AV_OrdFin3\" < 700 )\n\tstartcombat \"AV_OrdFin3\"\nendif\n\nif ( getdistance \"AV_ArmigerFIn1\" < 700 )\n\tstartcombat \"AV_ArmigerFIn1\"\nendif\n\nif ( getdistance \"AV_ArmigerFin2\" < 700 )\n\tstartcombat \"AV_ArmigerFin2\"\nendif\n\nif ( getdistance \"AV_ArmigerFin3\" < 700 )\n\tstartcombat \"AV_ArmigerFin3\"\nendif\n\nif ( getdistance \"AV_ArmigerFinTer1\" < 700 )\n\tstartcombat \"AV_ArmigerFinTer1\"\nendif\n\nif ( getdistance \"AV_ArmigerFinTer2\" < 700 )\n\tstartcombat \"AV_ArmigerFinTer2\"\nendif\n\n; disease\n\nif ( CellChanged == 0 )\n\treturn\nendif\n\nif ( GetCommonDisease == 0 )\n\tAddSpell \"AV_SloadDisease\"\n\tAddSpell \"AV_SloadDisease2\"\nendif\n\nEnd"
   },
   {
     "type": "Script",
@@ -661,6 +661,36 @@
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYIQAAAAAAAA==",
     "text": "Begin AV_TappiusSCript\n\nshort AV_Tappius_disable\n\nif ( AV_Tappius_disable == 1 )\n\tdisable\n\treturn\nendif\n\nif ( getjournalindex \"AV_mm_velas\" < 10 )\n\tdisable\nelse\n\tenable\nendif\n\nEnd AV_TappiusSCript\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "AV_TombFIghtSkel",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 0,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYIQAAAAAAAA==",
+    "text": "Begin AV_TombFightSkel\n\nif ( getdistance \"AV_OrdFin1\" < 500 )\n\tstartcombat \"AV_OrdFin1\"\nendif\n\nif ( getdistance \"AV_OrdFin2\" < 500 )\n\tstartcombat \"AV_OrdFin2\"\nendif\n\nif ( getdistance \"AV_OrdFin3\" < 500 )\n\tstartcombat \"AV_OrdFin3\"\nendif\n\nif ( getdistance \"AV_ArmigerFIn1\" < 500 )\n\tstartcombat \"AV_ArmigerFIn1\"\nendif\n\nif ( getdistance \"AV_ArmigerFin2\" < 500 )\n\tstartcombat \"AV_ArmigerFin2\"\nendif\n\nif ( getdistance \"AV_ArmigerFin3\" < 500 )\n\tstartcombat \"AV_ArmigerFin3\"\nendif\n\nif ( getdistance \"AV_ArmigerFinTer1\" < 500 )\n\tstartcombat \"AV_ArmigerFinTer1\"\nendif\n\nif ( getdistance \"AV_ArmigerFinTer2\" < 500 )\n\tstartcombat \"AV_ArmigerFinTer2\"\nendif\n\nEnd AV_TombFightSkel"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "AV_TombFight",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 0,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYIQAAAAAAAA==",
+    "text": "Begin AV_TombFight\n\nshort nolore\n\n; test scripts for tomb combatants. Will be expanded when the quest is fully implemented. \n\nif ( getdistance \"AV_CorruptBonelord\" < 700 )\n\tstartcombat \"AV_CorruptBonelord\"\nendif\n\nif ( getdistance \"AV_CorruptBonewalker\" < 700 )\n\tstartcombat \"AV_CorruptBonewalker\"\nendif\n\nif ( getdistance \"AV_CorruptSkelChamp\" < 700 )\n\tstartcombat \"AV_CorruptSkelChamp\"\nendif\n\nif ( getdistance \"AV_CorruptSkeleArch\" < 700 )\n\tstartcombat \"AV_CorruptSkeleArch\"\nendif\n\nEnd AV_TombFight"
   },
   {
     "type": "Script",
@@ -826,6 +856,102 @@
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYIQAAAAAAAA==",
     "text": "Begin AV_kotdcrusader_script\n\nshort doonce\nshort nolore\n\nif ( CellChanged == 1 )\n    if ( GetJournalIndex \"AV_mm_andas\" == 10 )\n        Disable\n    endif\nendif\n\nif ( doonce == 0 )\nif ( GetDeadCount \"AV_LichP\" > 0 )\n        set doonce to 1\n        Enable\nendif\nendif\n\nEnd AV_kotdcrusader_script\n"
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "AV_ArmigerArmor",
+    "name": "Bound Armor",
+    "effects": [
+      {
+        "magic_effect": "BoundCuirass",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "BoundBoots",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "BoundGloves",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "BoundHelm",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "BoundShield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "BoundLongsword",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 50,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "AV_ArmigerBlind",
+    "name": "Blind",
+    "effects": [
+      {
+        "magic_effect": "Blind",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 20,
+        "max_magnitude": 40
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 30,
+      "flags": ""
+    }
   },
   {
     "type": "Spell",
@@ -4196,7 +4322,7 @@
     ],
     "ai_data": {
       "hello": 0,
-      "fight": 100,
+      "fight": 30,
       "flee": 0,
       "alarm": 0,
       "services": ""
@@ -4224,7 +4350,7 @@
     "blood_type": 1,
     "data": {
       "creature_type": "Undead",
-      "level": 10,
+      "level": 11,
       "strength": 100,
       "intelligence": 50,
       "willpower": 80,
@@ -4241,16 +4367,16 @@
       "magic": 90,
       "stealth": 50,
       "attack1": [
-        18,
-        36
+        21,
+        42
       ],
       "attack2": [
-        18,
-        36
+        21,
+        42
       ],
       "attack3": [
-        18,
-        36
+        21,
+        42
       ],
       "gold": 0
     }
@@ -4284,7 +4410,7 @@
     ],
     "ai_data": {
       "hello": 0,
-      "fight": 90,
+      "fight": 30,
       "flee": 0,
       "alarm": 0,
       "services": "0xa00000"
@@ -4329,16 +4455,16 @@
       "magic": 90,
       "stealth": 20,
       "attack1": [
-        21,
-        33
+        29,
+        36
       ],
       "attack2": [
-        21,
-        33
+        29,
+        36
       ],
       "attack3": [
-        21,
-        33
+        29,
+        36
       ],
       "gold": 0
     }
@@ -4380,7 +4506,7 @@
     ],
     "ai_data": {
       "hello": 0,
-      "fight": 100,
+      "fight": 30,
       "flee": 0,
       "alarm": 0,
       "services": ""
@@ -4457,7 +4583,7 @@
     ],
     "ai_data": {
       "hello": 0,
-      "fight": 90,
+      "fight": 30,
       "flee": 0,
       "alarm": 50,
       "services": ""
@@ -6564,6 +6690,787 @@
   {
     "type": "Npc",
     "flags": "",
+    "id": "AV_ArmigerFIn1",
+    "name": "Buoyant Armiger",
+    "script": "AV_TombFight",
+    "mesh": "",
+    "inventory": [
+      [
+        1,
+        "bonemold long bow"
+      ],
+      [
+        60,
+        "dire sparkarrow"
+      ],
+      [
+        1,
+        "silver shortsword"
+      ],
+      [
+        1,
+        "expensive_shirt_02"
+      ],
+      [
+        1,
+        "expensive_pants_02"
+      ],
+      [
+        1,
+        "chitin boots"
+      ],
+      [
+        1,
+        "chitin greaves"
+      ],
+      [
+        1,
+        "chitin cuirass"
+      ],
+      [
+        1,
+        "chitin pauldron - left"
+      ],
+      [
+        1,
+        "chitin pauldron - right"
+      ],
+      [
+        1,
+        "chitin guantlet - left"
+      ],
+      [
+        1,
+        "chitin guantlet - right"
+      ],
+      [
+        1,
+        "T_De_Chitin_PioneerHelm_01"
+      ],
+      [
+        2,
+        "p_restore_health_q"
+      ],
+      [
+        2,
+        "T_Com_Potion_ReflectDamage_Q"
+      ]
+    ],
+    "spells": [
+      "bound longbow"
+    ],
+    "ai_data": {
+      "hello": 30,
+      "fight": 100,
+      "flee": 0,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 40,
+        "idle3": 20,
+        "idle4": 20,
+        "idle5": 10,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "race": "Dark Elf",
+    "class": "Buoyant Armiger",
+    "faction": "Temple",
+    "head": "b_n_dark elf_f_head_07",
+    "hair": "b_n_dark elf_f_hair_03",
+    "npc_flags": "FEMALE | IS_BASE",
+    "blood_type": 0,
+    "data": {
+      "level": 20,
+      "stats": {
+        "attributes": [
+          90,
+          55,
+          76,
+          100,
+          86,
+          70,
+          47,
+          40
+        ],
+        "skills": [
+          34,
+          7,
+          7,
+          7,
+          7,
+          12,
+          12,
+          7,
+          55,
+          7,
+          34,
+          7,
+          7,
+          66,
+          12,
+          34,
+          7,
+          7,
+          21,
+          64,
+          48,
+          80,
+          66,
+          80,
+          21,
+          48,
+          21
+        ],
+        "health": 175,
+        "magicka": 110,
+        "fatigue": 292
+      },
+      "disposition": 50,
+      "reputation": 8,
+      "rank": 3,
+      "gold": 0
+    }
+  },
+  {
+    "type": "Npc",
+    "flags": "",
+    "id": "AV_ArmigerFin2",
+    "name": "Buoyant Armiger",
+    "script": "AV_TombFight",
+    "mesh": "",
+    "inventory": [
+      [
+        1,
+        "T_De_Glass_Tanto_Bleed"
+      ],
+      [
+        1,
+        "expensive_shirt_02"
+      ],
+      [
+        1,
+        "expensive_pants_02"
+      ],
+      [
+        1,
+        "T_De_KagoutiHide_Boots_01"
+      ],
+      [
+        1,
+        "T_De_KagoutiHide_Greaves_01"
+      ],
+      [
+        1,
+        "T_De_KagoutiHide_Cuirass_01"
+      ],
+      [
+        1,
+        "T_De_KagoutiHide_BracerL_01"
+      ],
+      [
+        1,
+        "T_De_KagoutiHide_BracerR_01"
+      ],
+      [
+        1,
+        "T_De_KagoutiHide_PauldronL_01"
+      ],
+      [
+        1,
+        "T_De_KagoutiHide_PauldronR_01"
+      ],
+      [
+        1,
+        "T_De_KagoutiHide_Helm_01"
+      ],
+      [
+        1,
+        "T_De_KagoutiHide_Shield_02"
+      ],
+      [
+        1,
+        "p_restore_health_q"
+      ],
+      [
+        1,
+        "p_restore_health_e"
+      ],
+      [
+        2,
+        "p_reflection_e"
+      ]
+    ],
+    "spells": [
+      "rapid regenerate",
+      "medusa's gaze",
+      "fire storm"
+    ],
+    "ai_data": {
+      "hello": 30,
+      "fight": 100,
+      "flee": 0,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 40,
+        "idle3": 20,
+        "idle4": 20,
+        "idle5": 10,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "race": "Dark Elf",
+    "class": "Buoyant Armiger",
+    "faction": "Temple",
+    "head": "b_n_dark elf_f_head_08",
+    "hair": "b_n_dark elf_f_hair_05",
+    "npc_flags": "FEMALE | IS_BASE",
+    "blood_type": 0,
+    "data": {
+      "level": 20,
+      "stats": {
+        "attributes": [
+          90,
+          55,
+          76,
+          100,
+          86,
+          70,
+          47,
+          40
+        ],
+        "skills": [
+          75,
+          7,
+          7,
+          7,
+          7,
+          12,
+          12,
+          7,
+          55,
+          7,
+          55,
+          7,
+          55,
+          7,
+          12,
+          55,
+          7,
+          7,
+          21,
+          64,
+          48,
+          80,
+          80,
+          66,
+          21,
+          48,
+          21
+        ],
+        "health": 175,
+        "magicka": 110,
+        "fatigue": 292
+      },
+      "disposition": 50,
+      "reputation": 8,
+      "rank": 3,
+      "gold": 0
+    }
+  },
+  {
+    "type": "Npc",
+    "flags": "",
+    "id": "AV_ArmigerFin3",
+    "name": "Buoyant Armiger",
+    "script": "AV_TombFight",
+    "mesh": "",
+    "inventory": [
+      [
+        1,
+        "T_De_Dreugh_Sparkblade_01"
+      ],
+      [
+        1,
+        "expensive_shirt_02"
+      ],
+      [
+        1,
+        "expensive_pants_02"
+      ],
+      [
+        1,
+        "T_De_AlitHide_Boots_01"
+      ],
+      [
+        1,
+        "T_De_AlitHide_Greaves_01"
+      ],
+      [
+        1,
+        "T_De_AlitHide_Cuirass_01"
+      ],
+      [
+        1,
+        "T_De_AlitHide_BracerR_01"
+      ],
+      [
+        1,
+        "T_De_AlitHide_BracerL_01"
+      ],
+      [
+        1,
+        "T_De_AlitHide_PauldronL_01"
+      ],
+      [
+        1,
+        "T_De_AlitHide_HelmOpen_01"
+      ],
+      [
+        1,
+        "T_De_AlitHide_PauldronR_01"
+      ],
+      [
+        2,
+        "p_restore_health_e"
+      ],
+      [
+        2,
+        "T_Com_Potion_Sanctuary_E"
+      ],
+      [
+        1,
+        "torch_infinite_time"
+      ],
+      [
+        2,
+        "sc_reddeath"
+      ]
+    ],
+    "spells": [
+      "far silence",
+      "AV_ArmigerBlind"
+    ],
+    "ai_data": {
+      "hello": 30,
+      "fight": 100,
+      "flee": 0,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 40,
+        "idle3": 20,
+        "idle4": 20,
+        "idle5": 10,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "race": "Dark Elf",
+    "class": "Buoyant Armiger",
+    "faction": "Temple",
+    "head": "b_n_dark elf_m_head_08",
+    "hair": "b_n_dark elf_m_hair_05",
+    "npc_flags": "IS_BASE",
+    "blood_type": 0,
+    "data": {
+      "level": 20,
+      "stats": {
+        "attributes": [
+          100,
+          55,
+          76,
+          100,
+          86,
+          70,
+          47,
+          40
+        ],
+        "skills": [
+          66,
+          7,
+          7,
+          7,
+          7,
+          12,
+          12,
+          7,
+          55,
+          7,
+          55,
+          7,
+          55,
+          7,
+          12,
+          55,
+          7,
+          7,
+          21,
+          64,
+          48,
+          80,
+          86,
+          66,
+          21,
+          48,
+          21
+        ],
+        "health": 175,
+        "magicka": 110,
+        "fatigue": 292
+      },
+      "disposition": 50,
+      "reputation": 8,
+      "rank": 3,
+      "gold": 0
+    }
+  },
+  {
+    "type": "Npc",
+    "flags": "",
+    "id": "AV_ArmigerFinTer1",
+    "name": "Buoyant Armiger",
+    "script": "AV_TombFight",
+    "mesh": "",
+    "inventory": [
+      [
+        1,
+        "T_De_Dreugh_Flameblade_01"
+      ],
+      [
+        1,
+        "expensive_shirt_02"
+      ],
+      [
+        1,
+        "expensive_pants_02"
+      ],
+      [
+        1,
+        "T_De_KagoutiHide_Boots_01"
+      ],
+      [
+        1,
+        "T_De_KagoutiHide_Greaves_01"
+      ],
+      [
+        1,
+        "T_De_AlitHide_Cuirass_01"
+      ],
+      [
+        1,
+        "T_De_AlitHide_BracerR_01"
+      ],
+      [
+        1,
+        "T_De_AlitHide_BracerL_01"
+      ],
+      [
+        1,
+        "chitin pauldron - left"
+      ],
+      [
+        1,
+        "chitin pauldron - right"
+      ],
+      [
+        2,
+        "p_restore_health_e"
+      ],
+      [
+        2,
+        "T_Com_Potion_Shield_E"
+      ],
+      [
+        1,
+        "torch_infinite_time"
+      ],
+      [
+        1,
+        "sc_purityofbody"
+      ]
+    ],
+    "spells": [
+      "AV_ArmigerArmor"
+    ],
+    "ai_data": {
+      "hello": 30,
+      "fight": 100,
+      "flee": 0,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 300,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 40,
+        "idle3": 20,
+        "idle4": 20,
+        "idle5": 10,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "race": "Dark Elf",
+    "class": "Buoyant Armiger",
+    "faction": "Temple",
+    "head": "b_n_dark elf_m_head_09",
+    "hair": "b_n_dark elf_m_hair_10",
+    "npc_flags": "IS_BASE",
+    "blood_type": 0,
+    "data": {
+      "level": 26,
+      "stats": {
+        "attributes": [
+          100,
+          65,
+          100,
+          100,
+          100,
+          85,
+          60,
+          40
+        ],
+        "skills": [
+          80,
+          7,
+          90,
+          90,
+          7,
+          90,
+          12,
+          7,
+          66,
+          7,
+          55,
+          7,
+          55,
+          66,
+          12,
+          66,
+          7,
+          7,
+          21,
+          75,
+          48,
+          100,
+          90,
+          66,
+          21,
+          66,
+          21
+        ],
+        "health": 250,
+        "magicka": 125,
+        "fatigue": 385
+      },
+      "disposition": 50,
+      "reputation": 14,
+      "rank": 6,
+      "gold": 0
+    }
+  },
+  {
+    "type": "Npc",
+    "flags": "",
+    "id": "AV_ArmigerFinTer2",
+    "name": "Buoyant Armiger",
+    "script": "AV_TombFight",
+    "mesh": "",
+    "inventory": [
+      [
+        1,
+        "T_De_Glass_Bow_01"
+      ],
+      [
+        60,
+        "grey shaft of holding"
+      ],
+      [
+        1,
+        "silver shortsword"
+      ],
+      [
+        1,
+        "expensive_shirt_02"
+      ],
+      [
+        1,
+        "expensive_pants_02"
+      ],
+      [
+        1,
+        "chitin boots"
+      ],
+      [
+        1,
+        "chitin greaves"
+      ],
+      [
+        1,
+        "bonemold_cuirass"
+      ],
+      [
+        1,
+        "bonemold_pauldron_r"
+      ],
+      [
+        1,
+        "bonemold_pauldron_l"
+      ],
+      [
+        1,
+        "chitin guantlet - left"
+      ],
+      [
+        1,
+        "chitin guantlet - right"
+      ],
+      [
+        1,
+        "glass_helm"
+      ],
+      [
+        2,
+        "p_restore_health_e"
+      ],
+      [
+        2,
+        "T_Com_Potion_Sanctuary_E"
+      ],
+      [
+        2,
+        "p_reflection_e"
+      ]
+    ],
+    "spells": [],
+    "ai_data": {
+      "hello": 30,
+      "fight": 100,
+      "flee": 0,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 300,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 40,
+        "idle3": 20,
+        "idle4": 20,
+        "idle5": 10,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "race": "Dark Elf",
+    "class": "Buoyant Armiger",
+    "faction": "Temple",
+    "head": "b_n_dark elf_f_head_08",
+    "hair": "b_n_dark elf_f_hair_11",
+    "npc_flags": "FEMALE | IS_BASE",
+    "blood_type": 0,
+    "data": {
+      "level": 27,
+      "stats": {
+        "attributes": [
+          100,
+          55,
+          100,
+          100,
+          100,
+          80,
+          60,
+          40
+        ],
+        "skills": [
+          66,
+          7,
+          100,
+          7,
+          7,
+          12,
+          12,
+          7,
+          66,
+          7,
+          34,
+          7,
+          7,
+          12,
+          12,
+          34,
+          7,
+          7,
+          21,
+          85,
+          48,
+          100,
+          80,
+          95,
+          21,
+          48,
+          21
+        ],
+        "health": 225,
+        "magicka": 110,
+        "fatigue": 380
+      },
+      "disposition": 50,
+      "reputation": 14,
+      "rank": 6,
+      "gold": 0
+    }
+  },
+  {
+    "type": "Npc",
+    "flags": "",
     "id": "AV_Cinia",
     "name": "Cinia Carrus",
     "script": "AV_Cinia_script",
@@ -7399,6 +8306,457 @@
       "disposition": 50,
       "reputation": 14,
       "rank": 5,
+      "gold": 0
+    }
+  },
+  {
+    "type": "Npc",
+    "flags": "",
+    "id": "AV_OrdFin1",
+    "name": "Ordinator",
+    "script": "AV_TombFight",
+    "mesh": "",
+    "inventory": [
+      [
+        1,
+        "T_De_Indoril_Halberd_01"
+      ],
+      [
+        1,
+        "indoril_belt"
+      ],
+      [
+        1,
+        "expensive_pants_02"
+      ],
+      [
+        1,
+        "indoril right gauntlet"
+      ],
+      [
+        1,
+        "indoril left gauntlet"
+      ],
+      [
+        1,
+        "indoril boots"
+      ],
+      [
+        1,
+        "indoril pauldron right"
+      ],
+      [
+        1,
+        "indoril pauldron left"
+      ],
+      [
+        1,
+        "indoril cuirass"
+      ],
+      [
+        1,
+        "indoril helmet"
+      ],
+      [
+        1,
+        "T_De_Ordinator_Greaves_01"
+      ],
+      [
+        1,
+        "p_restore_health_e"
+      ],
+      [
+        2,
+        "p_fire_shield_e"
+      ]
+    ],
+    "spells": [
+      "rapid regenerate",
+      "fire storm"
+    ],
+    "ai_data": {
+      "hello": 30,
+      "fight": 100,
+      "flee": 0,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 20,
+        "idle5": 20,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 20,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "race": "Dark Elf",
+    "class": "Ordinator",
+    "faction": "Temple",
+    "head": "b_n_dark elf_m_head_01",
+    "hair": "b_n_dark elf_m_hair_01",
+    "npc_flags": "IS_BASE",
+    "blood_type": 0,
+    "data": {
+      "level": 20,
+      "stats": {
+        "attributes": [
+          100,
+          61,
+          76,
+          75,
+          71,
+          82,
+          41,
+          40
+        ],
+        "skills": [
+          64,
+          21,
+          76,
+          64,
+          76,
+          68,
+          21,
+          83,
+          44,
+          7,
+          59,
+          7,
+          7,
+          7,
+          12,
+          50,
+          7,
+          7,
+          34,
+          40,
+          34,
+          12,
+          17,
+          12,
+          7,
+          7,
+          34
+        ],
+        "health": 210,
+        "magicka": 122,
+        "fatigue": 318
+      },
+      "disposition": 40,
+      "reputation": 14,
+      "rank": 6,
+      "gold": 0
+    }
+  },
+  {
+    "type": "Npc",
+    "flags": "",
+    "id": "AV_OrdFin2",
+    "name": "Ordinator",
+    "script": "AV_TombFight",
+    "mesh": "",
+    "inventory": [
+      [
+        1,
+        "T_De_Indoril_Scimitar_01"
+      ],
+      [
+        1,
+        "indoril shield"
+      ],
+      [
+        1,
+        "indoril_belt"
+      ],
+      [
+        1,
+        "expensive_pants_02"
+      ],
+      [
+        1,
+        "indoril right gauntlet"
+      ],
+      [
+        1,
+        "indoril left gauntlet"
+      ],
+      [
+        1,
+        "indoril boots"
+      ],
+      [
+        1,
+        "indoril pauldron right"
+      ],
+      [
+        1,
+        "indoril pauldron left"
+      ],
+      [
+        1,
+        "indoril cuirass"
+      ],
+      [
+        1,
+        "indoril helmet"
+      ],
+      [
+        1,
+        "T_De_Ordinator_Greaves_01"
+      ],
+      [
+        1,
+        "torch_infinite_time"
+      ],
+      [
+        2,
+        "p_restore_health_q"
+      ]
+    ],
+    "spells": [
+      "daedric bite"
+    ],
+    "ai_data": {
+      "hello": 30,
+      "fight": 100,
+      "flee": 0,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 20,
+        "idle5": 20,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 20,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "race": "Dark Elf",
+    "class": "Ordinator",
+    "faction": "Temple",
+    "head": "b_n_dark elf_m_head_02",
+    "hair": "b_n_dark elf_m_hair_04",
+    "npc_flags": "IS_BASE",
+    "blood_type": 0,
+    "data": {
+      "level": 20,
+      "stats": {
+        "attributes": [
+          100,
+          50,
+          63,
+          88,
+          71,
+          82,
+          41,
+          40
+        ],
+        "skills": [
+          76,
+          21,
+          76,
+          64,
+          76,
+          76,
+          21,
+          76,
+          44,
+          7,
+          59,
+          7,
+          7,
+          7,
+          12,
+          50,
+          7,
+          7,
+          34,
+          40,
+          34,
+          12,
+          17,
+          12,
+          7,
+          7,
+          34
+        ],
+        "health": 210,
+        "magicka": 100,
+        "fatigue": 318
+      },
+      "disposition": 40,
+      "reputation": 14,
+      "rank": 6,
+      "gold": 0
+    }
+  },
+  {
+    "type": "Npc",
+    "flags": "",
+    "id": "AV_OrdFin3",
+    "name": "Ordinator",
+    "script": "AV_TombFight",
+    "mesh": "",
+    "inventory": [
+      [
+        1,
+        "T_De_Indoril_Mace_01"
+      ],
+      [
+        1,
+        "indoril shield"
+      ],
+      [
+        1,
+        "indoril_belt"
+      ],
+      [
+        1,
+        "expensive_pants_02"
+      ],
+      [
+        1,
+        "indoril right gauntlet"
+      ],
+      [
+        1,
+        "indoril left gauntlet"
+      ],
+      [
+        1,
+        "indoril boots"
+      ],
+      [
+        1,
+        "indoril pauldron right"
+      ],
+      [
+        1,
+        "indoril pauldron left"
+      ],
+      [
+        1,
+        "indoril cuirass"
+      ],
+      [
+        1,
+        "indoril helmet"
+      ],
+      [
+        1,
+        "T_De_Ordinator_Greaves_01"
+      ],
+      [
+        2,
+        "p_restore_health_q"
+      ]
+    ],
+    "spells": [
+      "stamina",
+      "rapid regenerate",
+      "bound mace"
+    ],
+    "ai_data": {
+      "hello": 30,
+      "fight": 100,
+      "flee": 0,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 20,
+        "idle5": 20,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 20,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "race": "Dark Elf",
+    "class": "Ordinator",
+    "faction": "Temple",
+    "head": "b_n_dark elf_m_head_04",
+    "hair": "b_n_dark elf_m_hair_05",
+    "npc_flags": "IS_BASE",
+    "blood_type": 0,
+    "data": {
+      "level": 20,
+      "stats": {
+        "attributes": [
+          100,
+          61,
+          76,
+          75,
+          71,
+          82,
+          41,
+          40
+        ],
+        "skills": [
+          76,
+          21,
+          84,
+          64,
+          76,
+          76,
+          21,
+          76,
+          44,
+          7,
+          59,
+          7,
+          7,
+          55,
+          12,
+          50,
+          7,
+          7,
+          34,
+          40,
+          34,
+          12,
+          17,
+          12,
+          7,
+          7,
+          34
+        ],
+        "health": 210,
+        "magicka": 122,
+        "fatigue": 318
+      },
+      "disposition": 40,
+      "reputation": 14,
+      "rank": 6,
       "gold": 0
     }
   },
