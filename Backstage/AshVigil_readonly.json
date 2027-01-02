@@ -6,7 +6,7 @@
     "file_type": "Esp",
     "author": "House Fargoth",
     "description": "https://github.com/ernmw/ash_vigil",
-    "num_objects": 1161,
+    "num_objects": 1163,
     "masters": [
       [
         "Morrowind.esm",
@@ -3595,6 +3595,59 @@
   {
     "type": "Spell",
     "flags": "",
+    "id": "AV_cephattack",
+    "name": "Blinding Shock Attack",
+    "effects": [
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 50,
+        "max_magnitude": 65
+      },
+      {
+        "magic_effect": "DamageFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 30,
+        "max_magnitude": 40
+      },
+      {
+        "magic_effect": "Blind",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 3,
+        "min_magnitude": 60,
+        "max_magnitude": 70
+      },
+      {
+        "magic_effect": "Blind",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 15,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 10,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
     "id": "AV_clatterbones_invis",
     "name": "Clatterbones Sneaking",
     "effects": [
@@ -5708,6 +5761,105 @@
       ],
       "attack3": [
         25,
+        80
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "AV_cephmonster",
+    "name": "Monstrous Cephalopod",
+    "script": "",
+    "mesh": "TR\\cr\\TR_cephalopod_VO.NIF",
+    "inventory": [
+      [
+        5,
+        "T_Mw_Random_FaunCephalopodShell"
+      ],
+      [
+        5,
+        "random_gem"
+      ],
+      [
+        1,
+        "l_m_amulets"
+      ],
+      [
+        5,
+        "l_n_rings"
+      ],
+      [
+        1,
+        "l_n_amulet"
+      ]
+    ],
+    "spells": [
+      "resist paralysis_50",
+      "resist normal weapons_50",
+      "ataxia",
+      "greenspore",
+      "regenerate [ability]",
+      "AV_cephattack"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 0,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "T_Mw_Fau_Ceph_01",
+    "scale": 3.0,
+    "creature_flags": "IS_BASE | SWIMS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 18,
+      "strength": 150,
+      "intelligence": 50,
+      "willpower": 60,
+      "agility": 75,
+      "speed": 65,
+      "endurance": 150,
+      "personality": 30,
+      "luck": 50,
+      "health": 400,
+      "magicka": 50,
+      "fatigue": 650,
+      "soul": 120,
+      "combat": 75,
+      "magic": 10,
+      "stealth": 50,
+      "attack1": [
+        45,
+        80
+      ],
+      "attack2": [
+        45,
+        80
+      ],
+      "attack3": [
+        45,
         80
       ],
       "gold": 0
